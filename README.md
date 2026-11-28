@@ -237,24 +237,24 @@ This consolidated release brings the planned business-management upgrades into o
 ## Version 82.2 — Public store orders and GST provider foundation
 
 ### Public online store — no online payments
-- Firebase Hosting serves each published catalogue at \`https://smart-ledger-288a4.web.app/store/{store-slug}\`.
+- Firebase Hosting serves each published catalogue at `https://smart-ledger-288a4.web.app/store/{store-slug}`.
 - The owner publishes the catalogue from SmartLedger → More → Online Store.
 - Customers submit order requests with their name, mobile number and delivery address. The website does not collect online payments.
 - The owner reviews orders and accepts or cancels them. Accepting an order checks live published stock and deducts quantities transactionally.
 - Orders are not automatically converted into local sales invoices. The owner must reconcile accepted orders and record the actual sale/payment in SmartLedger.
 
 ### GST / FinAGG
-- The server-side \`smartLedgerGstLookup\` adapter supports authenticated GSTIN lookup only.
-- FinAGG must issue the API key and confirm \`FINAGG_VERSION\` and \`FINAGG_GSP_VERSION\` for the merchant account.
-- The FinAGG deployment workflow stores \`FINAGG_API_KEY\` in Firebase Secret Manager. \`FINAGG_ENV\` defaults to \`sandbox\`; production requires explicit provider approval and a deliberate \`production\` setting.
+- The server-side `smartLedgerGstLookup` adapter supports authenticated GSTIN lookup only.
+- FinAGG must issue the API key and confirm `FINAGG_VERSION` and `FINAGG_GSP_VERSION` for the merchant account.
+- The FinAGG deployment workflow stores `FINAGG_API_KEY` in Firebase Secret Manager. `FINAGG_ENV` defaults to `sandbox`; production requires explicit provider approval and a deliberate `production` setting.
 - GST return filing, IRN generation and e-waybill submission are not implemented by this lookup adapter. Those require separate API scopes, taxpayer authorisation/consent and provider testing.
 
 ### Activation
-1. In Firebase Console, ensure project \`smart-ledger-288a4\` has Firestore enabled and is on the Blaze plan for Cloud Functions.
-2. Add \`FIREBASE_SERVICE_ACCOUNT_SMART_LEDGER_288A4\` to GitHub Actions secrets. The JSON key must have the permissions required for Firebase Hosting, Firestore rules and Cloud Functions deployment.
+1. In Firebase Console, ensure project `smart-ledger-288a4` has Firestore enabled and is on the Blaze plan for Cloud Functions.
+2. Add `FIREBASE_SERVICE_ACCOUNT_SMART_LEDGER_288A4` to GitHub Actions secrets. The JSON key must have the permissions required for Firebase Hosting, Firestore rules and Cloud Functions deployment.
 3. Run **Deploy SmartLedger Firebase services** from GitHub Actions. It deploys the public store, Firestore rules and public order functions.
 4. Test publishing a store and submitting an order. Confirm that accepting an order deducts published catalogue stock.
-5. For GST lookup, add GitHub Actions secrets \`FINAGG_API_KEY\`, \`FINAGG_VERSION\` and \`FINAGG_GSP_VERSION\`. Leave \`FINAGG_ENV\` unset for sandbox unless FinAGG has approved production access.
+5. For GST lookup, add GitHub Actions secrets `FINAGG_API_KEY`, `FINAGG_VERSION` and `FINAGG_GSP_VERSION`. Leave `FINAGG_ENV` unset for sandbox unless FinAGG has approved production access.
 6. Run **Deploy SmartLedger FinAGG GST lookup** from GitHub Actions after FinAGG has issued the required values.
 
 See [Store and GST integration setup](docs/COMMERCE-GST-INTEGRATIONS.md). Never place API keys or service-account JSON in source code, browser storage or chat.
