@@ -23,6 +23,9 @@ w.document.querySelector("#sl86-add").click();rows=[...w.document.querySelectorA
 rows[1].querySelector(".sl86-item").value="1";rows[1].querySelector(".sl86-qty").value="1";rows[1].querySelector(".sl86-rate").value="150";rows[1].querySelector(".sl86-gst").value="5";
 w.document.querySelector("#sl86-form").dispatchEvent(new w.Event("submit",{bubbles:true,cancelable:true}));
 let quote=JSON.parse(ls.getItem("sl_ent_quotes"))[0];assert.equal(quote.lines.length,2);assert.equal(quote.total,367.5);
+function createMultiDoc(open,storage,party){open();w.document.querySelector("#sl86-party").value=party;let rr=[...w.document.querySelectorAll("#sl86-lines .sl86-line")];rr[0].querySelector(".sl86-item").value="0";rr[0].querySelector(".sl86-qty").value="1";rr[0].querySelector(".sl86-rate").value="100";w.document.querySelector("#sl86-add").click();rr=[...w.document.querySelectorAll("#sl86-lines .sl86-line")];rr[1].querySelector(".sl86-item").value="1";rr[1].querySelector(".sl86-qty").value="2";rr[1].querySelector(".sl86-rate").value="150";w.document.querySelector("#sl86-form").dispatchEvent(new w.Event("submit",{bubbles:true,cancelable:true}));let saved=JSON.parse(ls.getItem(storage));assert.equal(saved.at(-1).lines.length,2,storage+" supports multiple item lines");}
+createMultiDoc(w.entOrderForm,"sl_ent_sales_orders","Customer A");
+createMultiDoc(w.entPOForm,"sl_ent_purchase_orders","Supplier A");
 w.sl86AllocationForm();w.document.querySelector("#sl86-amount").value="100";
 w.document.querySelector("#sl86-alloc").dispatchEvent(new w.Event("submit",{bubbles:true,cancelable:true}));
 let sales=JSON.parse(ls.getItem("sl_sales"));assert.equal(sales[0].paid,50,"payment allocation does not duplicate receipt posting");assert.equal(sales[0].balanceDue,150);
@@ -33,4 +36,4 @@ assert.equal(ok,true);assert.equal(w.smartLedgerV86.postJournal("test-source","2
 assert.equal(JSON.parse(ls.getItem("sl_account_journals")).length,1);
 w.saveReturn({}, "sales");assert.equal(JSON.parse(ls.getItem("sl_account_journals")).length,2,"sales return posts balanced reversals");
 w.saveAdjustment({});assert.equal(JSON.parse(ls.getItem("sl_account_journals")).length,3,"stock adjustment posts inventory and variance entries");
-console.log("PASS SmartLedger v86: multi-item quotation, allocation balance update, bank reconciliation CSV import, balanced/idempotent journals, returns and stock adjustments.");
+console.log("PASS SmartLedger v86: multi-item quotation and sales/purchase orders, allocation balance update, bank reconciliation CSV import, balanced/idempotent journals, returns and stock adjustments.");
