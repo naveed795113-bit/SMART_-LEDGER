@@ -23,6 +23,9 @@ for(const page of ["Enterprise Quotations","Enterprise Sales Orders","Enterprise
 w.go("Dashboard");await new Promise(r=>setTimeout(r,0));
 assert.equal(w.document.querySelector("#dashboard-overview").textContent,"KEEP-DASHBOARD-UNCHANGED");
 assert.equal(w.document.querySelector("#view .sl83-actions"),null,"dashboard has no injected module toolbar");
+w.go("More");await new Promise(r=>setTimeout(r,30));
+assert.match(w.document.querySelector("#view").textContent,/All business modules/);
+assert.ok(w.document.querySelectorAll("#view .sl83-moregroup").length>=6,"mobile More page exposes grouped module navigation");
 w.go("Sales");await new Promise(r=>setTimeout(r,30));
 assert.ok(w.document.querySelector("#view .sl83-actions"));
 assert.ok([...w.document.querySelectorAll("#view .sl83-actions button")].some(b=>b.textContent.includes("New sales invoice")));
