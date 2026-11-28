@@ -88,7 +88,8 @@ jobs:
           node tests/vyapar-transformation-v83.mjs
           node tests/batch-workflow-v84.mjs
           node tests/document-workflow-v85.mjs
-          node tests/v87-parity-engine.mjs
+          node tests/v86-parity-engine.mjs
+          node tests/v87-loan-settlements.mjs
           node tests/provider-integrations-v82.mjs
           node tests/ai-openai.mjs
 
@@ -172,6 +173,7 @@ jobs:
           test -s android/app/src/main/assets/www/smartledger-batch-workflow-v84.js
           test -s android/app/src/main/assets/www/smartledger-document-workflow-v85.js
           test -s android/app/src/main/assets/www/smartledger-v86-parity-engine.js
+          test -s android/app/src/main/assets/www/smartledger-v87-loan-settlements.js
           test -s android/app/src/main/assets/www/public/store/index.html
           test -s android/app/src/main/assets/www/login-gate-v50.js
           test -s android/app/src/main/assets/www/vendor/xlsx.full.min.js
