@@ -24,5 +24,6 @@ w.go("Dashboard");
 assert.equal(w.document.body.classList.contains("module-dashboard"),true,"dashboard route is preserved");
 const css=w.document.querySelector("#sl-vyapar-workspace-v80").textContent;
 assert.ok(css.includes("body:not(.module-dashboard)"),"workspace redesign excludes dashboard styling");
+await new Promise(resolve=>setTimeout(resolve,0));
 dom.window.close();
 console.log("Vyapar v80 navigation, quick-create, search and dashboard-isolation tests passed.");
