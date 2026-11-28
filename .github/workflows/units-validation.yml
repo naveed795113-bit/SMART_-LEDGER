@@ -17,6 +17,7 @@ on:
       - "tests/units-conversions.mjs"
       - "tests/v40-business-suite.mjs"
       - "tests/v11-smoke.mjs"
+      - ".github/workflows/deploy-firebase-functions.yml"
       - ".github/workflows/units-validation.yml"
   pull_request:
     branches: [main]
