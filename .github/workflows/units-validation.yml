@@ -69,6 +69,7 @@ jobs:
           node tests/vyapar-transformation-v83.mjs
           node tests/batch-workflow-v84.mjs
           node tests/document-workflow-v85.mjs
+          node tests/v86-parity-engine.mjs
       - name: Run application smoke and transaction regression tests
         run: |
           node tests/v11-smoke.mjs
