@@ -50,7 +50,7 @@
   function journalTable(rows){
     if(!rows.length)return '<div class="empty">No journal entries posted yet.</div>';
     return '<div class="tablewrap"><table><thead><tr><th>Date</th><th>Reference</th><th>Narration</th><th>Debits</th><th>Credits</th><th>Status</th></tr></thead><tbody>'+
-      rows.map(j=>'<tr><td>'+esc(j.date)+'</td><td>'+esc(j.reference)+'</td><td>'+esc(j.narration)+'</td><td>'+fmt(total(j.lines||[],"debit"))+'</td><td>'+fmt(total(j.lines||[],"credit"))+'</td><td><span class="pill">Posted</span></td></tr>').join("")+
+      rows.map(j=>'<tr><td>'+esc(j.date)+'</td><td>'+esc(j.reference)+'</td><td>'+esc(j.narration)+'</td><td>'+fmt(total(j.lines||[],"debit"))+'</td><td>'+fmt(total(j.lines||[],"credit"))+'</td><td><span class="pill">'+esc(j.status||"posted")+'</span></td></tr>').join("")+
       '</tbody></table></div>';
   }
   function showChartOfAccounts(){
