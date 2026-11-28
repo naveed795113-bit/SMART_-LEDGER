@@ -33,7 +33,7 @@
   const byCode = code => accounts().find(a=>a.code===code);
   const allLines = entries => entries.flatMap(j=>Array.isArray(j.lines)?j.lines:[]);
   const total = (arr,key) => arr.reduce((s,x)=>s+n(x[key]),0);
-  const notice = "This is the new general-ledger journal register. Existing sales, purchases, receipts, payments and expenses are not yet automatically posted here. Do not use these journal-only statements as complete statutory financial statements until transaction migration and opening balances are reconciled.";
+  const notice = "New sales, purchase bills, receipts, supplier payments, expenses, cash entries, returns and stock adjustments are automatically posted to the general ledger from v86 onward. Earlier transactions are not automatically migrated. Reconcile opening balances and historical records before relying on these reports as complete financial statements or statutory accounts.";
   function accountOptions(selected=""){
     return accounts().map(a=>'<option value="'+esc(a.code)+'" '+(a.code===selected?"selected":"")+'>'+esc(a.code+" · "+a.name+" ("+a.type+")")+'</option>').join("");
   }
@@ -41,7 +41,7 @@
     const a=accounts(),j=journals(),lines=allLines(j),debit=total(lines,"debit"),credit=total(lines,"credit");
     const counts={};a.forEach(x=>counts[x.type]=(counts[x.type]||0)+1);
     document.querySelector("#view").innerHTML=
-      '<div class="welcome"><div><h1>Accounts & general ledger</h1><div class="muted">v18.0 · Balanced double-entry journal foundation</div></div><button class="btn primary" onclick="newJournal()">＋ New journal</button></div>'+
+      '<div class="welcome"><div><h1>Accounts & general ledger</h1><div class="muted">v86 · Automatic double-entry posting for new transactions</div></div><button class="btn primary" onclick="newJournal()">＋ New journal</button></div>'+
       '<div class="grid"><div class="card"><div class="statlabel">Chart of accounts</div><div class="stat">'+a.length+'</div></div><div class="card"><div class="statlabel">Posted journals</div><div class="stat">'+j.length+'</div></div><div class="card"><div class="statlabel">Total debits</div><div class="stat">'+fmt(debit)+'</div></div><div class="card"><div class="statlabel">Total credits</div><div class="stat">'+fmt(credit)+'</div></div></div>'+
       '<div class="section card"><div class="sectionhead"><div><h2>Accounting workspace</h2><div class="muted">Every journal must balance before it can be posted.</div></div></div><div class="actions"><button class="btn primary" onclick="newJournal()">Create journal entry</button><button class="btn" onclick="showChartOfAccounts()">Chart of accounts</button><button class="btn" onclick="showTrialBalance()">Trial balance</button><button class="btn" onclick="showAccountStatements()">Account ledger</button><button class="btn" onclick="showFinancialStatements()">Journal-based P&amp;L / balance sheet</button></div></div>'+
       '<div class="section"><h2>Recent journal entries</h2>'+journalTable(j.slice().reverse().slice(0,20))+'</div>'+
