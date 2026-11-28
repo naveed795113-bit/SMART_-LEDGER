@@ -1,4 +1,14 @@
 
+## Version 82.1 — Hosted store, online payments and provider integration workspace
+
+- Adds a Firebase-hosted public storefront with catalogue publishing and customer checkout.
+- Adds Razorpay server-side order creation, payment signature verification, captured-payment confirmation, signed webhooks and one-time stock deduction.
+- Adds an authenticated FinAGG GSTIN lookup adapter; statutory return filing, IRN and e-waybill submission remain disabled pending provider specifications, authorisation and sandbox certification.
+- Adds an in-app External Service Integrations workspace for store publishing, order viewing, stock sync and GSTIN lookup.
+- Keeps provider secrets in Firebase Secret Manager and retains the existing AI Cloud Function.
+
+See [Commerce and GST integration setup](docs/COMMERCE-GST-INTEGRATIONS.md) for activation steps and the remaining account/credential requirements.
+
 ## Version 81.0 — Unified Vyapar-inspired workspace and complete business registers
 
 - Adds grouped navigation across sales, purchases, inventory, parties, accounts, reports and business tools.
