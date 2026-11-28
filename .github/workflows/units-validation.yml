@@ -7,6 +7,10 @@ on:
       - "units-conversions-v2.js"
       - "vyapar-android-interface-v2.js"
       - "smartledger-v81-complete-vyapar.js"
+      - "smartledger-integrations-v82.js"
+      - "functions/**"
+      - "public/store/**"
+      - "tests/provider-integrations-v82.mjs"
       - "tests/vyapar-complete-v81.mjs"
       - "tests/vyapar-workspace-v80.mjs"
       - "tests/vyapar-interface.mjs"
@@ -36,6 +40,11 @@ jobs:
           node --check units-conversions-v2.js
           node --check vyapar-android-interface-v2.js
           node --check smartledger-v81-complete-vyapar.js
+          node --check smartledger-integrations-v82.js
+          node --check functions/index.js
+          node --check functions/integrations.js
+      - name: Test external provider integration contracts
+        run: node tests/provider-integrations-v82.mjs
       - name: Test unit master, inventory, sales and purchase conversions
         run: node tests/units-conversions.mjs
       - name: Test Vyapar-inspired interface isolation and responsive styling
