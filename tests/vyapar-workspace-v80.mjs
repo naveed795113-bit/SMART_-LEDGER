@@ -1,0 +1,28 @@
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+import { Script } from "node:vm";
+import { JSDOM } from "jsdom";
+
+const source=readFileSync("vyapar-workspace-v80.js","utf8");
+new Script(source,{filename:"vyapar-workspace-v80.js"});
+const dom=new JSDOM('<!doctype html><html><head></head><body class="module-other"><aside class="side"><div class="brand">SmartLedger<small>Business</small></div><nav class="nav"></nav></aside><main><header class="top"><strong>Items</strong><div class="topright"></div></header><div id="view"><div id="itemrows"></div></div></main></body></html>',{runScripts:"outside-only",url:"https://example.test"});
+const w=dom.window;
+w.get=k=>({items:[{name:"Rice 25kg",code:"RICE25",qty:12,unit:"bag",price:1500}],customers:[{name:"Customer One",phone:"999"}],suppliers:[],sales:[],purchases:[]}[k]||[]);
+w.go=p=>{w.document.body.className=p==="Dashboard"?"module-dashboard":"module-other";w.document.querySelector("#view").innerHTML=p==="Items"?'<div id="itemrows"></div>':"<h1>"+p+"</h1>";return p};
+w.eval(source);
+w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
+assert.ok(w.document.querySelector("#sl-vyapar-workspace-v80"),"workspace stylesheet is injected");
+assert.ok(w.document.querySelector("#vy80Menu"),"mobile menu control is added");
+assert.ok(w.document.querySelector("#vy80SearchButton"),"global search control is added");
+assert.ok(w.document.querySelector("#vy80Fab"),"quick-create button is added");
+assert.ok(w.document.querySelector('[data-route="Units"]'),"inventory shortcuts include Units");
+w.slVyaparWorkspaceV80.openSearch();
+w.document.querySelector("#vy80Query").value="rice";
+w.document.querySelector("#vy80Query").dispatchEvent(new w.Event("input",{bubbles:true}));
+assert.match(w.document.querySelector("#vy80Results").textContent,/Rice 25kg/,"global search finds inventory records");
+w.go("Dashboard");
+assert.equal(w.document.body.classList.contains("module-dashboard"),true,"dashboard route is preserved");
+const css=w.document.querySelector("#sl-vyapar-workspace-v80").textContent;
+assert.ok(css.includes("body:not(.module-dashboard)"),"workspace redesign excludes dashboard styling");
+dom.window.close();
+console.log("Vyapar v80 navigation, quick-create, search and dashboard-isolation tests passed.");
