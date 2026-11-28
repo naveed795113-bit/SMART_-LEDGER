@@ -1,5 +1,11 @@
 name: Deploy SmartLedger Firebase Hosting
 on:
+  push:
+    branches: [main]
+    paths:
+      - "firebase.json"
+      - "public/**"
+      - ".github/workflows/deploy-firebase.yml"
   workflow_dispatch:
 permissions:
   contents: read
