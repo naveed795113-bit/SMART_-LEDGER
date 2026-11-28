@@ -55,6 +55,7 @@ jobs:
           node --check smartledger-integrations-v82.js
           node --check smartledger-vyapar-transformation-v83.js
           node --check smartledger-batch-workflow-v84.js
+          node --check smartledger-document-workflow-v85.js
           node --check functions/integrations.js
           node --check offline-ocr-v69.js
           node --input-type=module --check < login-gate-v50.js
@@ -85,6 +86,7 @@ jobs:
           node tests/vyapar-complete-v81.mjs
           node tests/vyapar-transformation-v83.mjs
           node tests/batch-workflow-v84.mjs
+          node tests/document-workflow-v85.mjs
           node tests/provider-integrations-v82.mjs
           node tests/ai-openai.mjs
 
