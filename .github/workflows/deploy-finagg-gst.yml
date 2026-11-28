@@ -35,7 +35,7 @@ jobs:
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-service-account.json" >> "$GITHUB_ENV"
       - name: Write non-secret FinAGG parameters for deployment
         run: |
-          printf 'FINAGG_VERSION=%s\\nFINAGG_GSP_VERSION=%s\\nFINAGG_ENV=%s\\n' "$FINAGG_VERSION" "$FINAGG_GSP_VERSION" "$FINAGG_ENV" > functions/.env.smart-ledger-288a4
+          printf 'FINAGG_VERSION=%s\nFINAGG_GSP_VERSION=%s\nFINAGG_ENV=%s\n' "$FINAGG_VERSION" "$FINAGG_GSP_VERSION" "$FINAGG_ENV" > functions/.env.smart-ledger-288a4
       - name: Install Firebase CLI
         run: npm install --global firebase-tools
       - name: Store FinAGG API key in Firebase Secret Manager
