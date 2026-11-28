@@ -1,0 +1,17 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+const backend=fs.readFileSync("functions/integrations.js","utf8");
+const index=fs.readFileSync("functions/index.js","utf8");
+const store=fs.readFileSync("public/store/index.html","utf8");
+const ui=fs.readFileSync("smartledger-integrations-v82.js","utf8");
+for(const name of ["publishSmartLedgerStore","getSmartLedgerStore","createSmartLedgerStoreOrder","verifySmartLedgerStorePayment","razorpaySmartLedgerWebhook","listSmartLedgerStoreOrders","smartLedgerGstLookup"])assert.match(backend,new RegExp("exports\\."+name+"\\s*="),name+" endpoint exported");
+for(const secret of ["RAZORPAY_KEY_ID","RAZORPAY_KEY_SECRET","RAZORPAY_WEBHOOK_SECRET","FINAGG_API_KEY"])assert.match(backend,new RegExp('defineSecret\\("'+secret+'"\\)'));
+assert.match(backend,/timingSafeEqual/,"payment signatures use constant-time comparison");
+assert.match(backend,/x-razorpay-signature/,"webhook signature is verified");
+assert.match(index,/require\("\.\/integrations"\)/,"integration endpoints are registered");
+assert.match(store,/createSmartLedgerStoreOrder/,"store page creates server-side payment orders");
+assert.match(store,/verifySmartLedgerStorePayment/,"store page verifies payment before confirmation");
+assert.match(ui,/publishSmartLedgerStore/,"app exposes store publishing");
+assert.match(ui,/smartLedgerGstLookup/,"app exposes GSTIN lookup");
+assert.doesNotMatch(ui,/RAZORPAY_KEY_SECRET|FINAGG_API_KEY/,"provider secrets are not shipped to browser");
+console.log("SmartLedger provider integration checks passed.");
