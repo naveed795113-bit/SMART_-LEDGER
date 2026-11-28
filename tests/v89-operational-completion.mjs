@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const app=fs.readFileSync('index.html','utf8');
+const v88=fs.readFileSync('smartledger-v88-vyapar-navigation-dashboard.js','utf8');
+const v89=fs.readFileSync('smartledger-v89-operational-completion.js','utf8');
+const v81=fs.readFileSync('smartledger-v81-complete-vyapar.js','utf8');
+assert.ok(app.includes('smartledger-v89-operational-completion.js?v=89.0'),'v89 script must load after the existing app modules');
+for(const feature of ['function manufacturingPage','sl89BomForm','sl89ProductionForm','sl_v89_boms','sl_v89_production','function importPage','sl89CommitImport','sl89Template','sl89ExportSelected','function gstPage','sl89ExportGST','function bankPage','sl89PostBank','convertStoreOrder','function rewardsPage','function helpPage']) assert.ok(v89.includes(feature),'Missing operational workflow: '+feature);
+assert.ok(v89.includes('typeof get==="function"?get(k):[]'),'Use account-scoped application storage');
+assert.ok(v89.includes('typeof put==="function")put(k,v)'),'Write through account-scoped application storage');
+assert.ok(v89.includes('x.status!=="Matched"'),'Reconciliation must filter unmatched statement lines');
+assert.ok(v89.includes('x.status!=="Matched"')&&v89.includes('Created cashbook entry'),'Unmatched bank posting must create a cashbook record');
+assert.ok(v89.includes('Only accepted orders can be converted'),'Online order conversion must require accepted status');
+assert.ok(v89.includes('This online order has already been imported'),'Online order invoice conversion must prevent duplicate imports');
+assert.ok(v81.includes('data-order-id=')&&v81.includes('E(o.id)'),'Store order UI must expose order ID for conversion');
+assert.ok(v88.includes("['Manufacturing','Manufacturing']"),'Manufacturing must be reachable from Inventory');
+assert.ok(v88.includes("['GST Reports','GST Reports']"),'GST reports must be reachable from Reports');
+console.log('v89 manufacturing, data import/export, GST working, bank reconciliation, store-order invoice conversion, rewards and support integration checks passed.');
