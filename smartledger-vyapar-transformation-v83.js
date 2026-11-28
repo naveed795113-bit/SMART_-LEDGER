@@ -39,6 +39,21 @@ function css(){
 "#view .sl83-moregrid button{min-width:0;padding:13px;text-align:left;border:1px solid var(--line,#dce2e7);border-radius:10px;background:var(--card,#fff);color:var(--text,#263442);font-weight:650;font-size:12px}",
 "#view .sl83-moregrid small{display:block;margin-top:5px;color:var(--muted,#78838e);font-size:10px;font-weight:400}",
 "#view .sl83-moregroup{margin:14px 0}#view .sl83-moregroup h2{font-size:13px;letter-spacing:.6px;margin:0 0 8px}",
+"body:not(.module-dashboard) .main .top{background:#fff!important;border-bottom:1px solid #e5eaf0!important;color:#263442!important}",
+"body:not(.module-dashboard) .main .content{background:#f5f7fa!important}",
+"body:not(.module-dashboard) #view{color:#263442}",
+"body:not(.module-dashboard) #view .welcome h1{font-size:21px;font-weight:750;color:#202b36}",
+"body:not(.module-dashboard) #view :is(.card,.section.card,.sales-panel,.sales-kpi,.tablewrap,.more-link,.more-grid button){background:#fff;border:1px solid #e2e8ee;border-radius:10px;box-shadow:0 2px 8px #182b3a08;color:#263442}",
+"body:not(.module-dashboard) #view :is(h1,h2,h3,strong,b,label,td){color:#263442}",
+"body:not(.module-dashboard) #view :is(.muted,small,.statlabel){color:#687787}",
+"body:not(.module-dashboard) #view :is(input,select,textarea){background:#fff;border:1px solid #d7e0e8;border-radius:7px;color:#263442;min-height:40px}",
+"body:not(.module-dashboard) #view .btn.primary{background:#2879b9;border-color:#2879b9;color:#fff}",
+"body:not(.module-dashboard) #view .btn:not(.primary){background:#fff;border:1px solid #d7e0e8;color:#34485a}",
+"body.theme-dark:not(.module-dashboard) .main .top{background:#202a33!important;color:#edf3f7!important;border-color:#394956!important}",
+"body.theme-dark:not(.module-dashboard) .main .content{background:#171e25!important}",
+"body.theme-dark:not(.module-dashboard) #view :is(.card,.section.card,.sales-panel,.sales-kpi,.tablewrap,.more-link,.more-grid button){background:#202a33;border-color:#394956;color:#edf3f7}",
+"body.theme-dark:not(.module-dashboard) #view :is(h1,h2,h3,strong,b,label,td){color:#edf3f7}",
+"body.theme-dark:not(.module-dashboard) #view :is(input,select,textarea){background:#17212a;border-color:#485967;color:#edf3f7}",
 "body.theme-dark #nav .sl83-link{color:#dce5ec}body.theme-dark #nav .sl83-link.active{background:#293b49;color:#d7eafa}"
  ].join("");
  document.head.appendChild(s);
