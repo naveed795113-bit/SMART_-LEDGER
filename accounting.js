@@ -149,7 +149,7 @@
   window.showTrialBalance=showTrialBalance;window.showAccountStatements=showAccountStatements;window.showFinancialStatements=showFinancialStatements;
   window.printAccountsReport=printAccountsReport;window.downloadTrialBalance=downloadTrialBalance;
   const oldRender=window.render;
-  window.render=function(){if(window.__smartLedgerPage==="Accounts")return accountingPage();return oldRender.apply(this,arguments);};
+  window.render=function(){if(window.__smartLedgerPage==="Accounts")return accountingPage();if(typeof oldRender==="function")return oldRender.apply(this,arguments);};
   const oldGo=window.go;
-  window.go=function(p){window.__smartLedgerPage=p==="Accounts"?"Accounts":"";return oldGo.apply(this,arguments);};
+  window.go=function(p){window.__smartLedgerPage=p==="Accounts"?"Accounts":"";if(typeof oldGo==="function")return oldGo.apply(this,arguments);};
 })();
