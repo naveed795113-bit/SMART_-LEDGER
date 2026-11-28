@@ -46,7 +46,7 @@ const hubs={
 };
 function navButton(label,key,icon){return '<button type="button" data-page="'+escape(key)+'" title="'+escape(label)+'"><span class="nav-icon">'+icon+'</span><span class="txt">'+escape(label)+'</span></button>'}
 function buildNavigation(){
- const nav=$('#nav'); if(nav){nav.innerHTML='<div class="navlabel">BUSINESS</div>'+menu.map((m,i)=>navButton(m[0],m[1],m[2])).join('')+'<div class="navlabel">ACCOUNT</div><button type="button" class="sidebar-logout" id="slSidebarLogout" onclick="window.slLogout&&window.slLogout()"><span class="nav-icon">⇥</span><span class="txt">Log out</span></button>';}
+ const nav=$('#nav'); if(nav){const logout=nav.querySelector('#slSidebarLogout');nav.innerHTML='<div class="navlabel">BUSINESS</div>'+menu.map((m,i)=>navButton(m[0],m[1],m[2])).join('')+'<div class="navlabel">ACCOUNT</div>';if(logout)nav.appendChild(logout);}
  const mobile=$('#mobileNav'); if(mobile){const keys=[['Dashboard','▦'],['Sale','▧'],['Purchase','▣'],['Items','▤'],['Parties','♙']];mobile.innerHTML=keys.map(x=>'<button type="button" data-page="'+x[0]+'"><span class="mi">'+x[1]+'</span><span>'+x[0]+'</span></button>').join('');}
 }
 function data(k){try{return typeof get==='function'?get(k):JSON.parse(localStorage.getItem(k)||'[]')}catch(_){return []}}
