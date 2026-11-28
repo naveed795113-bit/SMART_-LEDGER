@@ -81,6 +81,7 @@ jobs:
           node tests/v79-cloud-security.mjs
           node tests/v79-cloud-sync.mjs
           node tests/vyapar-complete-v81.mjs
+          node tests/provider-integrations-v82.mjs
           node tests/ai-openai.mjs
 
       - name: Set up Java 17
@@ -157,6 +158,9 @@ jobs:
           test -s android/app/src/main/assets/www/smartledger-v77-unified-upgrade.js
           test -s android/app/src/main/assets/www/smartledger-enterprise-v78.js
           test -s android/app/src/main/assets/www/smartledger-cloud-v79.js
+          test -s android/app/src/main/assets/www/smartledger-v81-complete-vyapar.js
+          test -s android/app/src/main/assets/www/smartledger-integrations-v82.js
+          test -s android/app/src/main/assets/www/public/store/index.html
           test -s android/app/src/main/assets/www/login-gate-v50.js
           test -s android/app/src/main/assets/www/vendor/xlsx.full.min.js
           test -s android/app/src/main/assets/www/vendor/html2canvas.min.js
