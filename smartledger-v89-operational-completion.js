@@ -10,7 +10,7 @@ function stock(){return read("sl_ent_location_stock")}
 function saveStock(a){write("sl_ent_location_stock",a)}
 function qtyAt(name,location){let a=stock(),rows=a.filter(v=>v.item===name),x=rows.find(v=>v.location===location);if(rows.length)return N(x?.qty);let p=items().find(v=>v.name===name);return N(p?.qty)}
 function setQty(name,location,qty){let a=stock(),x=a.find(v=>v.item===name&&v.location===location);if(x)x.qty=Math.max(0,N(qty));else a.push({item:name,location,qty:Math.max(0,N(qty)),updatedAt:new Date().toISOString()});saveStock(a)}
-function syncTotals(){let a=items();a.forEach(p=>{let rows=stock().filter(x=>x.item===p.name);if(rows.length)p.qty=rows.reduce((s,x)=>s+N(x.qty),0)});putData("items",a)}
+function syncTotals(list){let a=Array.isArray(list)?list:items();a.forEach(p=>{let rows=stock().filter(x=>x.item===p.name);if(rows.length)p.qty=rows.reduce((s,x)=>s+N(x.qty),0)});putData("items",a)}
 function pageHead(title,desc,action){return '<div class="welcome"><div><h1>'+E(title)+'</h1><div class="muted">'+E(desc)+'</div></div>'+(action||"")+'</div>'}
 function table(rows,heads){return rows.length?'<div class="tablewrap"><table><thead><tr>'+heads.map(E).map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.join("")+'</tbody></table></div>':'<div class="empty">No records yet.</div>'}
 function field(label,id,type="text",value="",extra=""){return '<div class="field"><label for="'+id+'">'+E(label)+'</label><input id="'+id+'" type="'+type+'" value="'+E(value)+'" '+extra+'></div>'}
@@ -38,12 +38,12 @@ window.sl89ProductionForm=id=>{
  const update=()=>{let x=a.find(z=>z.id===$("#spbom").value),count=N($("#spcount").value);$("#sl89-preview").innerHTML=x?'<b>Output:</b> '+(x.outputQty*count)+' '+E(x.finishedItem)+'<br><b>Material cost estimate:</b> '+M(x.unitCost*x.outputQty*count)+'<br>'+x.components.map(c=>E(c.item)+': '+(c.qty*count)).join(' · '):"Create a BOM first."};
  $("#spbom").value=id||a[0]?.id||"";$("#spbom").onchange=update;$("#spcount").oninput=update;update();
  $("#sl89-production").onsubmit=e=>{e.preventDefault();let bom=a.find(x=>x.id===$("#spbom").value),count=N($("#spcount").value),location=loc();if(!bom||count<=0)return toast("Select a BOM and enter a valid batch count.");let needs=bom.components.map(c=>({item:c.item,qty:c.qty*count}));for(const c of needs){if(qtyAt(c.item,location)+1e-9<c.qty)return toast("Insufficient "+c.item+" at "+location+". Required "+c.qty+", available "+qtyAt(c.item,location)+".")}
- const out=items().find(x=>x.name===bom.finishedItem);if(!out)return toast("Finished product no longer exists in inventory.");
+ const itemList=items(),out=itemList.find(x=>x.name===bom.finishedItem);if(!out)return toast("Finished product no longer exists in inventory.");
  const outputQty=bom.outputQty*count,totalCost=needs.reduce((s,c)=>s+c.qty*N(items().find(p=>p.name===c.item)?.purchase),0);
  // Validate all stock first, then commit component and finished-goods movements together.
  needs.forEach(c=>setQty(c.item,location,qtyAt(c.item,location)-c.qty));
  let existing=qtyAt(out.name,location),stockRows=stock().filter(v=>v.item===out.name),allExisting=stockRows.length?stockRows.reduce((sum,v)=>sum+N(v.qty),0):N(out.qty),newQty=existing+outputQty;setQty(out.name,location,newQty);
- out.purchase=(N(out.purchase)*allExisting+totalCost)/(allExisting+outputQty||1);syncTotals();
+ out.purchase=(N(out.purchase)*allExisting+totalCost)/(allExisting+outputQty||1);syncTotals(itemList);
  let record={id:ID(),date:$("#spdate").value,reference:$("#spref").value.trim()||("PR-"+Date.now()),bomId:bom.id,finishedItem:out.name,outputQty,totalCost,unitCost:outputQty?totalCost/outputQty:0,components:needs,location,status:"Posted",createdAt:new Date().toISOString()};
  let hist=runs();hist.push(record);write("sl_v89_production",hist);close();manufacturingPage();toast("Production posted. Raw materials consumed and finished stock increased.");
  };
