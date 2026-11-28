@@ -13,7 +13,8 @@ assert.match(backend,/x-razorpay-signature/,"webhook signature is verified");
 assert.match(index,/require\("\.\/integrations"\)/,"integration endpoints are registered");
 assert.match(store,/createSmartLedgerStoreOrder/,"store page creates server-side payment orders");
 assert.match(store,/verifySmartLedgerStorePayment/,"store page verifies payment before confirmation");
-assert.match(ui,/publishSmartLedgerStore/,"app exposes store publishing");
+const workspace=fs.readFileSync("smartledger-v81-complete-vyapar.js","utf8");
+assert.match(workspace,/publishSmartLedgerStore/,"Online Store workspace publishes the catalogue");
 assert.match(ui,/smartLedgerGstLookup/,"app exposes GSTIN lookup");
 assert.doesNotMatch(ui,/RAZORPAY_KEY_SECRET|FINAGG_API_KEY/,"provider secrets are not shipped to browser");
 console.log("SmartLedger provider integration checks passed.");
@@ -32,5 +33,5 @@ assert.match(backend,/async function finalizeStoreOrder/,"paid orders use an ato
 assert.match(backend,/p\.stock=Number\(p\.stock\)-Number\(line\.quantity\)/,"captured online orders reserve stock in the public catalogue");
 assert.match(backend,/finalizeStoreOrder\(ref,pid\)/,"verified checkout finalizes the order");
 assert.match(backend,/finalizeStoreOrder\(q\.docs\[0\]\.ref,p\.id\)/,"captured-payment webhook finalizes the order");
-assert.match(ui,/sl82SyncStock/,"owner can sync published stock back to local inventory");
+assert.match(workspace,/sl81SyncStock/,"owner can sync published stock back to local inventory");
 console.log("SmartLedger online order stock finalization checks passed.");
