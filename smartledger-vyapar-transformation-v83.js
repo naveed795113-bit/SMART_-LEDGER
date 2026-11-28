@@ -23,6 +23,11 @@ actionMap.Expenses=[["＋ Add expense",()=>window.expenseForm?.(),1],["Expense r
 actionMap.Ledgers=[["＋ Receipt / payment",()=>window.paymentForm?.(),1],["Customer ledger",()=>window.ledgerPage?.()],["Supplier ledger",()=>window.ledgerPage?.()],["Invoice allocation",()=>window.go("Enterprise Allocations")],["Cheque register",()=>window.go("Cheque Register")]];
 actionMap["Tax Reports"]=[["GST summary",()=>window.go("Tax Reports"),1],["GST working",()=>window.go("Enterprise GST")],["E-invoice / e-way drafts",()=>window.go("Enterprise Tax Docs")],["Business reports",()=>window.go("Reports")]];
 actionMap.Settings=[["Business profile",()=>window.go("Settings"),1],["Backup & restore",()=>window.go("Enterprise Backup")],["Staff & roles",()=>window.go("Enterprise Team")],["Online store",()=>window.go("Online Store")]];
+actionMap["Stock Summary"]=[["＋ Add item",()=>window.itemForm?.(),1],["Stock alerts",()=>window.go("Stock Alerts")],["Godowns",()=>window.go("Enterprise Inventory")],["Stock transfers",()=>window.go("Enterprise Transfers")],["Stock valuation",()=>window.go("Enterprise Valuation")]];
+actionMap["Stock Alerts"]=[["＋ Add item",()=>window.itemForm?.(),1],["Smart reorder",()=>window.go("Enterprise Reorder")],["Stock summary",()=>window.go("Stock Summary")],["Batch & expiry",()=>window.go("Batch & Expiry")]];
+actionMap["Item Insights"]=[["Stock summary",()=>window.go("Stock Summary"),1],["Product profitability",()=>window.go("Enterprise Profit")],["Sales forecast",()=>window.go("Enterprise Forecast")],["Smart reorder",()=>window.go("Enterprise Reorder")]];
+actionMap.Units=[["＋ Add item / service",()=>window.itemForm?.(),1],["Inventory",()=>window.go("Items")],["Stock summary",()=>window.go("Stock Summary")]];
+
 function css(){
  if($("#sl83-style"))return;
  const s=document.createElement("style");s.id="sl83-style";
