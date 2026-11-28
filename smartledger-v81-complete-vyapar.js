@@ -98,7 +98,7 @@ function init(){
  addStyles();buildNavigation();ensureOverlay();
  const top=$(".topright");if(top&&!$("#sl81SearchBtn")){let b=document.createElement("button");b.id="sl81SearchBtn";b.className="btn";b.type="button";b.textContent="⌕ Search";b.onclick=openSearch;top.prepend(b)}
  if(top&&!$("#sl81CreateBtn")){let b=document.createElement("button");b.id="sl81CreateBtn";b.className="btn primary";b.type="button";b.textContent="+ Create";b.onclick=openQuick;top.prepend(b)}
- const original=window.go;if(typeof original==="function"&&!original.__sl81){const wrapped=function(p){if(custom[p]){renderCustom(p);setActive(p);return}const result=original.apply(this,arguments);setActive(p);if(p==="More")setTimeout(appendMoreLinks,0);return result};wrapped.__sl81=true;window.go=wrapped}
+ const original=window.go;if(typeof original==="function"&&!original.__sl81){const wrapped=function(p){if(custom[p]){const result=original.apply(this,arguments);renderCustom(p);setActive(p);return result}const result=original.apply(this,arguments);setActive(p);if(p==="More")setTimeout(appendMoreLinks,0);return result};wrapped.__sl81=true;window.go=wrapped}
  const oldMore=window.morePage;if(typeof oldMore==="function"&&!oldMore.__sl81){window.morePage=function(){let r=oldMore.apply(this,arguments);setTimeout(appendMoreLinks,0);return r};window.morePage.__sl81=true}
  const nav=$("#nav");nav?.addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b&&custom[b.dataset.page])window.go(b.dataset.page)});
  $("#view")?.addEventListener("click",e=>{let b=e.target.closest("[data-search-page]");if(b){closeOverlay();window.go(b.dataset.searchPage)}});
