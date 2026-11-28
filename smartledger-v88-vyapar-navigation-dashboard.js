@@ -88,8 +88,10 @@ window.render=function(){
  if(p==='Other Income'&&oldRender){oldRender();return;}
  if(oldRender)oldRender();
 };
+const priorGo=window.go;
 window.go=function(p){
  const dest=aliases[p]||p;
+ if((String(dest).startsWith('Enterprise ')||dest==='Enterprise Suite')&&typeof priorGo==='function'){priorGo(dest);return;}
  page=dest;
  const title=$('#pagetitle');if(title)title.textContent=p;
  document.querySelectorAll('.nav button,.mobile-nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p||b.dataset.page===dest));
