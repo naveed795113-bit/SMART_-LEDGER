@@ -5,7 +5,7 @@ if(window.__SL_V90__)return;window.__SL_V90__=true;
 const $=s=>document.querySelector(s),N=v=>Number.isFinite(Number(v))?Number(v):0,E=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const read=k=>{try{const x=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(x)?x:[]}catch(_){return[]}},write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const cash=()=>typeof get==="function"?(get("cash")||[]):read("sl_cash"),saveCash=a=>{if(typeof put==="function")put("cash",a);else write("sl_cash",a)};
-const toast=m=>typeof window.toast==="function"?window.toast(m):alert(m),money=n=>"₹"+N(n).toLocaleString("en-IN",{maximumFractionDigits:2});
+const toast=m=>typeof window.toast==="function"?window.toast(m):window.alert?.(m),money=n=>"₹"+N(n).toLocaleString("en-IN",{maximumFractionDigits:2});
 function migrateBankRows(){let current=read("sl_ent_bank_entries"),legacy=read("sl_bank_entries"),seen=new Set(current.map(x=>String(x.id)));legacy.forEach(x=>{if(!seen.has(String(x.id))){current.push({...x,status:x.status||"Unmatched"});seen.add(String(x.id))}});if(current.length!==read("sl_ent_bank_entries").length)write("sl_ent_bank_entries",current);return current}
 function parseCSV(input){
  const s=String(input||"").replace(/^\uFEFF/,"");let rows=[],row=[],cell="",quoted=false;
