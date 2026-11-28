@@ -1,4 +1,10 @@
 
+## Version 81.0 — Unified Vyapar-inspired workspace and complete business registers
+
+- Adds grouped navigation across sales, purchases, inventory, parties, accounts, reports and business tools.
+- Adds Other Income, Cheque Register, Loan Accounts, Delivery Challans and local Online Store catalogue setup.
+- Keeps the existing SmartLedger transaction engine, account storage, enterprise workflows, unit conversions and dashboard overview.
+
 ## Version 79.0 — Cloud sync, isolated branches and server-enforced staff roles
 
 - Firestore stores each business record under `accounts/{ownerUid}/branches/{branchId}/records`; staff membership is stored separately under the account.
