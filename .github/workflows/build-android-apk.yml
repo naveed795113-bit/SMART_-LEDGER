@@ -2,7 +2,7 @@ name: Build SmartLedger Android APK
 # v89 full operational workflow and signed Android release validation
 
 concurrency:
-  group: smartledger-android-${{ github.ref }}
+  group: smartledger-android-v89-${{ github.ref }}
   cancel-in-progress: true
 
 on:
