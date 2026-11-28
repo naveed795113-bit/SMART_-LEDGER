@@ -7,10 +7,10 @@
   const ACCOUNT_KEY = "sl_chart_accounts";
   const JOURNAL_KEY = "sl_account_journals";
   const defaults = [
-    ["1000","Cash in Hand","Asset"],["1010","Bank Account","Asset"],
+    ["1000","Cash in Hand","Asset"],["1010","Bank Account","Asset"],["1190","Cheques in Hand","Asset"],["1400","Loans Receivable","Asset"],
     ["1100","Accounts Receivable","Asset"],["1200","Inventory Asset","Asset"],
     ["1300","Input GST Credit","Asset"],["2000","Accounts Payable","Liability"],
-    ["2100","Output GST Payable","Liability"],["2200","Other Current Liabilities","Liability"],
+    ["2100","Output GST Payable","Liability"],["2200","Other Current Liabilities","Liability"],["2300","Loans Payable","Liability"],
     ["3000","Owner's Capital","Equity"],["3100","Retained Earnings","Equity"],
     ["4000","Sales Revenue","Income"],["4100","Other Income","Income"],
     ["5000","Cost of Goods Sold","Expense"],["5100","Purchase Expense","Expense"],
