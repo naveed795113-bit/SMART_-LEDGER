@@ -35,6 +35,10 @@ function css(){
 "#view .sl83-actions button{min-height:38px;padding:8px 12px;border:1px solid var(--line,#dce2e7);border-radius:8px;background:var(--card,#fff);color:var(--text,#263442);font-weight:650;font-size:12px}",
 "#view .sl83-actions button.primary{background:var(--accent,#315f7c);border-color:var(--accent,#315f7c);color:#fff}",
 "@media(max-width:600px){#view .sl83-actions button{flex:1 1 calc(50% - 6px);min-width:0}}",
+"#view .sl83-moregrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0 18px}",
+"#view .sl83-moregrid button{min-width:0;padding:13px;text-align:left;border:1px solid var(--line,#dce2e7);border-radius:10px;background:var(--card,#fff);color:var(--text,#263442);font-weight:650;font-size:12px}",
+"#view .sl83-moregrid small{display:block;margin-top:5px;color:var(--muted,#78838e);font-size:10px;font-weight:400}",
+"#view .sl83-moregroup{margin:14px 0}#view .sl83-moregroup h2{font-size:13px;letter-spacing:.6px;margin:0 0 8px}",
 "body.theme-dark #nav .sl83-link{color:#dce5ec}body.theme-dark #nav .sl83-link.active{background:#293b49;color:#d7eafa}"
  ].join("");
  document.head.appendChild(s);
@@ -52,8 +56,12 @@ function decorate(page){
  v.prepend(bar);
 }
 function activate(p){document.querySelectorAll("#nav [data-page],#mobileNav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p||(b.dataset.page==="More"&&!["Dashboard","Sales","Purchases","Items"].includes(p))))}
+function renderMore(){
+ const v=$("#view");if(!v)return;
+ v.innerHTML='<div class="welcome"><div><h1>All business modules</h1><div class="muted">Choose a workflow to continue</div></div></div>'+groups.map(([label,links])=>'<section class="sl83-moregroup"><h2>'+label+'</h2><div class="sl83-moregrid">'+links.filter(x=>x[1]!=="Dashboard").map(([name,page])=>'<button type="button" onclick="go('+JSON.stringify(page)+')">'+name+'<small>Open '+name.toLowerCase()+'</small></button>').join("")+'</div></section>').join("");
+}
 function init(){
- css();buildNav();
+ css();buildNav();window.morePage=renderMore;
  const original=window.go;
  if(typeof original==="function"&&!original.__sl83){const wrapped=function(p){const r=original.apply(this,arguments);activate(p);if(p==="Dashboard"){const v=$("#view");if(v)delete v.dataset.sl83;document.body.classList.add("module-dashboard")}else{document.body.classList.remove("module-dashboard");requestAnimationFrame(()=>decorate(p))}return r};wrapped.__sl83=true;window.go=wrapped}
  const view=$("#view");
