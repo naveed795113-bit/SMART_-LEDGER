@@ -25,8 +25,8 @@
   const fmt = value => "₹"+n(value).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
   const dateNow = () => new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
   const accounts = () => {
-    let a=read(ACCOUNT_KEY);
-    if(!a.length){a=defaults.map(x=>({...x}));write(ACCOUNT_KEY,a);}
+    let a=read(ACCOUNT_KEY),missing=defaults.filter(d=>!a.some(x=>String(x.code)===String(d.code)));
+    if(!a.length||missing.length){a=a.concat(missing.map(x=>({...x})));write(ACCOUNT_KEY,a);}
     return a.filter(x=>x.active!==false);
   };
   const journals = () => read(JOURNAL_KEY);
