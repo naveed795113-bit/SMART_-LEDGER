@@ -27,3 +27,10 @@ assert.equal(firebase.hosting.rewrites[0].destination,"/store/index.html","Fireb
 assert.match(store,/verifySmartLedgerStorePayment/,"store verifies payments before order confirmation");
 assert.match(ui,/window\.go=function\(p\)/,"integration page is reachable through app navigation");
 console.log("SmartLedger provider UI and hosting route checks passed.");
+
+assert.match(backend,/async function finalizeStoreOrder/,"paid orders use an atomic finalization transaction");
+assert.match(backend,/p\.stock=Number\(p\.stock\)-Number\(line\.quantity\)/,"captured online orders reserve stock in the public catalogue");
+assert.match(backend,/finalizeStoreOrder\(ref,pid\)/,"verified checkout finalizes the order");
+assert.match(backend,/finalizeStoreOrder\(q\.docs\[0\]\.ref,p\.id\)/,"captured-payment webhook finalizes the order");
+assert.match(ui,/sl82SyncStock/,"owner can sync published stock back to local inventory");
+console.log("SmartLedger online order stock finalization checks passed.");
