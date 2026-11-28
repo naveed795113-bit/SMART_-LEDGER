@@ -12,6 +12,8 @@ on:
       - "smartledger-batch-workflow-v84.js"
       - "smartledger-document-workflow-v85.js"
       - "smartledger-v86-parity-engine.js"
+      - "accounting.js"
+      - "tests/v18-accounting.mjs"
       - "tests/v86-parity-engine.mjs"
       - "tests/document-workflow-v85.mjs"
       - "tests/batch-workflow-v84.mjs"
@@ -55,8 +57,11 @@ jobs:
           node --check smartledger-batch-workflow-v84.js
           node --check smartledger-document-workflow-v85.js
           node --check smartledger-v86-parity-engine.js
+          node --check accounting.js
           node --check functions/index.js
           node --check functions/integrations.js
+      - name: Test chart-of-accounts migration and double-entry journal controls
+        run: node tests/v18-accounting.mjs
       - name: Test external provider integration contracts
         run: node tests/provider-integrations-v82.mjs
       - name: Test unit master, inventory, sales and purchase conversions
