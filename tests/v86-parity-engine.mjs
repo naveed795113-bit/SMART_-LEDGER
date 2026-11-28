@@ -12,7 +12,7 @@ put("customers",[{name:"Customer A"}]);put("suppliers",[{name:"Supplier A"}]);
 put("payments",[{id:"pay1",type:"Customer",party:"Customer A",amount:150,reference:"R-1",date:"2026-11-28",mode:"UPI"}]);
 put("sales",[{id:11,invoice:"INV-1",party:"Customer A",date:"2026-11-28",total:300,paid:50,balanceDue:250}]);
 put("cash",[{id:"cash1",date:"2026-11-28",type:"Money In",method:"UPI",note:"Receipt",amount:150}]);
-put("bank",[{id:"bank1",date:"2026-11-28",description:"UPI receipt",amount:150,direction:"Credit",status:"Unmatched"}]);
+ls.setItem("sl_ent_bank_entries",JSON.stringify([{id:"bank1",date:"2026-11-28",description:"UPI receipt",amount:150,direction:"Credit",status:"Unmatched"}]));
 w.eval(readFileSync("smartledger-v86-parity-engine.js","utf8"));
 assert.equal(w.smartLedgerV86.version,86);
 w.go("Workflow Centre");w.document.querySelector("#qnew").click();
