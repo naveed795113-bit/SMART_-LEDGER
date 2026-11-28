@@ -231,10 +231,10 @@ SmartLedger now includes a provider integration dashboard and server-side adapte
 - The public storefront is hosted by Firebase Hosting at `https://smart-ledger-288a4.web.app/store/<store-slug>`.
 - In SmartLedger, open **Integrations → Public online store**, enter the store profile and publish the catalogue.
 - Catalogue publication requires a signed-in SmartLedger user. Product details are copied from the local inventory at publish time; republish after stock or price changes.
-- Public orders are stored in Firestore. Online orders do not silently create local sales invoices or deduct local stock; reconcile and post paid orders in SmartLedger before dispatch.
+- Public orders are stored in Firestore. Captured payments atomically decrement the published online catalogue stock. Use **Sync Store Stock to Inventory** in Integrations to copy the published quantities back to matching local items. Orders are not automatically posted as local sales invoices; reconcile and post paid orders in SmartLedger before dispatch.
 
 ### Razorpay
-- The storefront creates Razorpay Orders on the server, opens Razorpay Checkout, verifies the checkout signature server-side and accepts signed payment-captured webhooks.
+- The storefront creates Razorpay Orders on the server, opens Razorpay Checkout, verifies the checkout signature, confirms captured status and exact amount through Razorpay's API, and accepts signed payment-captured webhooks.
 - Create and activate a Razorpay merchant account. Start in Test Mode.
 - In Firebase Console → Functions → Secrets, create these secrets: `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, and `RAZORPAY_WEBHOOK_SECRET`.
 - Configure the Razorpay webhook URL as `https://asia-south1-smart-ledger-288a4.cloudfunctions.net/razorpaySmartLedgerWebhook` and subscribe to `payment.captured`.
