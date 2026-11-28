@@ -31,9 +31,9 @@ const aliases={
 const hubs={
  Sale:[['Sale Invoices','Sales'],['Payment In','Ledgers'],['Sale Return','Sales'],['Sale Order','Sales'],['Delivery Challan','Sales'],['Estimate / Quotation','Quotations'],['Proforma Invoice','Sales'],['POS Billing','Sales']],
  Purchase:[['Purchase Bills','Purchases'],['Payment Out','Ledgers'],['Purchase Return','Purchases'],['Purchase Order','Purchase Orders'],['Expense Bills','Expenses']],
- Expense:[['Add Expense','Expenses'],['Expense Categories','Expenses'],['Expense Reports','Reports']],
+ Expense:[['Add Expense','Expenses'],['Expense Categories','Expense Categories'],['Expense Reports','Reports']],
  'Other Income':[['Record Other Income','Other Income'],['Income Ledger','Ledgers'],['Income Reports','Reports']],
- 'Cash & Bank':[['Cash Account','Cash & Bank'],['Bank Accounts','Cash & Bank'],['Bank Reconciliation','Bank Reconciliation'],['Cheque Management','Cheque Register']],
+ 'Cash & Bank':[['Cashbook','Cashbook'],['Bank Accounts','Bank Accounts'],['Bank Reconciliation','Bank Reconciliation'],['Cheque Management','Cheque Register']],
  Items:[['Item List','Items'],['Add Item','Add Item'],['Import Items','Utilities'],['Bulk Actions','Items'],['Item Categories','Items'],['Barcode','Items'],['Godown / Warehouse','Godowns & Transfers'],['Stock Adjustment','Items'],['Units & Conversions','Units & Conversions'],['Stock Summary','Stock Summary'],['Batch / Expiry','Batch & Expiry'],['Manufacturing','Manufacturing']],
  Parties:[['Customers','Customers'],['Suppliers','Suppliers'],['Party Ledger','Ledgers'],['Outstanding','Ledgers'],['Payment Reminder','Customers'],['Party Groups','Customers'],['Import Parties','Utilities']],
  'My Online Store':[['Online Store','Online Store'],['Store Catalogue','Online Store'],['Online Orders','Online Store']],
@@ -70,7 +70,7 @@ function dashboard(){
  const view=$('#view');if(!view)return;
  view.innerHTML='<div class="v88-dashboard-head"><div><h1>Business Dashboard</h1><p>Live business snapshot · '+escape(now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+'</p></div><div class="v88-dash-actions"><button onclick="saleForm()">＋ New Sale</button><button onclick="purchaseForm()">＋ Purchase</button></div></div>'+
  '<section class="v88-period-grid">'+kpi('Sales · Today',money(sDay),'Daily sales')+kpi('Sales · This week',money(sWeek),'Last 7 days')+kpi('Sales · This month',money(sMonth),'Current month')+kpi('Sales · This year',money(sYear),'Current year')+'</section>'+
- '<section class="v88-summary-grid">'+kpi('Total Purchases',money(t.purchases||sum(purchases,x=>x.total)),'Recorded supplier bills')+kpi('Net Profit / Loss',money(t.profit),'Estimated from recorded transactions')+kpi('Receivables',money(typeof outstandingTotal==='function'?outstandingTotal('Customer'):0),'Money due from customers')+kpi('Payables',money(typeof outstandingTotal==='function'?outstandingTotal('Supplier'):0),'Money due to suppliers')+kpi('Cash & Bank',money(sum(data('cashbook'),x=>x.in-x.out)),'Based on recorded cashbook movements')+kpi('Inventory Value',money(sum(items,x=>n(x.qty)*n(x.purchase??x.purchasePrice))),'At purchase cost')+'</section>'+
+ '<section class="v88-summary-grid">'+kpi('Total Purchases',money(t.purchases||sum(purchases,x=>x.total)),'Recorded supplier bills')+kpi('Net Profit / Loss',money(t.profit),'Estimated from recorded transactions')+kpi('Receivables',money(typeof outstandingTotal==='function'?outstandingTotal('Customer'):0),'Money due from customers')+kpi('Payables',money(typeof outstandingTotal==='function'?outstandingTotal('Supplier'):0),'Money due to suppliers')+kpi('Cash & Bank',money(sum(data('cash'),x=>(x.type==='Money In'?1:-1)*Number(x.amount||0))),'Based on recorded cashbook movements')+kpi('Inventory Value',money(sum(items,x=>n(x.qty)*n(x.purchase??x.purchasePrice))),'At purchase cost')+'</section>'+
  '<section class="v88-dashboard-columns"><div class="card"><div class="sectionhead"><h2>Recent Transactions</h2><button class="btn soft" onclick="go(\'Reports\')">View reports</button></div><div class="tablewrap"><table><thead><tr><th>Type</th><th>Party</th><th>Date</th><th>Amount</th></tr></thead><tbody>'+recentRows+'</tbody></table></div></div><div class="card"><div class="sectionhead"><h2>Low Stock Alerts</h2><button class="btn soft" onclick="go(\'Stock Alerts\')">View all</button></div>'+(low.length?low.slice(0,8).map(x=>'<div class="v88-alert-row"><b>'+escape(x.name)+'</b><span>'+n(x.qty)+' '+escape(x.unit||'')+'</span></div>').join(''):'<p class="muted">No low-stock items.</p>')+'</div></section>'+
  '<section class="v88-dashboard-shortcuts"><h2>Quick Access</h2>'+[['Sale','Sale'],['Purchase','Purchase'],['Items','Items'],['Parties','Parties'],['Cash & Bank','Cash & Bank'],['Reports','Reports'],['Other Income','Other Income'],['Settings','Settings']].map(x=>'<button onclick="go(\''+x[1]+'\')">'+x[0]+' <span>›</span></button>').join('')+'</section>';
 }
@@ -80,7 +80,7 @@ function hub(key){
  return true;
 }
 const oldRender=window.render;
-const topPages=new Set(['Sale','Purchase','Expense','Parties','My Online Store','Backup / Restore','Utilities','Rewards','Help & Support']);
+const topPages=new Set(['Sale','Purchase','Expense','Cash & Bank','Parties','My Online Store','Backup / Restore','Utilities','Rewards','Help & Support']);
 window.render=function(){
  const p=page;
  if(p==='Dashboard'){if(typeof applyModuleTheme==='function')applyModuleTheme();dashboard();return;}
