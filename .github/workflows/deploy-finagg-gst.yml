@@ -16,12 +16,16 @@ jobs:
           FINAGG_API_KEY: ${{ secrets.FINAGG_API_KEY }}
           FINAGG_VERSION: ${{ secrets.FINAGG_VERSION }}
           FINAGG_GSP_VERSION: ${{ secrets.FINAGG_GSP_VERSION }}
+          FINAGG_ENV: ${{ secrets.FINAGG_ENV }}
         run: |
           test -n "$FINAGG_API_KEY" || { echo "Add FINAGG_API_KEY as a GitHub Actions secret after FinAGG onboarding." >&2; exit 1; }
           test -n "$FINAGG_VERSION" || { echo "Add the exact FINAGG_VERSION supplied by FinAGG as a GitHub Actions secret." >&2; exit 1; }
           test -n "$FINAGG_GSP_VERSION" || { echo "Add the exact FINAGG_GSP_VERSION supplied by FinAGG as a GitHub Actions secret." >&2; exit 1; }
           echo "FINAGG_VERSION=$FINAGG_VERSION" >> "$GITHUB_ENV"
           echo "FINAGG_GSP_VERSION=$FINAGG_GSP_VERSION" >> "$GITHUB_ENV"
+          FINAGG_ENV="${FINAGG_ENV:-sandbox}"
+          case "$FINAGG_ENV" in sandbox|production) ;; *) echo "FINAGG_ENV must be sandbox or production." >&2; exit 1;; esac
+          echo "FINAGG_ENV=$FINAGG_ENV" >> "$GITHUB_ENV"
       - name: Authenticate Firebase
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SMART_LEDGER_288A4 }}
