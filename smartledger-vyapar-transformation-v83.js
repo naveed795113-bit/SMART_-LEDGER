@@ -34,6 +34,9 @@ function css(){
 "#view .sl83-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:11px;background:var(--card,#fff);border:1px solid var(--line,#dce2e7);border-radius:12px}",
 "#view .sl83-actions button{min-height:38px;padding:8px 12px;border:1px solid var(--line,#dce2e7);border-radius:8px;background:var(--card,#fff);color:var(--text,#263442);font-weight:650;font-size:12px}",
 "#view .sl83-actions button.primary{background:var(--accent,#315f7c);border-color:var(--accent,#315f7c);color:#fff}",
+"#view .sl83-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:7px;margin:0 0 12px}",
+"#view .sl83-filters input{min-width:0;padding:9px;border:1px solid #d7e0e8;border-radius:7px;background:#fff;color:#263442}",
+"@media(max-width:600px){#view .sl83-filters{grid-template-columns:1fr 1fr}#view .sl83-filters input:first-child{grid-column:1/-1}}",
 "@media(max-width:600px){#view .sl83-actions button{flex:1 1 calc(50% - 6px);min-width:0}}",
 "#view .sl83-moregrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0 18px}",
 "#view .sl83-moregrid button{min-width:0;padding:13px;text-align:left;border:1px solid var(--line,#dce2e7);border-radius:10px;background:var(--card,#fff);color:var(--text,#263442);font-weight:650;font-size:12px}",
@@ -69,6 +72,19 @@ function decorate(page){
  const bar=document.createElement("div");bar.className="sl83-actions";bar.setAttribute("aria-label",page+" workflows");
  rows.forEach(([label,fn,primary])=>{const b=document.createElement("button");b.type="button";b.textContent=label;if(primary)b.className="primary";b.onclick=fn;bar.appendChild(b)});
  v.prepend(bar);
+ if(page==="Purchases"){
+  const wrap=v.querySelector(".tablewrap"),table=wrap?.querySelector("table");
+  if(table){
+   const filters=document.createElement("div");filters.className="sl83-filters";filters.innerHTML='<input id="sl83PurchaseSearch" type="search" placeholder="Search bill or supplier"><input id="sl83PurchaseFrom" type="date" aria-label="From date"><input id="sl83PurchaseTo" type="date" aria-label="To date">';
+   bar.after(filters);
+   const trs=[...table.querySelectorAll("tbody tr")];trs.forEach(tr=>{const d=tr.cells[0]?.textContent?.trim()||"";tr.dataset.sl83Date=d;const action=tr.querySelector("button[onclick*=\"deleteTransaction\"]");const m=action?.getAttribute("onclick")?.match(/deleteTransaction\('purchases',\s*(\d+)\)/);if(m&&!tr.querySelector("[data-sl83-view]")){const b=document.createElement("button");b.type="button";b.className="btn";b.dataset.sl83View="1";b.textContent="View / PDF";b.onclick=()=>window.showPurchaseBill?.(Number(m[1]));action.parentElement?.prepend(b)}});
+   const apply=()=>{const q=filters.querySelector("#sl83PurchaseSearch").value.toLowerCase(),from=filters.querySelector("#sl83PurchaseFrom").value,to=filters.querySelector("#sl83PurchaseTo").value;trs.forEach(tr=>{const d=tr.dataset.sl83Date||"",okText=tr.textContent.toLowerCase().includes(q),okFrom=!from||d>=from,okTo=!to||d<=to;tr.hidden=!(okText&&okFrom&&okTo)})};
+   filters.addEventListener("input",apply);filters.addEventListener("change",apply);
+  }
+ }
+ if(page==="Expenses"){
+  const table=v.querySelector(".tablewrap table");if(table){const trs=[...table.querySelectorAll("tbody tr")],f=document.createElement("input");f.type="search";f.placeholder="Search expense, category or payment mode";f.className="search";f.style.cssText="width:100%;margin:0 0 12px;padding:10px;border:1px solid #d7e0e8;border-radius:7px";bar.after(f);f.addEventListener("input",()=>{const q=f.value.toLowerCase();trs.forEach(tr=>tr.hidden=!tr.textContent.toLowerCase().includes(q))})}
+ }
 }
 function activate(p){document.querySelectorAll("#nav [data-page],#mobileNav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p||(b.dataset.page==="More"&&!["Dashboard","Sales","Purchases","Items"].includes(p))))}
 function renderMore(){
