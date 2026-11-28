@@ -29,8 +29,8 @@ const aliases={
  'Stock Summary':'Stock Summary','Low Stock':'Stock Alerts','GST Reports':'Tax Reports','Backup':'Backup / Restore','Restore':'Backup / Restore','Import / Export':'Utilities'
 };
 const hubs={
- Sale:[['Sale Invoices','Sales'],['Payment In','Ledgers'],['Sale Return','Sales'],['Sale Order','Sales'],['Delivery Challan','Sales'],['Estimate / Quotation','Quotations'],['Proforma Invoice','Sales'],['POS Billing','Sales']],
- Purchase:[['Purchase Bills','Purchases'],['Payment Out','Ledgers'],['Purchase Return','Purchases'],['Purchase Order','Purchase Orders'],['Expense Bills','Expenses']],
+ Sale:[['Sale Invoices','Sales'],['Payment In','Ledgers'],['Sale Return','Sales'],['Sale Order','Enterprise Sales Orders'],['Delivery Challan','Delivery Challans'],['Estimate / Quotation','Enterprise Quotations'],['Proforma Invoice','Enterprise Quotations'],['POS Billing','POS Billing']],
+ Purchase:[['Purchase Bills','Purchases'],['Payment Out','Ledgers'],['Purchase Return','Purchases'],['Purchase Order','Enterprise Purchase Orders'],['Expense Bills','Expenses']],
  Expense:[['Add Expense','Expenses'],['Expense Categories','Expense Categories'],['Expense Reports','Reports']],
  'Other Income':[['Record Other Income','Other Income'],['Income Ledger','Ledgers'],['Income Reports','Reports']],
  'Cash & Bank':[['Cashbook','Cashbook'],['Bank Accounts','Bank Accounts'],['Bank Reconciliation','Bank Reconciliation'],['Cheque Management','Cheque Register']],
