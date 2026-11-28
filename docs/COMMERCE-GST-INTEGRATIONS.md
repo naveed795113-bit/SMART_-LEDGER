@@ -28,7 +28,7 @@ The current adapter implements authenticated GSTIN lookup only. Configure the Fi
 firebase functions:secrets:set FINAGG_API_KEY --project smart-ledger-288a4
 ```
 
-Set the exact provider-confirmed `FINAGG_VERSION` and `FINAGG_GSP_VERSION` values as Functions environment parameters. The endpoint/version path and authentication header must be confirmed against the merchant's FinAGG onboarding pack before use. Do not guess provider API versions.
+Add the exact provider-confirmed `FINAGG_VERSION` and `FINAGG_GSP_VERSION` values as GitHub Actions repository secrets with those exact names. The GST deployment workflow passes them to Firebase Functions at deploy time. The endpoint/version path and authentication header must be confirmed against the merchant's FinAGG onboarding pack before use. Do not guess provider API versions. After setting `FINAGG_API_KEY` in Firebase Secret Manager and both version secrets in GitHub, run **Deploy SmartLedger FinAGG GST lookup** from GitHub Actions.
 
 **GST return filing, e-invoice IRN generation and e-waybill generation are not implemented or authorised by this lookup endpoint.** Those workflows require the exact GSP API specifications, sandbox credentials, GSTIN authorisation/consent, testing and production enablement from FinAGG/GSTN. Until then, GST screens remain preparation/working-paper tools and must not display a filed/submitted status.
 
