@@ -42,8 +42,8 @@ window.sl89ProductionForm=id=>{
  const outputQty=bom.outputQty*count,totalCost=needs.reduce((s,c)=>s+c.qty*N(items().find(p=>p.name===c.item)?.purchase),0);
  // Validate all stock first, then commit component and finished-goods movements together.
  needs.forEach(c=>setQty(c.item,location,qtyAt(c.item,location)-c.qty));
- let existing=qtyAt(out.name,location),newQty=existing+outputQty;setQty(out.name,location,newQty);
- out.purchase=(N(out.purchase)*existing+totalCost)/(newQty||1);syncTotals();
+ let existing=qtyAt(out.name,location),stockRows=stock().filter(v=>v.item===out.name),allExisting=stockRows.length?stockRows.reduce((sum,v)=>sum+N(v.qty),0):N(out.qty),newQty=existing+outputQty;setQty(out.name,location,newQty);
+ out.purchase=(N(out.purchase)*allExisting+totalCost)/(allExisting+outputQty||1);syncTotals();
  let record={id:ID(),date:$("#spdate").value,reference:$("#spref").value.trim()||("PR-"+Date.now()),bomId:bom.id,finishedItem:out.name,outputQty,totalCost,unitCost:outputQty?totalCost/outputQty:0,components:needs,location,status:"Posted",createdAt:new Date().toISOString()};
  let hist=runs();hist.push(record);write("sl_v89_production",hist);close();manufacturingPage();toast("Production posted. Raw materials consumed and finished stock increased.");
  };
