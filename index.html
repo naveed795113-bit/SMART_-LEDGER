@@ -920,9 +920,9 @@ function filterRows(q,id){
 function stopItemScanner(){window.itemScanActive=false;if(window.itemScanStream)window.itemScanStream.getTracks().forEach(t=>t.stop());window.itemScanStream=null}
 function listExpenses(){let a=get('expenses');$('#view').innerHTML='<div class="sectionhead"><div><h2>Expenses</h2><div class="muted">Track operating costs</div></div><button class="btn primary" onclick="expenseForm()">＋ Add expense</button></div><div class="tablewrap"><table><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th>Actions</th></tr>'+a.map((x,i)=>'<tr><td>'+x.date+'</td><td>'+x.category+'</td><td>'+x.note+'</td><td>'+money(x.amount)+'</td><td><button class="btn" onclick="editExpense('+i+')">Edit</button> <button class="btn" onclick="deleteExpense('+i+')">Delete</button></td></tr>').join('')+'</table></div>'}
 function exportData(){
- const keys=Object.values(db).concat(["sl_v81_other_income","sl_v81_cheques","sl_v81_loans","sl_v81_delivery_challans","sl_v81_store"]),profileKeys=["bizname","bizaddress","bizphone","bizphone2","gstin","bizlogo","bizsignature"];
+ const keys=Object.values(db).concat(["sl_v81_other_income","sl_v81_cheques","sl_v81_loans","sl_v81_delivery_challans"]),profileKeys=["bizname","bizaddress","bizphone","bizphone2","gstin","bizlogo","bizsignature"];
  const data={};
- keys.forEach(key=>{try{const value=JSON.parse(localStorage.getItem(key)||"[]");data[key]=value}catch(_){data[key]=[]}});
+ keys.forEach(key=>{try{const value=JSON.parse(localStorage.getItem(key)||"[]");data[key]=value}catch(_){data[key]=[]}});\n try{data["sl_v81_store"]=JSON.parse(localStorage.getItem("sl_v81_store")||"{}")}catch(_){data["sl_v81_store"]={}}
  const profile={address:localStorage.bizaddress||"",signature:localStorage.bizsignature||"",logo:localStorage.bizlogo||"",name:localStorage.bizname||"",phone:localStorage.bizphone||"",phone2:localStorage.bizphone2||"",gstin:localStorage.gstin||""};profileKeys.forEach(key=>{if(localStorage.getItem(key)!==null)profile[key]=localStorage.getItem(key)});
  const backup={app:"SmartLedger",schemaVersion:BACKUP_SCHEMA_VERSION,exportedAt:new Date().toISOString(),data,chartOfAccounts:JSON.parse(localStorage.getItem("sl_chart_accounts")||"[]"),accountJournals:JSON.parse(localStorage.getItem("sl_account_journals")||"[]"),profile};
  data["sl_chart_accounts"]=backup.chartOfAccounts;
