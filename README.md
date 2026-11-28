@@ -257,10 +257,11 @@ SmartLedger now includes a provider integration dashboard and server-side adapte
 - GST return access requires the taxpayer OTP-consent flow. This release does not submit GST returns, generate IRNs or file e-way bills. Those operations must be enabled against the exact FinAGG product/API scope and taxpayer authorisation before use.
 
 ### Deployment
-1. Ensure the existing GitHub Actions secret `FIREBASE_SERVICE_ACCOUNT_SMART_LEDGER_288A4` is configured with Hosting and Functions deployment permissions.
-2. In Firebase Console, create the provider secrets listed above (secret values are issued by each provider).
-3. Run **Deploy SmartLedger Firebase Hosting** to publish the storefront.
-4. Run **Deploy SmartLedger commerce and GST functions** after all required secrets exist.
-5. Test storefront orders with Razorpay Test Mode and verify the webhook delivery before switching to live credentials.
+1. In Firebase Console → Project settings → Service accounts, generate a private key for a deployment service account with the required Firebase Hosting / Functions deployment permissions.
+2. In GitHub → repository Settings → Secrets and variables → Actions, add the complete service-account JSON as `FIREBASE_SERVICE_ACCOUNT_SMART_LEDGER_288A4`. Never commit this JSON.
+3. In Firebase Console → Functions → Secrets, provision `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` and `FINAGG_API_KEY` using values issued by those providers.
+4. Configure `FINAGG_VERSION`, `FINAGG_GSP_VERSION` and `FINAGG_ENV` using the exact values supplied by FinAGG. The code intentionally refuses to guess the API versions.
+5. Run **Deploy SmartLedger Firebase Hosting** to publish the storefront, then **Deploy SmartLedger commerce and GST functions** to deploy only the provider endpoints.
+6. Test storefront orders with Razorpay Test Mode and verify webhook delivery before switching to live credentials.
 
 The integration source is syntax-checked and covered by `tests/provider-integrations-v82.mjs`. Provider account approval, API access and live credentials are external prerequisites; source-code integration does not mean a merchant account has already been activated.
