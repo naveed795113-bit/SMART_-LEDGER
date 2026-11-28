@@ -1,0 +1,26 @@
+import {readFileSync} from "node:fs";
+import assert from "node:assert/strict";
+import {JSDOM,VirtualConsole} from "jsdom";
+const html='<!doctype html><html><head></head><body><div id="pagetitle"></div><div id="view"></div></body></html>';
+const vc=new VirtualConsole(),errors=[];
+vc.on("jsdomError",e=>errors.push(e.message));
+const dom=new JSDOM(html,{url:"https://smartledger.test",runScripts:"dangerously",pretendToBeVisual:true,virtualConsole:vc,beforeParse(w){
+ w.get=k=>k==="sales"?[]:k==="purchases"?[]:[];
+ w.toast=()=>{};w.alert=()=>{};w.confirm=()=>true;
+ w.entConvertQuote=()=>{};w.entFulfilOrder=()=>{};w.entReceivePO=()=>{};
+ w.go=p=>{w.document.querySelector("#view").textContent="base "+p};
+}});
+const w=dom.window,ls=w.localStorage;
+ls.setItem("sl_ent_quotes",JSON.stringify([{id:"q1",ref:"QT1",party:"A",status:"Preparing",invoice:"SI1"}]));
+ls.setItem("sl_ent_sales_orders",JSON.stringify([{id:"o1",ref:"SO1",party:"A",status:"Preparing",invoice:"SI2"}]));
+ls.setItem("sl_ent_purchase_orders",JSON.stringify([{id:"p1",ref:"PO1",party:"B",status:"Receiving",receivingInvoice:"PB1"}]));
+w.get=k=>k==="sales"?[{invoice:"SI1"}]:k==="purchases"?[{invoice:"PB1"}]:[];
+w.eval(readFileSync("smartledger-document-workflow-v85.js","utf8"));
+assert.equal(JSON.parse(ls.getItem("sl_ent_quotes"))[0].status,"Converted");
+assert.equal(JSON.parse(ls.getItem("sl_ent_sales_orders"))[0].status,"Open","orphaned pending order recovers to Open");
+assert.equal(JSON.parse(ls.getItem("sl_ent_purchase_orders"))[0].status,"Received");
+w.go("Document Workflow");
+assert.match(w.document.querySelector("#view").textContent,/Document workflow control/);
+assert.equal(w.document.querySelectorAll("#view tbody tr").length,3);
+assert.deepEqual(errors,[]);
+console.log("SmartLedger v85 document workflow reconciliation tests passed.");
