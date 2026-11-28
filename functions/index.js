@@ -69,5 +69,5 @@ exports.smartLedgerAI = onRequest({ region: REGION, secrets: [OPENAI_API_KEY], t
   }
 });
 
-// Optional commerce, payments and GST provider endpoints.
+// Public-store order management and GST provider endpoints.
 Object.assign(exports, require("./integrations"));
