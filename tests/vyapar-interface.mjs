@@ -23,4 +23,5 @@ assert.ok(!/body\.theme-dark:not\(/.test(css),"no obsolete dark-mode class selec
 w.document.body.classList.remove("module-dashboard");
 assert.ok(w.document.body.classList.contains("module-dashboard")===false,"normal workspace can use the non-dashboard style scope");
 console.log("Vyapar-inspired interface isolation, loading and responsive-style tests passed.");
+await new Promise(resolve=>setTimeout(resolve,0));
 dom.window.close();
