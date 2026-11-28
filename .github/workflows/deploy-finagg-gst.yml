@@ -1,0 +1,34 @@
+name: Deploy SmartLedger FinAGG GST lookup
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy-gst-lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate provider configuration
+        env:
+          FINAGG_VERSION: ${{ secrets.FINAGG_VERSION }}
+          FINAGG_GSP_VERSION: ${{ secrets.FINAGG_GSP_VERSION }}
+        run: |
+          test -n "$FINAGG_VERSION" || { echo "Add the exact FINAGG_VERSION supplied by FinAGG as a GitHub Actions secret." >&2; exit 1; }
+          test -n "$FINAGG_GSP_VERSION" || { echo "Add the exact FINAGG_GSP_VERSION supplied by FinAGG as a GitHub Actions secret." >&2; exit 1; }
+          echo "FINAGG_VERSION=$FINAGG_VERSION" >> "$GITHUB_ENV"
+          echo "FINAGG_GSP_VERSION=$FINAGG_GSP_VERSION" >> "$GITHUB_ENV"
+      - name: Authenticate Firebase
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SMART_LEDGER_288A4 }}
+        run: |
+          test -n "$FIREBASE_SERVICE_ACCOUNT" || { echo "Missing FIREBASE_SERVICE_ACCOUNT_SMART_LEDGER_288A4 repository secret." >&2; exit 1; }
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-service-account.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-service-account.json" >> "$GITHUB_ENV"
+      - name: Install Functions dependencies
+        working-directory: functions
+        run: npm install --omit=dev
+      - name: Deploy GST lookup only
+        run: firebase deploy --only functions:smartLedgerGstLookup --project smart-ledger-288a4 --non-interactive
