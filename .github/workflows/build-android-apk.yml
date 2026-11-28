@@ -1,5 +1,5 @@
 name: Build SmartLedger Android APK
-# v90 full operational workflow and signed Android release validation
+# v90.1 full operational workflow, reconciliation hardening and signed Android release validation
 
 concurrency:
   group: smartledger-android-v90-${{ github.ref }}
