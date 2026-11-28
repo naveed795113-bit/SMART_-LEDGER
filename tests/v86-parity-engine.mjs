@@ -1,7 +1,7 @@
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import {JSDOM,VirtualConsole} from "jsdom";
-const dom=new JSDOM('<!doctype html><html><body><div id="pagetitle"></div><div id="view"></div><div id="modaltitle"></div><div id="modalbody"></div></body></html>',{url:"https://smartledger.test",runScripts:"dangerously",pretendToBeVisual:true,virtualConsole:new VirtualConsole(),beforeParse(w){
+const dom=new JSDOM('<!doctype html><html><body><div id="pagetitle"></div><div id="view"></div><div id="modal"><div id="modaltitle"></div><div id="modalbody"></div></div></body></html>',{url:"https://smartledger.test",runScripts:"dangerously",pretendToBeVisual:true,virtualConsole:new VirtualConsole(),beforeParse(w){
  w.get=k=>{try{return JSON.parse(w.localStorage.getItem("sl_"+k)||"[]")}catch{return[]}};
  w.toast=()=>{};w.alert=()=>{};w.confirm=()=>true;w.closeModal=()=>{};w.saveReturn=(e,k)=>{w.localStorage.setItem("sl_"+(k==="sales"?"salesReturns":"purchaseReturns"),JSON.stringify([{id:"ret1",date:"2026-11-28",amount:40,tax:2,cost:25,settlement:"balance",kind:"Sales return",invoice:"INV-1"}]))};w.saveAdjustment=()=>{w.localStorage.setItem("sl_adjustments",JSON.stringify([{id:"adj1",date:"2026-11-28",item:"Rice",before:20,after:18}]))};w.go=p=>{w.document.querySelector("#view").textContent=p};
 }});
@@ -15,7 +15,7 @@ put("cash",[{id:"cash1",date:"2026-11-28",type:"Money In",method:"UPI",note:"Rec
 ls.setItem("sl_ent_bank_entries",JSON.stringify([{id:"bank1",date:"2026-11-28",description:"UPI receipt",amount:150,direction:"Credit",status:"Unmatched"}]));
 w.eval(readFileSync("smartledger-v86-parity-engine.js","utf8"));
 assert.equal(w.smartLedgerV86.version,86);
-w.go("Workflow Centre");w.document.querySelector("#qnew").click();
+w.go("Workflow Centre");w.document.querySelector("#qnew").click();assert.equal(w.document.querySelector("#modal").classList.contains("show"),true,"document modal opens visibly");
 w.document.querySelector("#sl86-party").value="Customer A";
 let rows=[...w.document.querySelectorAll("#sl86-lines .sl86-line")];
 rows[0].querySelector(".sl86-item").value="0";rows[0].querySelector(".sl86-qty").value="2";rows[0].querySelector(".sl86-rate").value="100";rows[0].querySelector(".sl86-gst").value="5";
@@ -27,10 +27,10 @@ w.sl86AllocationForm();w.document.querySelector("#sl86-amount").value="100";
 w.document.querySelector("#sl86-alloc").dispatchEvent(new w.Event("submit",{bubbles:true,cancelable:true}));
 let sales=JSON.parse(ls.getItem("sl_sales"));assert.equal(sales[0].paid,150);assert.equal(sales[0].balanceDue,150);
 assert.equal(JSON.parse(ls.getItem("sl_ent_allocations")).length,1);
-w.sl86MatchBank("bank1");assert.equal(JSON.parse(ls.getItem("sl_ent_bank_entries"))[0].status,"Matched");assert.equal(JSON.parse(ls.getItem("sl_ent_reconciliations")).length,1);
+w.sl86MatchBank("bank1");assert.equal(JSON.parse(ls.getItem("sl_ent_bank_entries"))[0].status,"Matched");assert.equal(JSON.parse(ls.getItem("sl_ent_reconciliations")).length,1);\nconst csv="Date,Description,Debit,Credit\\n28/11/2026,ATM withdrawal,25,0";assert.deepEqual(w.sl86ImportBankCsv(csv),{added:1,skipped:0});assert.deepEqual(w.sl86ImportBankCsv(csv),{added:0,skipped:1},"duplicate statement rows are skipped");assert.equal(JSON.parse(ls.getItem("sl_ent_bank_entries")).length,2);
 const ok=w.smartLedgerV86.postJournal("test-source","2026-11-28","Test journal",[{account:"1000",debit:100,credit:0},{account:"4000",debit:0,credit:100}]);
 assert.equal(ok,true);assert.equal(w.smartLedgerV86.postJournal("test-source","2026-11-28","Duplicate",[{account:"1000",debit:100,credit:0},{account:"4000",debit:0,credit:100}]),false);
 assert.equal(JSON.parse(ls.getItem("sl_account_journals")).length,1);
 w.saveReturn({}, "sales");assert.equal(JSON.parse(ls.getItem("sl_account_journals")).length,2,"sales return posts balanced reversals");
 w.saveAdjustment({});assert.equal(JSON.parse(ls.getItem("sl_account_journals")).length,3,"stock adjustment posts inventory and variance entries");
-console.log("PASS SmartLedger v86: multi-item quotation, allocation balance update, bank reconciliation, balanced/idempotent journals, returns and stock adjustments.");
+console.log("PASS SmartLedger v86: multi-item quotation, allocation balance update, bank reconciliation CSV import, balanced/idempotent journals, returns and stock adjustments.");
