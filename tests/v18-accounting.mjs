@@ -13,10 +13,11 @@ const dom=new JSDOM(html,{url:"https://smartledger.test/",runScripts:"dangerousl
   w.HTMLAnchorElement.prototype.click=function(){};
 }});
 const {window:w}=dom;
+w.localStorage.setItem("sl_chart_accounts",JSON.stringify([{code:"1000",name:"Cash in Hand (existing)",type:"Asset",system:true,active:true},{code:"CUSTOM",name:"Custom account",type:"Asset",active:true}]));
 w.eval(accounting);
 w.go("Accounts");
 assert.match(w.document.querySelector("#view").textContent,/Accounts & general ledger/);
-assert.equal(JSON.parse(w.localStorage.getItem("sl_chart_accounts")).length,19);
+const migrated=JSON.parse(w.localStorage.getItem("sl_chart_accounts"));assert.equal(migrated.length,23,"new system accounts migrate into an existing chart");assert.equal(migrated.find(x=>x.code==="1000").name,"Cash in Hand (existing)","existing account customisation is preserved");assert.ok(migrated.some(x=>x.code==="1190")&&migrated.some(x=>x.code==="1400")&&migrated.some(x=>x.code==="2300"),"cheque and loan accounts are added");assert.ok(migrated.some(x=>x.code==="CUSTOM"),"custom accounts are preserved");
 w.newJournal();
 w.document.querySelector("#jdate").value="2026-11-24";
 w.document.querySelector("#jref").value="JV-TEST-001";
