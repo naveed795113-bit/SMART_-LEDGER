@@ -52,6 +52,8 @@ jobs:
           node --check smartledger-enterprise-v78.js
           node --check smartledger-cloud-v79.js
           node --check smartledger-v81-complete-vyapar.js
+          node --check smartledger-integrations-v82.js
+          node --check functions/integrations.js
           node --check offline-ocr-v69.js
           node --input-type=module --check < login-gate-v50.js
           node --check accounting.js
