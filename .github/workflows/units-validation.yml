@@ -60,6 +60,7 @@ jobs:
           node --check smartledger-document-workflow-v85.js
           node --check smartledger-v86-parity-engine.js
           node --check smartledger-v87-loan-settlements.js
+          node --check smartledger-v90-reconciliation-hardening.js
           node --check accounting.js
           node --check functions/index.js
           node --check functions/integrations.js
