@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {JSDOM,VirtualConsole} from "jsdom";
 const dom=new JSDOM('<!doctype html><html><body><div id="pagetitle"></div><div id="view"></div><div id="modal"><div id="modaltitle"></div><div id="modalbody"></div></div></body></html>',{url:"https://smartledger.test",runScripts:"dangerously",pretendToBeVisual:true,virtualConsole:new VirtualConsole(),beforeParse(w){
  w.get=k=>{try{return JSON.parse(w.localStorage.getItem("sl_"+k)||"[]")}catch{return[]}};
- w.toast=()=>{};w.alert=()=>{};w.confirm=()=>true;w.closeModal=()=>{};w.saveReturn=(e,k)=>{w.localStorage.setItem("sl_"+(k==="sales"?"salesReturns":"purchaseReturns"),JSON.stringify([{id:"ret1",date:"2026-11-28",amount:40,tax:2,cost:25,settlement:"balance",kind:"Sales return",invoice:"INV-1"}]))};w.saveAdjustment=()=>{w.localStorage.setItem("sl_adjustments",JSON.stringify([{id:"adj1",date:"2026-11-28",item:"Rice",before:20,after:18}]))};w.go=p=>{w.document.querySelector("#view").textContent=p};
+ w.toast=()=>{};w.alert=()=>{};w.confirm=()=>true;w.closeModal=()=>{};w.saveReturn=(e,k)=>{w.localStorage.setItem("sl_"+(k==="sales"?"salesReturns":"purchaseReturns"),JSON.stringify([{id:"ret1",date:"2026-11-28",amount:40,tax:2,cost:25,settlement:"balance",kind:"Sales return",invoice:"INV-1"}]))};w.saveAdjustment=()=>{w.localStorage.setItem("sl_adjustments",JSON.stringify([{id:"adj1",date:"2026-11-28",item:"Rice",before:20,after:18}]))};w.saveEditExpense=(e,i)=>{let a=JSON.parse(w.localStorage.getItem("sl_expenses")||"[]");a[i]={...a[i],amount:200};w.localStorage.setItem("sl_expenses",JSON.stringify(a))};w.deleteExpense=i=>{let a=JSON.parse(w.localStorage.getItem("sl_expenses")||"[]");a.splice(i,1);w.localStorage.setItem("sl_expenses",JSON.stringify(a))};w.deleteTransaction=(k,id)=>{let a=JSON.parse(w.localStorage.getItem("sl_"+k)||"[]").filter(x=>String(x.id)!==String(id));w.localStorage.setItem("sl_"+k,JSON.stringify(a))};w.go=p=>{w.document.querySelector("#view").textContent=p};
 }});
 const w=dom.window,ls=w.localStorage;
 const put=(k,v)=>ls.setItem("sl_"+k,JSON.stringify(v));
@@ -37,4 +37,12 @@ assert.equal(ok,true);assert.equal(w.smartLedgerV86.postJournal("test-source","2
 assert.equal(JSON.parse(ls.getItem("sl_account_journals")).length,1);
 w.saveReturn({}, "sales");assert.equal(JSON.parse(ls.getItem("sl_account_journals")).length,2,"sales return posts balanced reversals");
 w.saveAdjustment({});assert.equal(JSON.parse(ls.getItem("sl_account_journals")).length,3,"stock adjustment posts inventory and variance entries");
-console.log("PASS SmartLedger v86: multi-item quotation and sales/purchase orders, allocation balance update, bank reconciliation CSV import, balanced/idempotent journals, returns and stock adjustments.");
+put("expenses",[{id:"ex1",date:"2026-11-28",category:"Rent",amount:100}]);
+assert.equal(w.smartLedgerV86.postJournal("expense:ex1","2026-11-28","Expense Rent",[{account:"6000",debit:100,credit:0},{account:"1000",debit:0,credit:100}]),true);
+w.saveEditExpense({},0);let journals=JSON.parse(ls.getItem("sl_account_journals"));assert.equal(journals.filter(x=>x.status==="reversed").length,1,"expense edit reverses the old posting");assert.equal(journals.filter(x=>x.status==="posted").length,5,"expense edit posts its new amount");
+w.deleteExpense(0);journals=JSON.parse(ls.getItem("sl_account_journals"));assert.equal(journals.filter(x=>x.status==="reversed").length,3,"expense deletion reverses the active expense posting");
+put("sales",[{id:77,invoice:"INV-DEL",party:"Customer A",total:100,paid:0,date:"2026-11-28"}]);
+assert.equal(w.smartLedgerV86.postJournal("sales:77","2026-11-28","Sales invoice INV-DEL",[{account:"1100",debit:100,credit:0},{account:"4000",debit:0,credit:100}]),true);
+w.deleteTransaction("sales",77);journals=JSON.parse(ls.getItem("sl_account_journals"));assert.equal(journals.some(x=>x.sourceId.startsWith("reversal:sales:77:")) ,true,"deleted invoices receive a reversal journal");
+
+console.log("PASS SmartLedger v86: multi-item quotation and sales/purchase orders, allocation balance update, bank reconciliation CSV import, balanced/idempotent journals, returns, stock adjustments, and journal reversals on edits/deletions.");
