@@ -5,7 +5,8 @@
 if(window.__SL_VYAPAR_COMPLETE_V81__)return;window.__SL_VYAPAR_COMPLETE_V81__=true;
 const $=s=>document.querySelector(s), E=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const K={income:"sl_v81_other_income",cheques:"sl_v81_cheques",loans:"sl_v81_loans",challans:"sl_v81_delivery_challans",store:"sl_v81_store"};
-const read=k=>{try{let x=JSON.parse(localStorage.getItem(K[k])||"[]");return Array.isArray(x)?x:[]}catch(_){return[]}};\nconst storeConfig=()=>{try{return JSON.parse(localStorage.getItem(K.store)||"{}")||{}}catch(_){return{}}};
+const read=k=>{try{let x=JSON.parse(localStorage.getItem(K[k])||"[]");return Array.isArray(x)?x:[]}catch(_){return[]}};
+const storeConfig=()=>{try{return JSON.parse(localStorage.getItem(K.store)||"{}")||{}}catch(_){return{}}};
 const write=(k,v)=>localStorage.setItem(K[k],JSON.stringify(v));
 const money=n=>"₹"+(Number(n)||0).toLocaleString("en-IN",{maximumFractionDigits:2});
 const today=()=>new Date().toISOString().slice(0,10);
@@ -60,7 +61,8 @@ body.theme-dark .sl81-panel h2,body.theme-dark .sl81-table td,body.theme-dark .s
 body.theme-dark .sl81-table th{background:#293746;color:#c4d0da}
 body.theme-dark .sl81-table td,body.theme-dark .sl81-result{background:#202a35;border-color:#394654}
 body.theme-dark .sl81-grid input,body.theme-dark .sl81-grid select,body.theme-dark .sl81-grid textarea,body.theme-dark .sl81-search-input{background:#17212b;color:#edf2f7;border-color:#455464}
-@media(max-width:520px){.topright #sl81SearchBtn,.topright #sl81CreateBtn{font-size:0!important;min-width:34px;padding:7px!important}.topright #sl81SearchBtn:before{content:"⌕";font-size:19px}.topright #sl81CreateBtn:before{content:"+";font-size:19px}}\n@media(max-width:650px){.sl81-grid{grid-template-columns:1fr}.sl81-panel{max-height:88dvh;padding:13px}.sl81-table{min-width:560px}}
+@media(max-width:520px){.topright #sl81SearchBtn,.topright #sl81CreateBtn{font-size:0!important;min-width:34px;padding:7px!important}.topright #sl81SearchBtn:before{content:"⌕";font-size:19px}.topright #sl81CreateBtn:before{content:"+";font-size:19px}}
+@media(max-width:650px){.sl81-grid{grid-template-columns:1fr}.sl81-panel{max-height:88dvh;padding:13px}.sl81-table{min-width:560px}}
 `;document.head.appendChild(s)}
 function buildNavigation(){
  const nav=$("#nav");if(!nav||nav.dataset.sl81==="1")return;
@@ -100,7 +102,8 @@ function init(){
  const oldMore=window.morePage;if(typeof oldMore==="function"&&!oldMore.__sl81){window.morePage=function(){let r=oldMore.apply(this,arguments);setTimeout(appendMoreLinks,0);return r};window.morePage.__sl81=true}
  const nav=$("#nav");nav?.addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b&&custom[b.dataset.page])window.go(b.dataset.page)});
  $("#view")?.addEventListener("click",e=>{let b=e.target.closest("[data-search-page]");if(b){closeOverlay();window.go(b.dataset.searchPage)}});
- if($("#view")&&$("#pagetitle")?.textContent==="More")appendMoreLinks();\n document.addEventListener("keydown",e=>{if(e.key==="Escape")closeOverlay()});
+ if($("#view")&&$("#pagetitle")?.textContent==="More")appendMoreLinks();
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeOverlay()});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 window.smartLedgerVyaparV81={version:81,groups,customPages:Object.keys(custom),renderCustom,openSearch,openQuick};
