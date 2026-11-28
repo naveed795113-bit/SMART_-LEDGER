@@ -54,6 +54,7 @@ jobs:
           node --check smartledger-v81-complete-vyapar.js
           node --check smartledger-integrations-v82.js
           node --check smartledger-vyapar-transformation-v83.js
+          node --check smartledger-batch-workflow-v84.js
           node --check functions/integrations.js
           node --check offline-ocr-v69.js
           node --input-type=module --check < login-gate-v50.js
@@ -83,6 +84,7 @@ jobs:
           node tests/v79-cloud-sync.mjs
           node tests/vyapar-complete-v81.mjs
           node tests/vyapar-transformation-v83.mjs
+          node tests/batch-workflow-v84.mjs
           node tests/provider-integrations-v82.mjs
           node tests/ai-openai.mjs
 
@@ -163,6 +165,7 @@ jobs:
           test -s android/app/src/main/assets/www/smartledger-v81-complete-vyapar.js
           test -s android/app/src/main/assets/www/smartledger-integrations-v82.js
           test -s android/app/src/main/assets/www/smartledger-vyapar-transformation-v83.js
+          test -s android/app/src/main/assets/www/smartledger-batch-workflow-v84.js
           test -s android/app/src/main/assets/www/public/store/index.html
           test -s android/app/src/main/assets/www/login-gate-v50.js
           test -s android/app/src/main/assets/www/vendor/xlsx.full.min.js
@@ -212,11 +215,11 @@ jobs:
           done
           unzip -l "$RELEASE_APK" | grep -q 'lib/arm64-v8a/libtesseract.so'
           mkdir -p apk-output
-          cp android/app/build/outputs/apk/debug/app-debug.apk apk-output/SmartLedger-v83-debug.apk
-          cp "$RELEASE_APK" apk-output/SmartLedger-v83-release.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk apk-output/SmartLedger-v84-debug.apk
+          cp "$RELEASE_APK" apk-output/SmartLedger-v84-release.apk
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner -print | sort -V | tail -n 1)"
           test -n "$APKSIGNER" && test -x "$APKSIGNER"
-          "$APKSIGNER" verify --verbose apk-output/SmartLedger-v82-release.apk
+          "$APKSIGNER" verify --verbose apk-output/SmartLedger-v84-release.apk
           CERT_SHA1="$("$APKSIGNER" verify --print-certs apk-output/SmartLedger-v82-release.apk | sed -n 's/.*certificate SHA-1 digest: //p' | head -n 1 | tr -d ':' | tr '[:lower:]' '[:upper:]')"
           EXPECTED_SHA1="148AA7F6134B4593226E91EAF3D398173946DD8D"
           test "$CERT_SHA1" = "$EXPECTED_SHA1" || { echo "Release signer fingerprint mismatch. Expected $EXPECTED_SHA1 but got $CERT_SHA1." >&2; exit 1; }
@@ -226,7 +229,7 @@ jobs:
       - name: Upload installable APKs
         uses: actions/upload-artifact@v4
         with:
-          name: SmartLedger-Android-APK-v83
+          name: SmartLedger-Android-APK-v84
           path: |
             apk-output/*.apk
           if-no-files-found: error
