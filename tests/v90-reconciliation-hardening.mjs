@@ -9,6 +9,7 @@ const cash=[{id:'c1',date:'2026-11-28',type:'Money In',amount:1500,note:'Custome
 store.setItem('sl_cash',JSON.stringify(cash));
 store.setItem('sl_ent_bank_entries',JSON.stringify([{id:'b1',date:'2026-11-28',description:'UPI credit',amount:1500,direction:'Credit',status:'Unmatched'},{id:'b2',date:'2026-11-28',description:'NEFT debit',amount:300,direction:'Debit',status:'Unmatched'}]));
 let toastMessage='';
+dom.window.toast=m=>toastMessage=m;
 const ctx=vm.createContext({window:dom.window,document:dom.window.document,localStorage:store,page:'Bank Reconciliation',get:k=>JSON.parse(store.getItem('sl_'+k)||'[]'),put:(k,v)=>store.setItem('sl_'+k,JSON.stringify(v)),toast:m=>toastMessage=m,console});
 vm.runInContext(source,ctx);
 dom.window.entMatchBank('b1');
