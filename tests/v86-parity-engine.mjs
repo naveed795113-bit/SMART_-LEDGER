@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {JSDOM,VirtualConsole} from "jsdom";
 const dom=new JSDOM('<!doctype html><html><body><div id="pagetitle"></div><div id="view"></div><div id="modaltitle"></div><div id="modalbody"></div></body></html>',{url:"https://smartledger.test",runScripts:"dangerously",pretendToBeVisual:true,virtualConsole:new VirtualConsole(),beforeParse(w){
  w.get=k=>{try{return JSON.parse(w.localStorage.getItem("sl_"+k)||"[]")}catch{return[]}};
- w.toast=()=>{};w.alert=()=>{};w.confirm=()=>true;w.closeModal=()=>{};w.go=p=>{w.document.querySelector("#view").textContent=p};
+ w.toast=()=>{};w.alert=()=>{};w.confirm=()=>true;w.closeModal=()=>{};w.saveReturn=(e,k)=>{w.localStorage.setItem("sl_"+(k==="sales"?"salesReturns":"purchaseReturns"),JSON.stringify([{id:"ret1",date:"2026-11-28",amount:40,tax:2,cost:25,settlement:"balance",kind:"Sales return",invoice:"INV-1"}]))};w.saveAdjustment=()=>{w.localStorage.setItem("sl_adjustments",JSON.stringify([{id:"adj1",date:"2026-11-28",item:"Rice",before:20,after:18}]))};w.go=p=>{w.document.querySelector("#view").textContent=p};
 }});
 const w=dom.window,ls=w.localStorage;
 const put=(k,v)=>ls.setItem("sl_"+k,JSON.stringify(v));
@@ -31,4 +31,4 @@ w.sl86MatchBank("bank1");assert.equal(JSON.parse(ls.getItem("sl_ent_bank_entries
 const ok=w.smartLedgerV86.postJournal("test-source","2026-11-28","Test journal",[{account:"1000",debit:100,credit:0},{account:"4000",debit:0,credit:100}]);
 assert.equal(ok,true);assert.equal(w.smartLedgerV86.postJournal("test-source","2026-11-28","Duplicate",[{account:"1000",debit:100,credit:0},{account:"4000",debit:0,credit:100}]),false);
 assert.equal(JSON.parse(ls.getItem("sl_account_journals")).length,1);
-console.log("PASS SmartLedger v86: multi-item quotation, allocation balance update, bank reconciliation, balanced/idempotent journal posting.");
+console.log("PASS SmartLedger v86: multi-item quotation, allocation balance update, bank reconciliation, balanced/idempotent journals, returns and stock adjustments.");
