@@ -25,7 +25,7 @@ w.document.querySelector("#sl86-form").dispatchEvent(new w.Event("submit",{bubbl
 let quote=JSON.parse(ls.getItem("sl_ent_quotes"))[0];assert.equal(quote.lines.length,2);assert.equal(quote.total,367.5);
 w.sl86AllocationForm();w.document.querySelector("#sl86-amount").value="100";
 w.document.querySelector("#sl86-alloc").dispatchEvent(new w.Event("submit",{bubbles:true,cancelable:true}));
-let sales=JSON.parse(ls.getItem("sl_sales"));assert.equal(sales[0].paid,150);assert.equal(sales[0].balanceDue,150);
+let sales=JSON.parse(ls.getItem("sl_sales"));assert.equal(sales[0].paid,50,"payment allocation does not duplicate receipt posting");assert.equal(sales[0].balanceDue,150);
 assert.equal(JSON.parse(ls.getItem("sl_ent_allocations")).length,1);
 w.sl86MatchBank("bank1");assert.equal(JSON.parse(ls.getItem("sl_ent_bank_entries"))[0].status,"Matched");assert.equal(JSON.parse(ls.getItem("sl_ent_reconciliations")).length,1);\nconst csv="Date,Description,Debit,Credit\n28/11/2026,ATM withdrawal,25,0";assert.deepEqual(w.sl86ImportBankCsv(csv),{added:1,skipped:0});assert.deepEqual(w.sl86ImportBankCsv(csv),{added:0,skipped:1},"duplicate statement rows are skipped");assert.equal(JSON.parse(ls.getItem("sl_ent_bank_entries")).length,2);
 const ok=w.smartLedgerV86.postJournal("test-source","2026-11-28","Test journal",[{account:"1000",debit:100,credit:0},{account:"4000",debit:0,credit:100}]);
