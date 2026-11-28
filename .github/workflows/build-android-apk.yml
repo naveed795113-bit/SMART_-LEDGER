@@ -53,6 +53,7 @@ jobs:
           node --check smartledger-cloud-v79.js
           node --check smartledger-v81-complete-vyapar.js
           node --check smartledger-integrations-v82.js
+          node --check smartledger-vyapar-transformation-v83.js
           node --check functions/integrations.js
           node --check offline-ocr-v69.js
           node --input-type=module --check < login-gate-v50.js
@@ -81,6 +82,7 @@ jobs:
           node tests/v79-cloud-security.mjs
           node tests/v79-cloud-sync.mjs
           node tests/vyapar-complete-v81.mjs
+          node tests/vyapar-transformation-v83.mjs
           node tests/provider-integrations-v82.mjs
           node tests/ai-openai.mjs
 
@@ -160,6 +162,7 @@ jobs:
           test -s android/app/src/main/assets/www/smartledger-cloud-v79.js
           test -s android/app/src/main/assets/www/smartledger-v81-complete-vyapar.js
           test -s android/app/src/main/assets/www/smartledger-integrations-v82.js
+          test -s android/app/src/main/assets/www/smartledger-vyapar-transformation-v83.js
           test -s android/app/src/main/assets/www/public/store/index.html
           test -s android/app/src/main/assets/www/login-gate-v50.js
           test -s android/app/src/main/assets/www/vendor/xlsx.full.min.js
@@ -209,8 +212,8 @@ jobs:
           done
           unzip -l "$RELEASE_APK" | grep -q 'lib/arm64-v8a/libtesseract.so'
           mkdir -p apk-output
-          cp android/app/build/outputs/apk/debug/app-debug.apk apk-output/SmartLedger-v82-debug.apk
-          cp "$RELEASE_APK" apk-output/SmartLedger-v82-release.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk apk-output/SmartLedger-v83-debug.apk
+          cp "$RELEASE_APK" apk-output/SmartLedger-v83-release.apk
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner -print | sort -V | tail -n 1)"
           test -n "$APKSIGNER" && test -x "$APKSIGNER"
           "$APKSIGNER" verify --verbose apk-output/SmartLedger-v82-release.apk
@@ -223,7 +226,7 @@ jobs:
       - name: Upload installable APKs
         uses: actions/upload-artifact@v4
         with:
-          name: SmartLedger-Android-APK-v82
+          name: SmartLedger-Android-APK-v83
           path: |
             apk-output/*.apk
           if-no-files-found: error
