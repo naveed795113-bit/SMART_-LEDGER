@@ -24,12 +24,12 @@ The GST lookup function is deployed separately after FinAGG onboarding and the r
 
 The current adapter implements authenticated GSTIN lookup only. Add these GitHub Actions repository secrets after FinAGG onboarding:
 
-- \`FINAGG_API_KEY\` — FinAGG-issued API key. The workflow writes it to Firebase Secret Manager without printing it.
-- \`FINAGG_VERSION\` — exact GST API version/path segment supplied for your account.
-- \`FINAGG_GSP_VERSION\` — exact GSP API version/path segment supplied for your account.
-- \`FINAGG_ENV\` — optional; defaults to \`sandbox\`. Set to \`production\` only after FinAGG authorises production credentials and testing.
+- `FINAGG_API_KEY` — FinAGG-issued API key. The workflow writes it to Firebase Secret Manager without printing it.
+- `FINAGG_VERSION` — exact GST API version/path segment supplied for your account.
+- `FINAGG_GSP_VERSION` — exact GSP API version/path segment supplied for your account.
+- `FINAGG_ENV` — optional; defaults to `sandbox`. Set to `production` only after FinAGG authorises production credentials and testing.
 
-The GST deployment workflow stores the key in Firebase Secret Manager, then deploys \`smartLedgerGstLookup\` with the configured version parameters. The adapter follows FinAGG's documented Common GST Search API (\`GET /basic/gstn/{finaggVersion}/commonapi/{gspVersion}/search\`, \`action=SEARCHGSTIN\`, \`gstin=...\`, \`x-api-key\` header). The provider must still confirm the version strings and enable the API for your account. Run **Deploy SmartLedger FinAGG GST lookup** from GitHub Actions after adding the secrets. See the [FinAGG GSP API documentation](https://developer.gsp.finagg.in/).
+The GST deployment workflow stores the key in Firebase Secret Manager, then deploys `smartLedgerGstLookup` with the configured version parameters. The adapter follows FinAGG's documented Common GST Search API (`GET /basic/gstn/{finaggVersion}/commonapi/{gspVersion}/search`, `action=SEARCHGSTIN`, `gstin=...`, `x-api-key` header). The provider must still confirm the version strings and enable the API for your account. Run **Deploy SmartLedger FinAGG GST lookup** from GitHub Actions after adding the secrets. See the [FinAGG GSP API documentation](https://developer.gsp.finagg.in/).
 
 **GST return filing, e-invoice IRN generation and e-waybill generation are not implemented or authorised by this lookup endpoint.** Those workflows require the exact GSP API specifications, sandbox credentials, GSTIN authorisation/consent, testing and production enablement from FinAGG/GSTN. Until then, GST screens remain preparation/working-paper tools and must not display a filed/submitted status.
 
