@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "smartledger-v90-reconciliation-hardening.js"
+      - "tests/v90-reconciliation-hardening.mjs"
       - "units-conversions-v2.js"
       - "vyapar-android-interface-v2.js"
       - "smartledger-v81-complete-vyapar.js"
