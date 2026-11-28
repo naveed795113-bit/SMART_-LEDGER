@@ -26,7 +26,7 @@ assert.doesNotMatch(ui,/RAZORPAY_KEY_SECRET|FINAGG_API_KEY/,"provider secrets ar
 const html=fs.readFileSync("index.html","utf8");
 const sw=fs.readFileSync("sw.js","utf8");
 const firebase=JSON.parse(fs.readFileSync("firebase.json","utf8"));
-assert.match(html,/smartledger-integrations-v82\.js\?v=82\.0/,"integration UI is loaded by the app");
-assert.match(sw,/smartledger-integrations-v82\.js\?v=82\.0/,"integration UI is cached for offline app startup");
+assert.match(html,/smartledger-integrations-v82\.js\?v=82\.2/,"integration UI is loaded by the app");
+assert.match(sw,/smartledger-integrations-v82\.js\?v=82\.2/,"integration UI is cached for offline app startup");
 assert.equal(firebase.hosting.rewrites[0].destination,"/store/index.html","Firebase Hosting routes public store slugs");
 console.log("SmartLedger no-payment storefront, owner order management and GST integration checks passed.");
