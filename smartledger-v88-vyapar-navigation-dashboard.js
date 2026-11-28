@@ -39,7 +39,7 @@ const hubs={
  'My Online Store':[['Online Store','Online Store'],['Store Catalogue','Online Store'],['Online Orders','Online Store']],
  'Backup / Restore':[['Create Backup','Backup / Restore'],['Restore Backup','Backup / Restore'],['Cloud Backup','Backup / Restore']],
  Utilities:[['Import Items','Utilities'],['Import Parties','Utilities'],['Export Data','Utilities'],['Manufacturing','Manufacturing'],['Barcode Tools','Items'],['Unit Converter','Units & Conversions']],
- Reports:[['Sale Reports','Reports'],['Purchase Reports','Reports'],['Inventory Reports','Stock Summary'],['Party / Ledger Reports','Ledgers'],['Financial Reports','Reports'],['GST Reports','Tax Reports'],['Expense Reports','Reports'],['Discount Reports','Reports']],
+ Reports:[['Sale Reports','Reports'],['Purchase Reports','Reports'],['Inventory Reports','Stock Summary'],['Party / Ledger Reports','Ledgers'],['Financial Reports','Reports'],['GST Reports','GST Reports'],['Expense Reports','Reports'],['Discount Reports','Reports']],
  Settings:[['Business Details','Settings'],['Invoice / Print Settings','Settings'],['Item Settings','Settings'],['Party Settings','Settings'],['User & Access','Settings'],['GST Settings','Settings'],['Currency & Language','Settings']],
  'Help & Support':[['Help Centre','Help & Support'],['Contact Support','Help & Support'],['About SmartLedger','Help & Support']],
  Rewards:[['Rewards Centre','Rewards'],['Offers','Rewards']]
