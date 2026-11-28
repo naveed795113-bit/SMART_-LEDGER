@@ -13,7 +13,7 @@ See [Store and GST integration setup](docs/COMMERCE-GST-INTEGRATIONS.md) for act
 ## Version 81.0 — Unified Vyapar-inspired workspace and complete business registers
 
 - Adds grouped navigation across sales, purchases, inventory, parties, accounts, reports and business tools.
-- Adds Other Income, Cheque Register, Loan Accounts, Delivery Challans and local Online Store catalogue setup.
+- Adds Other Income, Cheque Register, Loan Accounts, Delivery Challans and Firebase-hosted Online Store order management.
 - Keeps the existing SmartLedger transaction engine, account storage, enterprise workflows, unit conversions and dashboard overview.
 
 ## Version 79.0 — Cloud sync, isolated branches and server-enforced staff roles
@@ -234,35 +234,27 @@ This consolidated release brings the planned business-management upgrades into o
 - The app remains local-first on this device. Cloud sync, staff accounts, remote access, encrypted server backup, payment gateways, SMS providers and e-invoice integrations require separate backend services and credentials.
 
 
-## v82 — External service integrations
+## Version 82.2 — Public store orders and GST provider foundation
 
-SmartLedger now includes a provider integration dashboard and server-side adapters for Firebase-hosted public stores, Razorpay Checkout and FinAGG GSTN GSP lookup.
+### Public online store — no online payments
+- Firebase Hosting serves each published catalogue at \`https://smart-ledger-288a4.web.app/store/{store-slug}\`.
+- The owner publishes the catalogue from SmartLedger → More → Online Store.
+- Customers submit order requests with their name, mobile number and delivery address. The website does not collect online payments.
+- The owner reviews orders and accepts or cancels them. Accepting an order checks live published stock and deducts quantities transactionally.
+- Orders are not automatically converted into local sales invoices. The owner must reconcile accepted orders and record the actual sale/payment in SmartLedger.
 
-### Public online store
-- The public storefront is hosted by Firebase Hosting at `https://smart-ledger-288a4.web.app/store/<store-slug>`.
-- In SmartLedger, open **Integrations → Public online store**, enter the store profile and publish the catalogue.
-- Catalogue publication requires a signed-in SmartLedger user. Product details are copied from the local inventory at publish time; republish after stock or price changes.
-- Public orders are stored in Firestore. Captured payments atomically decrement the published online catalogue stock. Use **Sync Store Stock to Inventory** in Integrations to copy the published quantities back to matching local items. Orders are not automatically posted as local sales invoices; reconcile and post paid orders in SmartLedger before dispatch.
+### GST / FinAGG
+- The server-side \`smartLedgerGstLookup\` adapter supports authenticated GSTIN lookup only.
+- FinAGG must issue the API key and confirm \`FINAGG_VERSION\` and \`FINAGG_GSP_VERSION\` for the merchant account.
+- The FinAGG deployment workflow stores \`FINAGG_API_KEY\` in Firebase Secret Manager. \`FINAGG_ENV\` defaults to \`sandbox\`; production requires explicit provider approval and a deliberate \`production\` setting.
+- GST return filing, IRN generation and e-waybill submission are not implemented by this lookup adapter. Those require separate API scopes, taxpayer authorisation/consent and provider testing.
 
-### Razorpay
-- The storefront creates Razorpay Orders on the server, opens Razorpay Checkout, verifies the checkout signature, confirms captured status and exact amount through Razorpay's API, and accepts signed payment-captured webhooks.
-- Create and activate a Razorpay merchant account. Start in Test Mode.
-- In Firebase Console → Functions → Secrets, create these secrets: `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, and `RAZORPAY_WEBHOOK_SECRET`.
-- Configure the Razorpay webhook URL as `https://asia-south1-smart-ledger-288a4.cloudfunctions.net/razorpaySmartLedgerWebhook` and subscribe to `payment.captured`.
-- Do not put secret values in the app, GitHub source, browser storage or chat.
+### Activation
+1. In Firebase Console, ensure project \`smart-ledger-288a4\` has Firestore enabled and is on the Blaze plan for Cloud Functions.
+2. Add \`FIREBASE_SERVICE_ACCOUNT_SMART_LEDGER_288A4\` to GitHub Actions secrets. The JSON key must have the permissions required for Firebase Hosting, Firestore rules and Cloud Functions deployment.
+3. Run **Deploy SmartLedger Firebase services** from GitHub Actions. It deploys the public store, Firestore rules and public order functions.
+4. Test publishing a store and submitting an order. Confirm that accepting an order deducts published catalogue stock.
+5. For GST lookup, add GitHub Actions secrets \`FINAGG_API_KEY\`, \`FINAGG_VERSION\` and \`FINAGG_GSP_VERSION\`. Leave \`FINAGG_ENV\` unset for sandbox unless FinAGG has approved production access.
+6. Run **Deploy SmartLedger FinAGG GST lookup** from GitHub Actions after FinAGG has issued the required values.
 
-### GSTN / FinAGG
-- GSTIN lookup is routed through the server-side `smartLedgerGstLookup` function.
-- Obtain API access and an API key from FinAGG GSP (`gsp@finagg.in`); GSTN lists FinAGG Technologies as an empanelled GSP.
-- Create Firebase Function Secret `FINAGG_API_KEY`. Configure `FINAGG_VERSION` and `FINAGG_GSP_VERSION` as Functions environment parameters according to the versions assigned by FinAGG. Set `FINAGG_ENV=sandbox` for sandbox testing; production is the default.
-- GST return access requires the taxpayer OTP-consent flow. This release does not submit GST returns, generate IRNs or file e-way bills. Those operations must be enabled against the exact FinAGG product/API scope and taxpayer authorisation before use.
-
-### Deployment
-1. In Firebase Console → Project settings → Service accounts, generate a private key for a deployment service account with the required Firebase Hosting / Functions deployment permissions.
-2. In GitHub → repository Settings → Secrets and variables → Actions, add the complete service-account JSON as `FIREBASE_SERVICE_ACCOUNT_SMART_LEDGER_288A4`. Never commit this JSON.
-3. In Firebase Console → Functions → Secrets, provision `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` and `FINAGG_API_KEY` using values issued by those providers.
-4. Configure `FINAGG_VERSION`, `FINAGG_GSP_VERSION` and `FINAGG_ENV` using the exact values supplied by FinAGG. The code intentionally refuses to guess the API versions.
-5. Run **Deploy SmartLedger Firebase Hosting** to publish the storefront, then **Deploy SmartLedger commerce and GST functions** to deploy only the provider endpoints.
-6. Test storefront orders with Razorpay Test Mode and verify webhook delivery before switching to live credentials.
-
-The integration source is syntax-checked and covered by `tests/provider-integrations-v82.mjs`. Provider account approval, API access and live credentials are external prerequisites; source-code integration does not mean a merchant account has already been activated.
+See [Store and GST integration setup](docs/COMMERCE-GST-INTEGRATIONS.md). Never place API keys or service-account JSON in source code, browser storage or chat.
