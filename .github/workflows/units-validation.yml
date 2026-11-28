@@ -9,6 +9,8 @@ on:
       - "smartledger-v81-complete-vyapar.js"
       - "smartledger-integrations-v82.js"
       - "smartledger-vyapar-transformation-v83.js"
+      - "smartledger-batch-workflow-v84.js"
+      - "tests/batch-workflow-v84.mjs"
       - "tests/vyapar-transformation-v83.mjs"
       - "functions/**"
       - "public/store/**"
@@ -46,6 +48,7 @@ jobs:
           node --check smartledger-v81-complete-vyapar.js
           node --check smartledger-integrations-v82.js
           node --check smartledger-vyapar-transformation-v83.js
+          node --check smartledger-batch-workflow-v84.js
           node --check functions/index.js
           node --check functions/integrations.js
       - name: Test external provider integration contracts
@@ -58,6 +61,7 @@ jobs:
           node tests/vyapar-workspace-v80.mjs
           node tests/vyapar-complete-v81.mjs
           node tests/vyapar-transformation-v83.mjs
+          node tests/batch-workflow-v84.mjs
       - name: Run application smoke and transaction regression tests
         run: |
           node tests/v11-smoke.mjs
