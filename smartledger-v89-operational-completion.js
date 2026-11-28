@@ -8,7 +8,7 @@ const boms=()=>read("sl_v89_boms"),runs=()=>read("sl_v89_production"),reward=()=
 function loc(){try{let a=JSON.parse(localStorage.getItem("sl_ent_settings")||"[]");return a[0]?.location||"Main Shop"}catch(_){return"Main Shop"}}
 function stock(){return read("sl_ent_location_stock")}
 function saveStock(a){write("sl_ent_location_stock",a)}
-function qtyAt(name,location){let a=stock(),x=a.find(v=>v.item===name&&v.location===location);if(x)return N(x.qty);let p=items().find(v=>v.name===name);return N(p?.qty)}
+function qtyAt(name,location){let a=stock(),rows=a.filter(v=>v.item===name),x=rows.find(v=>v.location===location);if(rows.length)return N(x?.qty);let p=items().find(v=>v.name===name);return N(p?.qty)}
 function setQty(name,location,qty){let a=stock(),x=a.find(v=>v.item===name&&v.location===location);if(x)x.qty=Math.max(0,N(qty));else a.push({item:name,location,qty:Math.max(0,N(qty)),updatedAt:new Date().toISOString()});saveStock(a)}
 function syncTotals(){let a=items();a.forEach(p=>{let rows=stock().filter(x=>x.item===p.name);if(rows.length)p.qty=rows.reduce((s,x)=>s+N(x.qty),0)});putData("items",a)}
 function pageHead(title,desc,action){return '<div class="welcome"><div><h1>'+E(title)+'</h1><div class="muted">'+E(desc)+'</div></div>'+(action||"")+'</div>'}
