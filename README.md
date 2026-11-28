@@ -1,13 +1,14 @@
+## Version 82.2 — Firebase storefront orders and GST provider foundation
 
-## Version 82.1 — Hosted store, online payments and provider integration workspace
+- Adds a Firebase-hosted public storefront with catalogue publishing and customer order requests.
+- Removes Razorpay and all payment-gateway checkout/webhook dependencies from the public store.
+- Customers submit orders without online payment; the store owner accepts or cancels each order from SmartLedger.
+- Published stock is deducted only after owner acceptance, inside a Firestore transaction that checks current stock and prevents duplicate acceptance.
+- Adds an authenticated FinAGG GSTIN lookup adapter with provider-confirmed API version parameters.
+- GST return filing, e-invoice IRN generation and e-waybill submission remain unavailable until provider specifications, credentials, taxpayer authorisation and sandbox approval are completed.
 
-- Adds a Firebase-hosted public storefront with catalogue publishing and customer checkout.
-- Adds Razorpay server-side order creation, payment signature verification, captured-payment confirmation, signed webhooks and one-time stock deduction.
-- Adds an authenticated FinAGG GSTIN lookup adapter; statutory return filing, IRN and e-waybill submission remain disabled pending provider specifications, authorisation and sandbox certification.
-- Adds an in-app External Service Integrations workspace for store publishing, order viewing, stock sync and GSTIN lookup.
-- Keeps provider secrets in Firebase Secret Manager and retains the existing AI Cloud Function.
+See [Store and GST integration setup](docs/COMMERCE-GST-INTEGRATIONS.md) for activation requirements. Firebase deployment still requires the repository service-account secret and a Firebase project configured for Cloud Functions.
 
-See [Commerce and GST integration setup](docs/COMMERCE-GST-INTEGRATIONS.md) for activation steps and the remaining account/credential requirements.
 
 ## Version 81.0 — Unified Vyapar-inspired workspace and complete business registers
 
