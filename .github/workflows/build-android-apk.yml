@@ -57,6 +57,8 @@ jobs:
           node --check smartledger-batch-workflow-v84.js
           node --check smartledger-document-workflow-v85.js
           node --check smartledger-v86-parity-engine.js
+          node --check smartledger-v87-loan-settlements.js
+          node --check smartledger-v88-vyapar-navigation-dashboard.js
           node --check functions/integrations.js
           node --check offline-ocr-v69.js
           node --input-type=module --check < login-gate-v50.js
@@ -90,6 +92,7 @@ jobs:
           node tests/document-workflow-v85.mjs
           node tests/v86-parity-engine.mjs
           node tests/v87-loan-settlements.mjs
+          node tests/v88-navigation-dashboard.mjs
           node tests/provider-integrations-v82.mjs
           node tests/ai-openai.mjs
 
@@ -174,6 +177,7 @@ jobs:
           test -s android/app/src/main/assets/www/smartledger-document-workflow-v85.js
           test -s android/app/src/main/assets/www/smartledger-v86-parity-engine.js
           test -s android/app/src/main/assets/www/smartledger-v87-loan-settlements.js
+          test -s android/app/src/main/assets/www/smartledger-v88-vyapar-navigation-dashboard.js
           test -s android/app/src/main/assets/www/public/store/index.html
           test -s android/app/src/main/assets/www/login-gate-v50.js
           test -s android/app/src/main/assets/www/vendor/xlsx.full.min.js
@@ -223,8 +227,8 @@ jobs:
           done
           unzip -l "$RELEASE_APK" | grep -q 'lib/arm64-v8a/libtesseract.so'
           mkdir -p apk-output
-          cp android/app/build/outputs/apk/debug/app-debug.apk apk-output/SmartLedger-v87-debug.apk
-          cp "$RELEASE_APK" apk-output/SmartLedger-v87-release.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk apk-output/SmartLedger-v88-debug.apk
+          cp "$RELEASE_APK" apk-output/SmartLedger-v88-release.apk
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner -print | sort -V | tail -n 1)"
           test -n "$APKSIGNER" && test -x "$APKSIGNER"
           "$APKSIGNER" verify --verbose apk-output/SmartLedger-v87-release.apk
@@ -237,7 +241,7 @@ jobs:
       - name: Upload installable APKs
         uses: actions/upload-artifact@v4
         with:
-          name: SmartLedger-Android-APK-v87
+          name: SmartLedger-Android-APK-v88
           path: |
             apk-output/*.apk
           if-no-files-found: error
