@@ -79,6 +79,7 @@ jobs:
           node tests/document-workflow-v85.mjs
           node tests/v86-parity-engine.mjs
           node tests/v87-loan-settlements.mjs
+          node tests/v90-reconciliation-hardening.mjs
       - name: Run application smoke and transaction regression tests
         run: |
           node tests/v11-smoke.mjs
