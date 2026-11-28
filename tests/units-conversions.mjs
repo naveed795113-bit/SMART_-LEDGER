@@ -15,6 +15,7 @@ const dom=new JSDOM(html,{url:"https://smartledger.test/",runScripts:"dangerousl
  w.HTMLAnchorElement.prototype.click=function(){};
 }});
 const w=dom.window;
+console.log("JSDOM inline-script errors:",errors);
 await new Promise(resolve=>w.document.readyState==="complete"?resolve():w.addEventListener("DOMContentLoaded",resolve,{once:true}));
 w.eval(source);
 assert.match(source,/const KEY="sl_units_master_v1"/,"unit master uses its account-scoped storage key");
