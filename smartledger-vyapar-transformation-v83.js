@@ -11,14 +11,18 @@ const groups=[
 ["BUSINESS TOOLS",[["Online store","Online Store"],["Document centre","Enterprise Documents"],["Recurring expenses","Enterprise Automation"],["Staff & roles","Enterprise Team"],["Backup & restore","Enterprise Backup"],["E-invoice / e-way drafts","Enterprise Tax Docs"],["AI business advisor","Enterprise Insights"],["Enterprise workspace","Enterprise Suite"],["Settings","Settings"]]]
 ];
 const actionMap={
-Sales:[["＋ New sales invoice",()=>window.saleForm?.(),1],["Quotations",()=>window.go("Enterprise Quotations")],["Sales orders",()=>window.go("Enterprise Sales Orders")],["Delivery challans",()=>window.go("Delivery Challans")],["Sales returns",()=>window.go("Sales")],["Receipts & allocation",()=>window.go("Enterprise Allocations")]],
-Purchases:[["＋ New purchase bill",()=>window.purchaseForm?.(),1],["Purchase orders",()=>window.go("Enterprise Purchase Orders")],["Purchase returns",()=>window.go("Purchases")],["Supplier payments",()=>window.go("Ledgers")],["Supplier comparison",()=>window.go("Enterprise Suppliers")]],
+Sales:[["＋ New sales invoice",()=>window.saleForm?.(),1],["Quotations",()=>window.go("Enterprise Quotations")],["Sales orders",()=>window.go("Enterprise Sales Orders")],["Delivery challans",()=>window.go("Delivery Challans")],["Sales return / credit note",()=>window.salesReturnForm?.()],["Receipts & allocation",()=>window.go("Enterprise Allocations")]],
+Purchases:[["＋ New purchase bill",()=>window.purchaseForm?.(),1],["Purchase orders",()=>window.go("Enterprise Purchase Orders")],["Purchase return / debit note",()=>window.purchaseReturnForm?.()],["Supplier payments",()=>window.go("Ledgers")],["Supplier comparison",()=>window.go("Enterprise Suppliers")]],
 Items:[["＋ Add item / service",()=>window.itemForm?.(),1],["Stock summary",()=>window.go("Stock Summary")],["Units & conversions",()=>window.go("Units")],["Batch & expiry",()=>window.go("Batch & Expiry")],["Godowns & transfers",()=>window.go("Enterprise Inventory")],["Stock valuation",()=>window.go("Enterprise Valuation")]],
 Customers:[["＋ Add customer",()=>window.partyForm?.("customers"),1],["Customer ledger",()=>window.go("Ledgers")],["Credit control",()=>window.go("Enterprise Credit")],["Payment allocation",()=>window.go("Enterprise Allocations")]],
 Suppliers:[["＋ Add supplier",()=>window.partyForm?.("suppliers"),1],["Supplier ledger",()=>window.go("Ledgers")],["Purchase orders",()=>window.go("Enterprise Purchase Orders")],["Supplier comparison",()=>window.go("Enterprise Suppliers")]],
 "Cash & Bank":[["＋ Cash / bank entry",()=>window.cashForm?.(),1],["Receipts & payments",()=>window.go("Ledgers")],["Bank reconciliation",()=>window.go("Enterprise Bank")],["Cash-flow forecast",()=>window.go("Enterprise Finance")],["Cheque register",()=>window.go("Cheque Register")]],
 Reports:[["GST reports",()=>window.go("Tax Reports"),1],["GST working",()=>window.go("Enterprise GST")],["Product profitability",()=>window.go("Enterprise Profit")],["Stock valuation",()=>window.go("Enterprise Valuation")],["Audit trail",()=>window.go("Enterprise Audit")]]
 };
+actionMap.Expenses=[["＋ Add expense",()=>window.expenseForm?.(),1],["Expense reports",()=>window.go("Reports")],["Cash & bank",()=>window.go("Cash & Bank")],["Other income",()=>window.go("Other Income")]];
+actionMap.Ledgers=[["＋ Receipt / payment",()=>window.paymentForm?.(),1],["Customer ledger",()=>window.ledgerPage?.()],["Supplier ledger",()=>window.ledgerPage?.()],["Invoice allocation",()=>window.go("Enterprise Allocations")],["Cheque register",()=>window.go("Cheque Register")]];
+actionMap["Tax Reports"]=[["GST summary",()=>window.go("Tax Reports"),1],["GST working",()=>window.go("Enterprise GST")],["E-invoice / e-way drafts",()=>window.go("Enterprise Tax Docs")],["Business reports",()=>window.go("Reports")]];
+actionMap.Settings=[["Business profile",()=>window.go("Settings"),1],["Backup & restore",()=>window.go("Enterprise Backup")],["Staff & roles",()=>window.go("Enterprise Team")],["Online store",()=>window.go("Online Store")]];
 function css(){
  if($("#sl83-style"))return;
  const s=document.createElement("style");s.id="sl83-style";
