@@ -6,7 +6,8 @@ on:
       - "index.html"
       - "units-conversions-v2.js"
       - "vyapar-android-interface-v2.js"
-      - "vyapar-workspace-v80.js"
+      - "smartledger-v81-complete-vyapar.js"
+      - "tests/vyapar-complete-v81.mjs"
       - "tests/vyapar-workspace-v80.mjs"
       - "tests/vyapar-interface.mjs"
       - "tests/units-conversions.mjs"
@@ -34,13 +35,14 @@ jobs:
         run: |
           node --check units-conversions-v2.js
           node --check vyapar-android-interface-v2.js
-          node --check vyapar-workspace-v80.js
+          node --check smartledger-v81-complete-vyapar.js
       - name: Test unit master, inventory, sales and purchase conversions
         run: node tests/units-conversions.mjs
       - name: Test Vyapar-inspired interface isolation and responsive styling
         run: |
           node tests/vyapar-interface.mjs
           node tests/vyapar-workspace-v80.mjs
+          node tests/vyapar-complete-v81.mjs
       - name: Run application smoke and transaction regression tests
         run: |
           node tests/v11-smoke.mjs
