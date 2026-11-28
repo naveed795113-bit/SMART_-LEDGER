@@ -16,6 +16,7 @@ ls.setItem("sl_ent_sales_orders",JSON.stringify([{id:"o1",ref:"SO1",party:"A",st
 ls.setItem("sl_ent_purchase_orders",JSON.stringify([{id:"p1",ref:"PO1",party:"B",status:"Receiving",receivingInvoice:"PB1"}]));
 w.get=k=>k==="sales"?[{invoice:"SI1"}]:k==="purchases"?[{invoice:"PB1"}]:[];
 w.eval(readFileSync("smartledger-document-workflow-v85.js","utf8"));
+w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
 assert.equal(JSON.parse(ls.getItem("sl_ent_quotes"))[0].status,"Converted");
 assert.equal(JSON.parse(ls.getItem("sl_ent_sales_orders"))[0].status,"Open","orphaned pending order recovers to Open");
 assert.equal(JSON.parse(ls.getItem("sl_ent_purchase_orders"))[0].status,"Received");
