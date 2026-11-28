@@ -1,4 +1,4 @@
-name: Deploy SmartLedger Firebase backend
+name: Deploy SmartLedger Firebase Hosting
 on:
   workflow_dispatch:
 permissions:
@@ -20,5 +20,7 @@ jobs:
           test -n "$FIREBASE_SERVICE_ACCOUNT" || { echo "Missing FIREBASE_SERVICE_ACCOUNT_SMART_LEDGER_288A4 repository secret. Add a Firebase service-account JSON before running this workflow." >&2; exit 1; }
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-service-account.json"
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-service-account.json" >> "$GITHUB_ENV"
-      - name: Deploy Firestore security rules
-        run: firebase deploy --only firestore:rules --project smart-ledger-288a4 --non-interactive
+      - name: Deploy public storefront and Firestore security rules
+        run: firebase deploy --only hosting,firestore:rules --project smart-ledger-288a4 --non-interactive
+      - name: Deployment note
+        run: echo 'Cloud Functions require the Razorpay and FinAGG secrets to be created in Firebase Secret Manager before deploying functions.'
