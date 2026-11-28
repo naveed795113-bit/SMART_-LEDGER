@@ -12,6 +12,8 @@ on:
       - "smartledger-batch-workflow-v84.js"
       - "smartledger-document-workflow-v85.js"
       - "smartledger-v86-parity-engine.js"
+      - "smartledger-v87-loan-settlements.js"
+      - "tests/v87-loan-settlements.mjs"
       - "accounting.js"
       - "tests/v18-accounting.mjs"
       - "tests/v86-parity-engine.mjs"
@@ -57,6 +59,7 @@ jobs:
           node --check smartledger-batch-workflow-v84.js
           node --check smartledger-document-workflow-v85.js
           node --check smartledger-v86-parity-engine.js
+          node --check smartledger-v87-loan-settlements.js
           node --check accounting.js
           node --check functions/index.js
           node --check functions/integrations.js
@@ -75,6 +78,7 @@ jobs:
           node tests/batch-workflow-v84.mjs
           node tests/document-workflow-v85.mjs
           node tests/v86-parity-engine.mjs
+          node tests/v87-loan-settlements.mjs
       - name: Run application smoke and transaction regression tests
         run: |
           node tests/v11-smoke.mjs
