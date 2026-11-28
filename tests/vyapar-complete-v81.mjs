@@ -30,7 +30,7 @@ assert.match(w.document.querySelector("#view").textContent,/Cheque Register/);
 w.go("Delivery Challans");
 assert.match(w.document.querySelector("#view").textContent,/do not change stock/i);
 w.go("Online Store");
-assert.match(w.document.querySelector("#view").textContent,/not a published public shop/i);
+assert.match(w.document.querySelector("#view").textContent,/Publish \/ Update store/i);
 w.smartLedgerVyaparV81.openQuick();
 assert.ok(w.document.querySelector("#sl81Overlay.open"));
 w.smartLedgerVyaparV81.openSearch();
