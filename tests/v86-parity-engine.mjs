@@ -31,4 +31,6 @@ w.sl86MatchBank("bank1");assert.equal(JSON.parse(ls.getItem("sl_ent_bank_entries
 const ok=w.smartLedgerV86.postJournal("test-source","2026-11-28","Test journal",[{account:"1000",debit:100,credit:0},{account:"4000",debit:0,credit:100}]);
 assert.equal(ok,true);assert.equal(w.smartLedgerV86.postJournal("test-source","2026-11-28","Duplicate",[{account:"1000",debit:100,credit:0},{account:"4000",debit:0,credit:100}]),false);
 assert.equal(JSON.parse(ls.getItem("sl_account_journals")).length,1);
+w.saveReturn({}, "sales");assert.equal(JSON.parse(ls.getItem("sl_account_journals")).length,2,"sales return posts balanced reversals");
+w.saveAdjustment({});assert.equal(JSON.parse(ls.getItem("sl_account_journals")).length,3,"stock adjustment posts inventory and variance entries");
 console.log("PASS SmartLedger v86: multi-item quotation, allocation balance update, bank reconciliation, balanced/idempotent journals, returns and stock adjustments.");
