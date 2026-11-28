@@ -235,7 +235,7 @@ jobs:
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner -print | sort -V | tail -n 1)"
           test -n "$APKSIGNER" && test -x "$APKSIGNER"
           "$APKSIGNER" verify --verbose apk-output/SmartLedger-v89-release.apk
-          CERT_SHA1="$("$APKSIGNER" verify --print-certs apk-output/SmartLedger-v87-release.apk | sed -n 's/.*certificate SHA-1 digest: //p' | head -n 1 | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+          CERT_SHA1="$("$APKSIGNER" verify --print-certs apk-output/SmartLedger-v89-release.apk | sed -n 's/.*certificate SHA-1 digest: //p' | head -n 1 | tr -d ':' | tr '[:lower:]' '[:upper:]')"
           EXPECTED_SHA1="148AA7F6134B4593226E91EAF3D398173946DD8D"
           test "$CERT_SHA1" = "$EXPECTED_SHA1" || { echo "Release signer fingerprint mismatch. Expected $EXPECTED_SHA1 but got $CERT_SHA1." >&2; exit 1; }
           echo "Release APK signer fingerprint verified: $CERT_SHA1"
