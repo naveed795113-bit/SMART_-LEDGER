@@ -23,4 +23,4 @@ jobs:
       - name: Deploy public storefront and Firestore security rules
         run: firebase deploy --only hosting,firestore:rules --project smart-ledger-288a4 --non-interactive
       - name: Deployment note
-        run: echo 'Cloud Functions require the Razorpay and FinAGG secrets to be created in Firebase Secret Manager before deploying functions.'
+        run: echo 'Public-store Cloud Functions are deployed by the separate Deploy SmartLedger Firebase services workflow. FinAGG GST lookup is deployed separately after provider onboarding and secret configuration.'
