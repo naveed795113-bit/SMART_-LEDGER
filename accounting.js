@@ -24,6 +24,14 @@
   const n = value => { const v=Number(value); return Number.isFinite(v)?v:0; };
   const fmt = value => "₹"+n(value).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
   const dateNow = () => new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+  const modal = (title,html) => {
+    if(typeof window.modal==="function")return window.modal(title,html);
+    let host=document.querySelector("#modal"),heading=document.querySelector("#modaltitle"),body=document.querySelector("#modalbody");
+    if(!host){host=document.createElement("div");host.id="modal";host.className="modal";host.innerHTML='<div class="dialog"><div class="dialoghead"><h2 id="modaltitle"></h2><button class="close" type="button" onclick="closeModal()">×</button></div><div id="modalbody"></div></div>';document.body.appendChild(host);heading=host.querySelector("#modaltitle");body=host.querySelector("#modalbody");}
+    if(heading)heading.textContent=title;if(body)body.innerHTML=html;host.classList.add("show");
+  };
+  const closeModal = () => {if(typeof window.closeModal==="function")return window.closeModal();const host=document.querySelector("#modal");if(host)host.classList.remove("show");};
+
   const accounts = () => {
     let a=read(ACCOUNT_KEY),missing=defaults.filter(d=>!a.some(x=>String(x.code)===String(d.code)));
     if(!a.length||missing.length){a=a.concat(missing.map(x=>({...x})));write(ACCOUNT_KEY,a);}
