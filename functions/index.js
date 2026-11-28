@@ -68,3 +68,6 @@ exports.smartLedgerAI = onRequest({ region: REGION, secrets: [OPENAI_API_KEY], t
     return res.status(authError ? 401 : 500).json({ error: authError ? "Your sign-in session expired. Sign in again." : "SmartLedger AI is temporarily unavailable." });
   }
 });
+
+// Optional commerce, payments and GST provider endpoints.
+Object.assign(exports, require("./integrations"));
