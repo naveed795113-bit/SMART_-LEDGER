@@ -14,6 +14,10 @@ assert.match(backend,/FINAGG_VERSION\.value\(\)/,"FinAGG API version is explicit
 assert.doesNotMatch(backend,/RAZORPAY|razorpay|crypto\.createHmac/i,"Razorpay backend dependency is removed");
 assert.match(index,/require\("\.\/integrations"\)/,"integration endpoints are registered");
 assert.match(store,/createSmartLedgerStoreOrder/,"public store submits an order");
+assert.match(store,/input.step="0\.01"/,"public store supports fractional weight/volume quantities");
+assert.match(store,/Math\.round\(\(Number\(input\.value\)\|\|0\)\*1000\)\/1000/,"customer quantities retain up to three decimal places");
+assert.match(backend,/Math\.abs\(qty-Math\.round\(qty\*1000\)\/1000\)>1e-9/,"server validates fractional quantities without allowing excess precision");
+assert.match(backend,/defineString\("FINAGG_ENV",\{default:"sandbox"\}\)/,"FinAGG lookup defaults to sandbox");
 assert.match(store,/No online payment is collected/,"public checkout clearly states payment is not collected");
 assert.match(store,/Order submitted successfully/,"customer receives an order confirmation");
 assert.doesNotMatch(store,/Razorpay|razorpay|checkout\.js|Pay securely/i,"storefront contains no payment gateway");
