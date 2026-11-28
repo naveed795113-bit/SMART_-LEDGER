@@ -7,6 +7,8 @@ const ui=fs.readFileSync("smartledger-integrations-v82.js","utf8");
 for(const name of ["publishSmartLedgerStore","getSmartLedgerStore","createSmartLedgerStoreOrder","verifySmartLedgerStorePayment","razorpaySmartLedgerWebhook","listSmartLedgerStoreOrders","smartLedgerGstLookup"])assert.match(backend,new RegExp("exports\\."+name+"\\s*="),name+" endpoint exported");
 for(const secret of ["RAZORPAY_KEY_ID","RAZORPAY_KEY_SECRET","RAZORPAY_WEBHOOK_SECRET","FINAGG_API_KEY"])assert.match(backend,new RegExp('defineSecret\\("'+secret+'"\\)'));
 assert.match(backend,/timingSafeEqual/,"payment signatures use constant-time comparison");
+assert.match(backend,/payment\.status!=="captured"/,"payment is not marked paid until Razorpay confirms capture");
+assert.match(backend,/payment\.amount!==Math\.round\(Number\(snap\.data\(\)\.total\)\*100\)/,"payment amount must match the server-calculated order total");
 assert.match(backend,/x-razorpay-signature/,"webhook signature is verified");
 assert.match(index,/require\("\.\/integrations"\)/,"integration endpoints are registered");
 assert.match(store,/createSmartLedgerStoreOrder/,"store page creates server-side payment orders");
