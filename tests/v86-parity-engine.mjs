@@ -40,7 +40,7 @@ w.saveAdjustment({});assert.equal(JSON.parse(ls.getItem("sl_account_journals")).
 put("expenses",[{id:"ex1",date:"2026-11-28",category:"Rent",amount:100}]);
 assert.equal(w.smartLedgerV86.postJournal("expense:ex1","2026-11-28","Expense Rent",[{account:"6000",debit:100,credit:0},{account:"1000",debit:0,credit:100}]),true);
 w.saveEditExpense({},0);let journals=JSON.parse(ls.getItem("sl_account_journals"));assert.equal(journals.filter(x=>x.status==="reversed").length,1,"expense edit reverses the old posting");assert.equal(journals.filter(x=>x.status==="posted").length,5,"expense edit posts its new amount");
-w.deleteExpense(0);journals=JSON.parse(ls.getItem("sl_account_journals"));assert.equal(journals.filter(x=>x.status==="reversed").length,3,"expense deletion reverses the active expense posting");
+w.deleteExpense(0);journals=JSON.parse(ls.getItem("sl_account_journals"));assert.equal(journals.filter(x=>x.status==="reversed").length,2,"expense deletion reverses the active expense posting");
 put("sales",[{id:77,invoice:"INV-DEL",party:"Customer A",total:100,paid:0,date:"2026-11-28"}]);
 assert.equal(w.smartLedgerV86.postJournal("sales:77","2026-11-28","Sales invoice INV-DEL",[{account:"1100",debit:100,credit:0},{account:"4000",debit:0,credit:100}]),true);
 w.deleteTransaction("sales",77);journals=JSON.parse(ls.getItem("sl_account_journals"));assert.equal(journals.some(x=>x.sourceId.startsWith("reversal:sales:77:")) ,true,"deleted invoices receive a reversal journal");
