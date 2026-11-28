@@ -151,5 +151,5 @@
   const oldRender=window.render;
   window.render=function(){if(window.__smartLedgerPage==="Accounts")return accountingPage();if(typeof oldRender==="function")return oldRender.apply(this,arguments);};
   const oldGo=window.go;
-  window.go=function(p){window.__smartLedgerPage=p==="Accounts"?"Accounts":"";if(typeof oldGo==="function")return oldGo.apply(this,arguments);};
+  window.go=function(p){window.__smartLedgerPage=p==="Accounts"?"Accounts":"";if(typeof oldGo==="function")return oldGo.apply(this,arguments);if(p==="Accounts")return accountingPage();};
 })();
