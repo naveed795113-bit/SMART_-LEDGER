@@ -1,0 +1,61 @@
+/* SmartLedger v83 Vyapar workflow transformation; dashboard renderer intentionally untouched. */
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const groups=[
+["WORKSPACE",[["Dashboard","Dashboard"],["Sales invoices","Sales"],["Purchase bills","Purchases"],["Quotations","Enterprise Quotations"],["Sales orders","Enterprise Sales Orders"],["Purchase orders","Enterprise Purchase Orders"],["Delivery challans","Delivery Challans"]]],
+["INVENTORY",[["Items & services","Items"],["Stock summary","Stock Summary"],["Item insights","Item Insights"],["Stock alerts","Stock Alerts"],["Units & conversions","Units"],["Batch & expiry","Batch & Expiry"],["Godowns","Enterprise Inventory"],["Stock transfers","Enterprise Transfers"],["Stock valuation","Enterprise Valuation"],["Smart reorder","Enterprise Reorder"]]],
+["PARTIES",[["Customers","Customers"],["Suppliers","Suppliers"],["Sales team","Enterprise Sales Team"],["Credit control & ageing","Enterprise Credit"],["Payment allocation","Enterprise Allocations"],["Party reminders","Enterprise Reminders"]]],
+["ACCOUNTS",[["Cash & bank","Cash & Bank"],["Receipts & payments","Ledgers"],["Expenses","Expenses"],["Other income","Other Income"],["Cheque register","Cheque Register"],["Loan accounts","Loan Accounts"],["Bank reconciliation","Enterprise Bank"],["Cash flow","Enterprise Finance"],["Chart of accounts","Accounts"]]],
+["REPORTS & TAX",[["Business reports","Reports"],["GST reports","Tax Reports"],["GST working","Enterprise GST"],["Product profitability","Enterprise Profit"],["Sales forecast","Enterprise Forecast"],["Audit trail","Enterprise Audit"]]],
+["BUSINESS TOOLS",[["Online store","Online Store"],["Document centre","Enterprise Documents"],["Recurring expenses","Enterprise Automation"],["Staff & roles","Enterprise Team"],["Backup & restore","Enterprise Backup"],["E-invoice / e-way drafts","Enterprise Tax Docs"],["AI business advisor","Enterprise Insights"],["Enterprise workspace","Enterprise Suite"],["Settings","Settings"]]]
+];
+const actionMap={
+Sales:[["＋ New sales invoice",()=>window.saleForm?.(),1],["Quotations",()=>window.go("Enterprise Quotations")],["Sales orders",()=>window.go("Enterprise Sales Orders")],["Delivery challans",()=>window.go("Delivery Challans")],["Sales returns",()=>window.go("Sales")],["Receipts & allocation",()=>window.go("Enterprise Allocations")]],
+Purchases:[["＋ New purchase bill",()=>window.purchaseForm?.(),1],["Purchase orders",()=>window.go("Enterprise Purchase Orders")],["Purchase returns",()=>window.go("Purchases")],["Supplier payments",()=>window.go("Ledgers")],["Supplier comparison",()=>window.go("Enterprise Suppliers")]],
+Items:[["＋ Add item / service",()=>window.itemForm?.(),1],["Stock summary",()=>window.go("Stock Summary")],["Units & conversions",()=>window.go("Units")],["Batch & expiry",()=>window.go("Batch & Expiry")],["Godowns & transfers",()=>window.go("Enterprise Inventory")],["Stock valuation",()=>window.go("Enterprise Valuation")]],
+Customers:[["＋ Add customer",()=>window.partyForm?.("customers"),1],["Customer ledger",()=>window.go("Ledgers")],["Credit control",()=>window.go("Enterprise Credit")],["Payment allocation",()=>window.go("Enterprise Allocations")]],
+Suppliers:[["＋ Add supplier",()=>window.partyForm?.("suppliers"),1],["Supplier ledger",()=>window.go("Ledgers")],["Purchase orders",()=>window.go("Enterprise Purchase Orders")],["Supplier comparison",()=>window.go("Enterprise Suppliers")]],
+"Cash & Bank":[["＋ Cash / bank entry",()=>window.cashForm?.(),1],["Receipts & payments",()=>window.go("Ledgers")],["Bank reconciliation",()=>window.go("Enterprise Bank")],["Cash-flow forecast",()=>window.go("Enterprise Finance")],["Cheque register",()=>window.go("Cheque Register")]],
+Reports:[["GST reports",()=>window.go("Tax Reports"),1],["GST working",()=>window.go("Enterprise GST")],["Product profitability",()=>window.go("Enterprise Profit")],["Stock valuation",()=>window.go("Enterprise Valuation")],["Audit trail",()=>window.go("Enterprise Audit")]]
+};
+function css(){
+ if($("#sl83-style"))return;
+ const s=document.createElement("style");s.id="sl83-style";
+ s.textContent=[
+"body:not(.module-dashboard) #nav .sl83-label{padding:14px 13px 6px;color:#87939e;font-size:10px;font-weight:800;letter-spacing:1.1px}",
+"body:not(.module-dashboard) #nav .sl83-link{display:flex;align-items:center;gap:9px;width:100%;min-height:39px;padding:9px 13px;border:0;border-radius:8px;background:transparent;color:var(--text,#35424e);font-size:13px;font-weight:600;text-align:left}",
+"body:not(.module-dashboard) #nav .sl83-link:before{content:'';width:6px;height:6px;border:1.5px solid currentColor;border-radius:2px;opacity:.65}",
+"body:not(.module-dashboard) #nav .sl83-link.active{background:var(--accent-soft,#e9f1f7);color:var(--accent,#315f7c);box-shadow:inset 3px 0 currentColor}",
+"#view .sl83-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:11px;background:var(--card,#fff);border:1px solid var(--line,#dce2e7);border-radius:12px}",
+"#view .sl83-actions button{min-height:38px;padding:8px 12px;border:1px solid var(--line,#dce2e7);border-radius:8px;background:var(--card,#fff);color:var(--text,#263442);font-weight:650;font-size:12px}",
+"#view .sl83-actions button.primary{background:var(--accent,#315f7c);border-color:var(--accent,#315f7c);color:#fff}",
+"@media(max-width:600px){#view .sl83-actions button{flex:1 1 calc(50% - 6px);min-width:0}}",
+"body.theme-dark #nav .sl83-link{color:#dce5ec}body.theme-dark #nav .sl83-link.active{background:#293b49;color:#d7eafa}"
+ ].join("");
+ document.head.appendChild(s);
+}
+function buildNav(){
+ const n=$("#nav");if(!n||n.dataset.sl83==="1")return;const logout=$("#slSidebarLogout");n.innerHTML="";
+ groups.forEach(([label,links])=>{const h=document.createElement("div");h.className="sl83-label";h.textContent=label;n.appendChild(h);links.forEach(([name,page])=>{const b=document.createElement("button");b.type="button";b.className="sl83-link";b.dataset.page=page;b.textContent=name;b.onclick=()=>window.go(page);n.appendChild(b)})});
+ if(logout)n.appendChild(logout);n.dataset.sl83="1";
+}
+function decorate(page){
+ const v=$("#view");if(!v||page==="Dashboard"||v.dataset.sl83===page)return;v.dataset.sl83=page;
+ const rows=actionMap[page];if(!rows)return;
+ const bar=document.createElement("div");bar.className="sl83-actions";bar.setAttribute("aria-label",page+" workflows");
+ rows.forEach(([label,fn,primary])=>{const b=document.createElement("button");b.type="button";b.textContent=label;if(primary)b.className="primary";b.onclick=fn;bar.appendChild(b)});
+ v.prepend(bar);
+}
+function activate(p){document.querySelectorAll("#nav [data-page],#mobileNav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p||(b.dataset.page==="More"&&!["Dashboard","Sales","Purchases","Items"].includes(p))))}
+function init(){
+ css();buildNav();
+ const original=window.go;
+ if(typeof original==="function"&&!original.__sl83){const wrapped=function(p){const r=original.apply(this,arguments);activate(p);if(p==="Dashboard"){const v=$("#view");if(v)delete v.dataset.sl83;document.body.classList.add("module-dashboard")}else{document.body.classList.remove("module-dashboard");requestAnimationFrame(()=>decorate(p))}return r};wrapped.__sl83=true;window.go=wrapped}
+ const view=$("#view");
+ if(view)new MutationObserver(()=>{const p=$("#pagetitle")?.textContent||"";if(p==="Dashboard"){delete view.dataset.sl83;document.body.classList.add("module-dashboard")}else if(p){document.body.classList.remove("module-dashboard");decorate(p)}}).observe(view,{childList:true});
+ if($("#pagetitle")?.textContent==="Dashboard")document.body.classList.add("module-dashboard");
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+window.smartLedgerVyaparV83={version:"83.0",dashboardPreserved:true,modules:groups};
+})();
