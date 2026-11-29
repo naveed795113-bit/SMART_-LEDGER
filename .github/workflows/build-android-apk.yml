@@ -99,6 +99,7 @@ jobs:
           node tests/v88-navigation-dashboard.mjs
           node tests/v89-operational-completion.mjs
           node tests/v90-reconciliation-hardening.mjs
+          node tests/v92-dashboard.mjs
           node tests/provider-integrations-v82.mjs
           node tests/ai-openai.mjs
 
