@@ -20,7 +20,7 @@
     .dashboard-v92-stat-note{font-size:12px;color:#71818a;line-height:1.45}
     .dashboard-v92-chart{margin-top:16px}
     .dashboard-v92-chart .sales-overview-card{margin-top:0;border-radius:20px}
-    .dashboard-v92-more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+     .dashboard-v92-more-section{margin:18px 0}.dashboard-v92-more-section h2{font-size:15px;margin:0 0 10px;color:#526773}.dashboard-v92-more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .dashboard-v92-more-grid button{min-height:62px;display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border:1px solid #d7e0e4;border-radius:13px;background:linear-gradient(145deg,#fff,#edf2f4);color:#294453;font-weight:700;box-shadow:0 4px 10px #223d4b10}
     .dashboard-v92-more-grid svg{width:22px;height:22px;flex:none}
     /* Consistent iPhone-like SF-inspired outline icon treatment across the app */
@@ -99,6 +99,28 @@
     const cards=metrics.map(([label,value,note])=>'<article class="dashboard-v92-stat"><span class="dashboard-v92-stat-label">'+label+'</span><strong class="dashboard-v92-stat-value">'+value+'</strong><span class="dashboard-v92-stat-note">'+note+'</span></article>').join('');
     return '<section class="dashboard-v92-head"><div class="dashboard-v92-title"><h1>Business Dashboard</h1><p>Live business snapshot · '+now.toLocaleDateString('en-IN',{weekday:'long',day:'2-digit',month:'long',year:'numeric'})+'</p></div><div class="dashboard-v92-actions">'+actionHtml+'<button type="button" class="dashboard-v92-action dashboard-v92-more" onclick="openDashboardV92More()"><span style="font-size:24px;line-height:25px">＋</span><span>Show more</span></button></div></section><section class="dashboard-v92-stats" aria-label="Business performance">'+cards+'</section><section class="dashboard-v92-chart"><div class="sales-overview-card"><div class="sales-overview-head"><div><h2>Sales overview</h2><p>Last 7 days · Daily sales trend</p></div><strong class="sales-overview-total">'+money(weekSales)+'</strong></div>'+salesOverviewGraph()+'</div></section>';
   }
+  window.morePage=function(){
+    const groups=window.smartLedgerVyaparV83&&Array.isArray(window.smartLedgerVyaparV83.modules)?window.smartLedgerVyaparV83.modules:[
+      ['Sales & purchases',[['Sales','Sales'],['Purchases','Purchases']]],
+      ['Inventory',[['Items','Items'],['Stock Summary','Stock Summary'],['Stock Alerts','Stock Alerts'],['Item Insights','Item Insights']]],
+      ['Parties & accounts',[['Customers','Customers'],['Suppliers','Suppliers'],['Ledgers','Ledgers'],['Accounts','Accounts']]],
+      ['Business & reports',[['Expenses','Expenses'],['Cash & Bank','Cash & Bank'],['Reports','Reports'],['Tax Reports','Tax Reports']]],
+      ['Tools & settings',[['AI Assistant','AI Assistant'],['Settings','Settings']]]
+    ];
+    const glyph=pageName=>{
+      const p=String(pageName||'').toLowerCase();
+      if(p.includes('sale'))return 'sales';if(p.includes('purchase'))return 'purchase';
+      if(p.includes('item')||p.includes('stock')||p.includes('inventory')||p.includes('batch'))return 'items';
+      if(p.includes('customer')||p.includes('supplier')||p.includes('party'))return 'people';
+      if(p.includes('cash')||p.includes('bank'))return 'cash';if(p.includes('ledger')||p.includes('account'))return 'ledger';
+      if(p.includes('expense'))return 'expense';if(p.includes('report')||p.includes('tax'))return 'report';
+      if(p.includes('setting'))return 'settings';return 'ai';
+    };
+    const iconFn=window.SmartLedgerIOSIcon||(()=>'<span aria-hidden="true">•</span>');
+    const html=groups.map(([title,links])=>'<section class="dashboard-v92-more-section"><h2>'+title+'</h2><div class="dashboard-v92-more-grid">'+links.filter(x=>x[1]!=='Dashboard').map(([label,target])=>'<button type="button" onclick="'+(label==='AI Assistant'?'openAIAssistant()':'go('+JSON.stringify(target)+')')+'">'+iconFn(glyph(target))+'<span>'+label+'</span><span aria-hidden="true" style="margin-left:auto">›</span></button>').join('')+'</div></section>').join('');
+    const view=document.getElementById('view');if(!view)return;
+    view.innerHTML='<div class="welcome"><div><h1>More tools</h1><div class="muted">All business modules and account controls</div></div></div>'+html+'<section class="dashboard-v92-more-section"><h2>Account</h2><div class="dashboard-v92-more-grid"><button type="button" onclick="window.smartLedgerLogout?window.smartLedgerLogout():alert(\'Sign-in is not ready yet.\')">'+iconFn('settings')+'<span>Log out</span><span aria-hidden="true" style="margin-left:auto">›</span></button></div></section>';
+  };
   window.openDashboardV92More=function(){
     const links=[
       ['AI Assistant','openAIAssistant()','ai'],['Customers',"go('Customers')",'people'],
