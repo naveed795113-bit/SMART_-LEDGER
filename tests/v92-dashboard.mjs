@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const html=fs.readFileSync('index.html','utf8');
+const js=fs.readFileSync('smartledger-v92-dashboard-ios-icons.js','utf8');
+assert.ok(html.includes('smartledger-v92-dashboard-ios-icons.js?v=92.0'),'v92 dashboard script is loaded');
+for(const label of ['Business Dashboard','Sales · Today','Sales · This week','Sales · This month','Sales · This year','Total Purchases','Net Profit / Loss']) assert.ok(js.includes(label),`Missing dashboard element: ${label}`);
+for(const label of ['New Sale','Purchase','Add Item','Show more']) assert.ok(js.includes(label),`Missing dashboard quick link: ${label}`);
+assert.ok(js.includes('function setBottomNav()'),'mobile navigation is customized');
+assert.ok(js.includes('M4 6h16M4 12h16M4 18h16'),'More uses a three-line menu icon');
+assert.ok(js.includes("['Dashboard','Dashboard','home']") && js.includes("['More','More','more']"),'bottom navigation preserves four main modules and More');
+assert.ok(js.includes('salesOverviewGraph()'),'sales overview chart is retained');
+assert.ok(js.includes('openDashboardV92More'),'remaining dashboard shortcuts have a show-more action');
+console.log('PASS v92 dashboard metrics, quick links, chart and More navigation');
