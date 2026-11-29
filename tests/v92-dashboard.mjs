@@ -16,3 +16,8 @@ console.log('PASS v93 dashboard metrics, quick links, chart and More navigation'
 assert.ok(js.includes("window.morePage=function()"),'More tab renders the full module menu');
 assert.ok(js.includes("All business modules and account controls"),'More menu has a clear heading');
 assert.ok(js.includes("dashboard-v92-more-section"),'More menu keeps modules grouped into sections');
+
+assert.ok(js.includes("window.SmartLedgerV93MorePage"),'More menu wins after legacy DOM-ready navigation setup');
+assert.ok(js.includes("sl83-moregroup"),'More menu preserves grouped business modules');
+assert.ok(js.includes("window.SmartLedgerIOSIcon=icon"),'More menu uses the shared iOS-style icon set');
+assert.ok(!js.includes("links.map(([label,fn])=>"),'dashboard quick-link rendering does not reference an undefined icon key');
