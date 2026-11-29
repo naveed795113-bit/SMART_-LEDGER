@@ -117,10 +117,12 @@
       if(p.includes('setting'))return 'settings';return 'ai';
     };
     const iconFn=window.SmartLedgerIOSIcon||(()=>'<span aria-hidden="true">•</span>');
-    const html=groups.map(([title,links])=>'<section class="dashboard-v92-more-section"><h2>'+title+'</h2><div class="dashboard-v92-more-grid">'+links.filter(x=>x[1]!=='Dashboard').map(([label,target])=>'<button type="button" onclick="'+(label==='AI Assistant'?'openAIAssistant()':'go('+JSON.stringify(target)+')')+'">'+iconFn(glyph(target))+'<span>'+label+'</span><span aria-hidden="true" style="margin-left:auto">›</span></button>').join('')+'</div></section>').join('');
+    const html=groups.map(([title,links])=>'<section class="dashboard-v92-more-section sl83-moregroup"><h2>'+title+'</h2><div class="dashboard-v92-more-grid">'+links.filter(x=>x[1]!=='Dashboard').map(([label,target])=>'<button type="button" onclick="'+(label==='AI Assistant'?'openAIAssistant()':'go('+JSON.stringify(target)+')')+'">'+iconFn(glyph(target))+'<span>'+label+'</span><span aria-hidden="true" style="margin-left:auto">›</span></button>').join('')+'</div></section>').join('');
     const view=document.getElementById('view');if(!view)return;
     view.innerHTML='<div class="welcome"><div><h1>More tools</h1><div class="muted">All business modules and account controls</div></div></div>'+html+'<section class="dashboard-v92-more-section"><h2>Account</h2><div class="dashboard-v92-more-grid"><button type="button" onclick="window.smartLedgerLogout?window.smartLedgerLogout():alert(\'Sign-in is not ready yet.\')">'+iconFn('settings')+'<span>Log out</span><span aria-hidden="true" style="margin-left:auto">›</span></button></div></section>';
   };
+  window.SmartLedgerV93MorePage=window.morePage;
+  document.addEventListener('DOMContentLoaded',function(){window.morePage=window.SmartLedgerV93MorePage;},{once:true});
   window.openDashboardV92More=function(){
     const links=[
       ['AI Assistant','openAIAssistant()','ai'],['Customers',"go('Customers')",'people'],
