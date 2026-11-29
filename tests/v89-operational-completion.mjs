@@ -56,7 +56,8 @@ assert.equal(afterStock.find(x=>x.item==='Rice Raw'&&x.location==='Main Shop').q
 assert.equal(afterStock.find(x=>x.item==='Finished Pack'&&x.location==='Main Shop').qty,4,'Production adds 3 finished units');
 assert.equal(afterItems.find(x=>x.name==='Finished Pack').purchasePrice,27.5,'Finished goods weighted purchasePrice includes existing stock and produced cost');
 assert.equal(afterItems.find(x=>x.name==='Finished Pack').purchase,27.5,'Legacy purchase field remains synchronized');
-const csvRows=dom.window.sl89ParseCSVImport('Name,Purchase Price,Description\\n\"Rice, premium\",\"1,250\",\"Bag of \\\"best\\\" rice\"');
+const csvRows=dom.window.sl89ParseCSVImport(`Name,Purchase Price,Description
+"Rice, premium","1,250","Bag of ""best"" rice"`);
 assert.equal(csvRows[1][0],'Rice, premium','CSV item names with commas remain intact');
 assert.equal(csvRows[1][2],'Bag of "best" rice','CSV escaped quotes remain intact');
 assert.equal(JSON.parse(storage.getItem('sl_v89_production')||'[]').length,1,'Production run is recorded');
