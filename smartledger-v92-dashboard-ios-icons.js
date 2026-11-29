@@ -61,7 +61,7 @@
       sales:'<path d="M7 3h10l4 4v14H7z"/><path d="M17 3v5h4M10 13h8M10 17h8"/>',
       purchase:'<path d="M3 4h2l2.2 11.5a2 2 0 0 0 2 1.5h8.6a2 2 0 0 0 1.9-1.4L22 9H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/>',
       items:'<path d="m12 3 9 5-9 5-9-5z"/><path d="M3 8v9l9 5 9-5V8M12 13v9"/>',
-      people:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1"/>'
+      people:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1"/>',expense:'<path d="M12 2v20M17 6H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H6"/>',cash:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M12 12v1"/>',report:'<path d="M4 20V4m0 16h17M8 16v-5m5 5V7m5 9v-8"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l1.4-1.1-1.5-2.6-1.7.7a7 7 0 0 0-2-1.1L14.8 5h-3.1l-.3 1.7a7 7 0 0 0-2 1.1l-1.7-.7-1.5 2.6 1.4 1.1a7 7 0 0 0 0 2l-1.4 1.1 1.5 2.6 1.7-.7a7 7 0 0 0 2 1.1l.3 1.7h3.1l.3-1.7a7 7 0 0 0 2-1.1l1.7.7 1.5-2.6-1.4-1.1A7 7 0 0 0 19 12z"/>',ledger:'<path d="M4 7h15M15 3l4 4-4 4M20 17H5m4-4-4 4 4 4"/>',ai:'<path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/>'
     };
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.items)+'</svg>';
   }
@@ -106,7 +106,7 @@
       ['Stock Summary',"go('Stock Summary')",'items'],['Settings',"go('Settings')",'settings'],
       ['Ledgers',"go('Ledgers')",'ledger'],['Tax Reports',"go('Tax Reports')",'report']
     ];
-    const markup='<div class="dashboard-v92-more-grid">'+links.map(([label,fn])=>'<button type="button" onclick="'+fn+'">'+label+'<span aria-hidden="true" style="margin-left:auto">›</span></button>').join('')+'</div>';
+    const markup='<div class="dashboard-v92-more-grid">'+links.map(([label,fn])=>'<button type="button" onclick="'+fn+'">'+icon(ic)+'<span>'+label+'</span><span aria-hidden="true" style="margin-left:auto">›</span></button>').join('')+'</div>';
     if(typeof modal==='function')modal('Dashboard quick links',markup);
   };
   const originalRender=window.render;
