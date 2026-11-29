@@ -66,6 +66,7 @@ jobs:
           node --check functions/integrations.js
           node --check offline-ocr-v69.js
           node --input-type=module --check < login-gate-v50.js
+          node --check login-gate-loader-v60.js
           node --check accounting.js
           node --check business-suite-v40.js
           node --check google-drive-v49.js
