@@ -65,6 +65,7 @@
     };
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.items)+'</svg>';
   }
+  window.SmartLedgerIOSIcon=icon;
   function setBottomNav(){
     const nav=document.getElementById('mobileNav');if(!nav)return;
     const entries=[['Dashboard','Dashboard','home'],['Sale','Sales','sales'],['Purchase','Purchases','purchase'],['Items','Items','items'],['More','More','more']];
@@ -106,7 +107,7 @@
       ['Stock Summary',"go('Stock Summary')",'items'],['Settings',"go('Settings')",'settings'],
       ['Ledgers',"go('Ledgers')",'ledger'],['Tax Reports',"go('Tax Reports')",'report']
     ];
-    const markup='<div class="dashboard-v92-more-grid">'+links.map(([label,fn])=>'<button type="button" onclick="'+fn+'">'+icon(ic)+'<span>'+label+'</span><span aria-hidden="true" style="margin-left:auto">›</span></button>').join('')+'</div>';
+    const markup='<div class="dashboard-v92-more-grid">'+links.map(([label,fn,ic])=>'<button type="button" onclick="'+fn+'">'+icon(ic)+'<span>'+label+'</span><span aria-hidden="true" style="margin-left:auto">›</span></button>').join('')+'</div>';
     if(typeof modal==='function')modal('Dashboard quick links',markup);
   };
   const originalRender=window.render;
