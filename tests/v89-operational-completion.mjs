@@ -22,8 +22,8 @@ console.log('v89 manufacturing, data import/export, GST working, bank reconcilia
 const dom = new JSDOM('<!doctype html><html><body><div id="view"></div><div id="modal"></div><div id="pagetitle"></div></body></html>', {url:'https://smartledger.test/', runScripts:'outside-only'});
 const storage=dom.window.localStorage;
 const initialItems=[
- {name:'Rice Raw',qty:20,unit:'kg',purchase:10,price:15},
- {name:'Finished Pack',qty:1,unit:'bag',purchase:50,price:80}
+ {name:'Rice Raw',qty:20,unit:'kg',purchasePrice:10,price:15},
+ {name:'Finished Pack',qty:1,unit:'bag',purchasePrice:50,price:80}
 ];
 storage.setItem('sl_items',JSON.stringify(initialItems));
 storage.setItem('sl_ent_settings',JSON.stringify([{location:'Main Shop'}]));
@@ -54,6 +54,10 @@ dom.window.document.querySelector('#sl89-production').dispatchEvent(new dom.wind
 const afterItems=appGet('items'),afterStock=JSON.parse(storage.getItem('sl_ent_location_stock')||'[]');
 assert.equal(afterStock.find(x=>x.item==='Rice Raw'&&x.location==='Main Shop').qty,14,'Production consumes 6 kg raw material');
 assert.equal(afterStock.find(x=>x.item==='Finished Pack'&&x.location==='Main Shop').qty,4,'Production adds 3 finished units');
-assert.equal(afterItems.find(x=>x.name==='Finished Pack').purchase,27.5,'Finished goods weighted cost includes existing stock and produced cost');
+assert.equal(afterItems.find(x=>x.name==='Finished Pack').purchasePrice,27.5,'Finished goods weighted purchasePrice includes existing stock and produced cost');
+assert.equal(afterItems.find(x=>x.name==='Finished Pack').purchase,27.5,'Legacy purchase field remains synchronized');
+const csvRows=dom.window.sl89ParseCSVImport('Name,Purchase Price,Description\\n\"Rice, premium\",\"1,250\",\"Bag of \\\"best\\\" rice\"');
+assert.equal(csvRows[1][0],'Rice, premium','CSV item names with commas remain intact');
+assert.equal(csvRows[1][2],'Bag of "best" rice','CSV escaped quotes remain intact');
 assert.equal(JSON.parse(storage.getItem('sl_v89_production')||'[]').length,1,'Production run is recorded');
 console.log('PASS v89 manufacturing runtime: BOM creation, raw-material consumption, finished-stock increase and weighted cost.');
