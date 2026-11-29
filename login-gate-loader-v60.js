@@ -6,11 +6,11 @@
   box.id = "slModuleBootstrap";
   box.setAttribute("role", "status");
   box.style.cssText = "position:fixed;inset:0;z-index:1000000;display:grid;place-items:center;padding:24px;background:#21151b;color:#fff;font:600 15px/1.6 system-ui;text-align:center";
-  box.textContent = "Connecting securely to SmartLedger…";
+  box.textContent = "Preparing secure sign-in…";
   document.body.appendChild(box);
   window.smartLedgerModuleState = "loading";
   const load = import("./login-gate-v50.js?v=65");
-  const timeout = new Promise((_, reject) => window.setTimeout(() => reject(new Error("Firebase login module took longer than 45 seconds to load. Check your internet connection and reload.")), 45000));
+  const timeout = new Promise((_, reject) => window.setTimeout(() => reject(new Error("Secure sign-in did not load within 25 seconds. Check your connection and retry.")), 25000));
   Promise.race([load, timeout]).then(() => {
     window.smartLedgerModuleState = "ready";
     const current = document.getElementById("slModuleBootstrap");
@@ -28,7 +28,7 @@
     const detail = document.createElement("p");
     const message = error && error.message ? error.message : "Firebase could not be reached. Check your internet connection and try again.";
     const stack = error && error.stack ? error.stack : "No JavaScript stack was provided by the browser.";
-    detail.textContent = message + "\n\nDiagnostic details:\n" + stack;
+    detail.textContent = message + "\n\nThe business workspace stays protected until sign-in is ready. Check your connection and retry.\n\nDiagnostic details:\n" + stack;
     detail.style.cssText = "font-size:12px;font-weight:500;color:#f0dfe3;overflow-wrap:anywhere;white-space:pre-wrap;max-height:45vh;overflow:auto;text-align:left";
     const retry = document.createElement("button");
     retry.type = "button";
