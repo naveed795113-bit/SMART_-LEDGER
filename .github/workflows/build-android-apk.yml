@@ -61,7 +61,7 @@ jobs:
           node --check smartledger-v87-loan-settlements.js
           node --check smartledger-v88-vyapar-navigation-dashboard.js
           node --check smartledger-v89-operational-completion.js
-          node --check smartledger-v91-reconciliation-hardening.js
+          node --check smartledger-v90-reconciliation-hardening.js
           node --check functions/integrations.js
           node --check offline-ocr-v69.js
           node --input-type=module --check < login-gate-v50.js
@@ -97,7 +97,7 @@ jobs:
           node tests/v87-loan-settlements.mjs
           node tests/v88-navigation-dashboard.mjs
           node tests/v89-operational-completion.mjs
-          node tests/v91-reconciliation-hardening.mjs
+          node tests/v90-reconciliation-hardening.mjs
           node tests/provider-integrations-v82.mjs
           node tests/ai-openai.mjs
 
@@ -184,7 +184,7 @@ jobs:
           test -s android/app/src/main/assets/www/smartledger-v87-loan-settlements.js
           test -s android/app/src/main/assets/www/smartledger-v88-vyapar-navigation-dashboard.js
           test -s android/app/src/main/assets/www/smartledger-v89-operational-completion.js
-          test -s android/app/src/main/assets/www/smartledger-v91-reconciliation-hardening.js
+          test -s android/app/src/main/assets/www/smartledger-v90-reconciliation-hardening.js
           test -s android/app/src/main/assets/www/public/store/index.html
           test -s android/app/src/main/assets/www/login-gate-v50.js
           test -s android/app/src/main/assets/www/vendor/xlsx.full.min.js
