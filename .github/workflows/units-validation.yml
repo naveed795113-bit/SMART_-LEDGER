@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "smartledger-v89-operational-completion.js"
+      - "tests/v89-operational-completion.mjs"
       - "smartledger-v90-reconciliation-hardening.js"
       - "tests/v90-reconciliation-hardening.mjs"
       - "units-conversions-v2.js"
@@ -62,6 +64,7 @@ jobs:
           node --check smartledger-document-workflow-v85.js
           node --check smartledger-v86-parity-engine.js
           node --check smartledger-v87-loan-settlements.js
+          node --check smartledger-v89-operational-completion.js
           node --check smartledger-v90-reconciliation-hardening.js
           node --check accounting.js
           node --check functions/index.js
@@ -82,6 +85,7 @@ jobs:
           node tests/document-workflow-v85.mjs
           node tests/v86-parity-engine.mjs
           node tests/v87-loan-settlements.mjs
+          node tests/v89-operational-completion.mjs
           node tests/v90-reconciliation-hardening.mjs
       - name: Run application smoke and transaction regression tests
         run: |
