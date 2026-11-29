@@ -1,0 +1,118 @@
+/* SmartLedger v92 — dashboard layout and iOS-inspired icon polish */
+(function(){
+  'use strict';
+  const style=document.createElement('style');
+  style.id='smartledger-v92-dashboard';
+  style.textContent=`
+    .dashboard-v92-head{display:flex;flex-direction:column;gap:14px;margin:0 0 20px}
+    .dashboard-v92-title h1{margin:0 0 5px;font-size:27px;letter-spacing:-.55px;color:#243744}
+    .dashboard-v92-title p{margin:0;color:#687986;font-size:14px}
+    .dashboard-v92-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .dashboard-v92-action{min-height:78px;border:1px solid #d0dce1;border-radius:18px;background:linear-gradient(145deg,#fff,#e8eff2);color:#244b5d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:750;box-shadow:inset 2px 2px 4px #fff,inset -2px -2px 5px #c8d5da,0 7px 15px #243c4a18;transition:transform .16s ease}
+    .dashboard-v92-action:active{transform:translateY(2px)}
+    .dashboard-v92-action svg{width:25px;height:25px;filter:drop-shadow(0 2px 2px #233d4a30)}
+    .dashboard-v92-more{background:linear-gradient(145deg,#e8edf0,#d5dfe4);color:#38576a}
+    .dashboard-v92-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .dashboard-v92-stat{min-height:151px;padding:17px 16px;border:1px solid #d7e0e4;border-radius:21px;text-align:left;background:linear-gradient(145deg,#fff 0%,#f7fafb 52%,#e8eef1 100%);color:#253943;box-shadow:inset 2px 2px 5px #fff,inset -2px -2px 5px #dbe4e8,0 9px 20px #29445116;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;position:relative;overflow:hidden}
+    .dashboard-v92-stat:after{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#7ca7b5,#315e73);opacity:.8}
+    .dashboard-v92-stat-label{font-size:14px;font-weight:700;color:#455b65;line-height:1.35}
+    .dashboard-v92-stat-value{font-size:26px;line-height:1.2;font-weight:850;letter-spacing:-.6px;color:#263e4a;margin:9px 0}
+    .dashboard-v92-stat-note{font-size:12px;color:#71818a;line-height:1.45}
+    .dashboard-v92-chart{margin-top:16px}
+    .dashboard-v92-chart .sales-overview-card{margin-top:0;border-radius:20px}
+    .dashboard-v92-more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .dashboard-v92-more-grid button{min-height:62px;display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border:1px solid #d7e0e4;border-radius:13px;background:linear-gradient(145deg,#fff,#edf2f4);color:#294453;font-weight:700;box-shadow:0 4px 10px #223d4b10}
+    .dashboard-v92-more-grid svg{width:22px;height:22px;flex:none}
+    /* Consistent iPhone-like SF-inspired outline icon treatment across the app */
+    .nav-icon svg,.mobile-nav .mi svg,.dashboard-v92-action svg,.dashboard-v92-more-grid svg,
+    #view button svg,.top button svg{stroke-linecap:round;stroke-linejoin:round}
+    .nav-icon svg,.mobile-nav .mi svg{width:22px;height:22px;stroke-width:1.85;filter:drop-shadow(0 1px 1px #142d3b22)}
+    .mobile-nav button{gap:4px;font-size:11px;letter-spacing:.05px}
+    .mobile-nav button .mi{height:27px}
+    .mobile-nav button.active .mi{border-radius:11px;padding:3px 15px;background:linear-gradient(145deg,#e9f1f5,#dce8ee);box-shadow:inset 1px 1px 2px #fff,0 2px 5px #244b5d18}
+    .mobile-nav button.active{color:#245b75}
+    .mobile-nav button .mi svg{width:23px;height:23px}
+    .dashboard-v92-dark .dashboard-v92-title h1{color:#f2f5f6}
+    .theme-dark .dashboard-v92-title p{color:#bac8ce}
+    .theme-dark .dashboard-v92-stat{background:linear-gradient(145deg,#35454c,#26353b);border-color:#53656d;box-shadow:inset 2px 2px 5px #ffffff0c,inset -2px -2px 5px #172329,0 9px 20px #0005}
+    .theme-dark .dashboard-v92-stat-label,.theme-dark .dashboard-v92-stat-value{color:#f1f5f6}
+    .theme-dark .dashboard-v92-stat-note{color:#b9c8ce}
+    .theme-dark .dashboard-v92-action,.theme-dark .dashboard-v92-more{background:linear-gradient(145deg,#40545d,#293940);border-color:#536971;color:#f2f6f7}
+    .theme-dark .dashboard-v92-more-grid button{background:linear-gradient(145deg,#35474e,#26353b);border-color:#53656d;color:#f2f6f7}
+    .theme-dark .mobile-nav button.active .mi{background:linear-gradient(145deg,#3e5661,#2b414a)}
+    @media(max-width:520px){
+      .dashboard-v92-title h1{font-size:24px}
+      .dashboard-v92-actions{gap:8px}
+      .dashboard-v92-action{min-height:74px;border-radius:16px;font-size:12px}
+      .dashboard-v92-stat{min-height:145px;padding:15px 13px;border-radius:18px}
+      .dashboard-v92-stat-label{font-size:13px}
+      .dashboard-v92-stat-value{font-size:23px}
+      .dashboard-v92-stat-note{font-size:11px}
+      .dashboard-v92-stats{gap:10px}
+      .dashboard-v92-more-grid{grid-template-columns:1fr}
+    }
+  `;
+  document.head.appendChild(style);
+
+  const svgMenu='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+  function icon(name){
+    const paths={
+      home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+      sales:'<path d="M7 3h10l4 4v14H7z"/><path d="M17 3v5h4M10 13h8M10 17h8"/>',
+      purchase:'<path d="M3 4h2l2.2 11.5a2 2 0 0 0 2 1.5h8.6a2 2 0 0 0 1.9-1.4L22 9H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/>',
+      items:'<path d="m12 3 9 5-9 5-9-5z"/><path d="M3 8v9l9 5 9-5V8M12 13v9"/>',
+      people:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1"/>'
+    };
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.items)+'</svg>';
+  }
+  function setBottomNav(){
+    const nav=document.getElementById('mobileNav');if(!nav)return;
+    const entries=[['Dashboard','Dashboard','home'],['Sale','Sales','sales'],['Purchase','Purchases','purchase'],['Items','Items','items'],['More','More','more']];
+    nav.innerHTML=entries.map(([label,pageName,ic])=>'<button type="button" data-page="'+pageName+'" aria-label="'+label+'"><span class="mi">'+(ic==='more'?svgMenu:icon(ic))+'</span><span>'+label+'</span></button>').join('');
+    nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page==='Dashboard'));
+  }
+  function amountForDateRange(rows,start,end){return rows.filter(x=>{const d=String(x.date||'').slice(0,10);return d>=start&&d<=end;}).reduce((n,x)=>n+(Number(x.total)||0),0);}
+  function localDate(d){const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10);}
+  function dashboardMarkup(){
+    const now=new Date(),end=localDate(now),week=new Date(now);week.setDate(week.getDate()-6);
+    const month=end.slice(0,7),year=end.slice(0,4),sales=get('sales'),purchases=get('purchases'),t=totals();
+    const todaySales=amountForDateRange(sales,end,end);
+    const weekSales=amountForDateRange(sales,localDate(week),end);
+    const monthSales=sales.filter(x=>String(x.date||'').startsWith(month)).reduce((n,x)=>n+(Number(x.total)||0),0);
+    const yearSales=sales.filter(x=>String(x.date||'').startsWith(year)).reduce((n,x)=>n+(Number(x.total)||0),0);
+    const purchaseTotal=purchases.reduce((n,x)=>n+(Number(x.total)||0),0);
+    const metrics=[
+      ['Sales · Today',money(todaySales),'Daily sales'],
+      ['Sales · This week',money(weekSales),'Last 7 days'],
+      ['Sales · This month',money(monthSales),'Current month'],
+      ['Sales · This year',money(yearSales),'Current year'],
+      ['Total Purchases',money(purchaseTotal),'Recorded supplier bills'],
+      ['Net Profit / Loss',money(t.profit),'Estimated from recorded transactions']
+    ];
+    const actions=[
+      ['New Sale','saleForm()', 'sales'],
+      ['Purchase','purchaseForm()', 'purchase'],
+      ['Add Item','itemForm()', 'items']
+    ];
+    const actionHtml=actions.map(([label,fn,ic])=>'<button class="dashboard-v92-action" type="button" onclick="'+fn+'">'+icon(ic)+'<span>'+label+'</span></button>').join('');
+    const cards=metrics.map(([label,value,note])=>'<article class="dashboard-v92-stat"><span class="dashboard-v92-stat-label">'+label+'</span><strong class="dashboard-v92-stat-value">'+value+'</strong><span class="dashboard-v92-stat-note">'+note+'</span></article>').join('');
+    return '<section class="dashboard-v92-head"><div class="dashboard-v92-title"><h1>Business Dashboard</h1><p>Live business snapshot · '+now.toLocaleDateString('en-IN',{weekday:'long',day:'2-digit',month:'long',year:'numeric'})+'</p></div><div class="dashboard-v92-actions">'+actionHtml+'<button type="button" class="dashboard-v92-action dashboard-v92-more" onclick="openDashboardV92More()"><span style="font-size:24px;line-height:25px">＋</span><span>Show more</span></button></div></section><section class="dashboard-v92-stats" aria-label="Business performance">'+cards+'</section><section class="dashboard-v92-chart">'+salesOverviewGraph()+'</section>';
+  }
+  window.openDashboardV92More=function(){
+    const links=[
+      ['AI Assistant','openAIAssistant()','ai'],['Customers',"go('Customers')",'people'],
+      ['Suppliers',"go('Suppliers')",'people'],['Expenses',"go('Expenses')",'expense'],
+      ['Cash & Bank',"go('Cash & Bank')",'cash'],['Reports',"go('Reports')",'report'],
+      ['Stock Summary',"go('Stock Summary')",'items'],['Settings',"go('Settings')",'settings'],
+      ['Ledgers',"go('Ledgers')",'ledger'],['Tax Reports',"go('Tax Reports')",'report']
+    ];
+    const markup='<div class="dashboard-v92-more-grid">'+links.map(([label,fn])=>'<button type="button" onclick="'+fn+'">'+label+'<span aria-hidden="true" style="margin-left:auto">›</span></button>').join('')+'</div>';
+    if(typeof modal==='function')modal('Dashboard quick links',markup);
+  };
+  const originalRender=window.render;
+  if(typeof originalRender==='function'){
+    window.render=function(){originalRender();if(typeof page!=='undefined'&&page==='Dashboard'){const view=document.getElementById('view');if(view)view.innerHTML=dashboardMarkup();}};
+  }
+  setBottomNav();
+  if(typeof render==='function')render();
+})();
