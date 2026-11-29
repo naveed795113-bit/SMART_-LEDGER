@@ -39,7 +39,7 @@ window.sl89ProductionForm=id=>{
  $("#spbom").value=id||a[0]?.id||"";$("#spbom").onchange=update;$("#spcount").oninput=update;update();
  $("#sl89-production").onsubmit=e=>{e.preventDefault();let bom=a.find(x=>x.id===$("#spbom").value),count=N($("#spcount").value),location=loc();if(!bom||count<=0)return toast("Select a BOM and enter a valid batch count.");let needs=bom.components.map(c=>({item:c.item,qty:c.qty*count}));for(const c of needs){if(qtyAt(c.item,location)+1e-9<c.qty)return toast("Insufficient "+c.item+" at "+location+". Required "+c.qty+", available "+qtyAt(c.item,location)+".")}
  const itemList=items(),out=itemList.find(x=>x.name===bom.finishedItem);if(!out)return toast("Finished product no longer exists in inventory.");
- const outputQty=bom.outputQty*count,totalCost=needs.reduce((s,c)=>s+c.qty*N(items().find(p=>p.name===c.item)?.purchase),0);
+ const outputQty=bom.outputQty*count,totalCost=needs.reduce((s,c)=>s+c.qty*N((()=>{const p=items().find(v=>v.name===c.item);return p?.purchasePrice??p?.purchase??p?.costPrice})()),0);
  // Validate all stock first, then commit component and finished-goods movements together.
  needs.forEach(c=>setQty(c.item,location,qtyAt(c.item,location)-c.qty));
  let existing=qtyAt(out.name,location),stockRows=stock().filter(v=>v.item===out.name),allExisting=stockRows.length?stockRows.reduce((sum,v)=>sum+N(v.qty),0):N(out.qty),newQty=existing+outputQty;setQty(out.name,location,newQty);
