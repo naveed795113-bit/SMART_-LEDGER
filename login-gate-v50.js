@@ -18,11 +18,15 @@ async function loadFirebaseSdk() {
   let lastError;
   for (const source of sources) {
     try {
-      const [appSdk, authSdk] = await Promise.all([import(source.app), import(source.auth)]);
+      const load = Promise.all([import(source.app), import(source.auth)]);
+      const [appSdk, authSdk] = await Promise.race([
+        load,
+        new Promise((_, reject) => setTimeout(() => reject(new Error("Firebase SDK source timed out after 9 seconds.")), 9000))
+      ]);
       return { ...appSdk, ...authSdk };
     } catch (error) {
       lastError = error;
-      console.warn("SmartLedger: Firebase SDK source failed; trying fallback.", error);
+      console.warn("SmartLedger: Firebase SDK source failed or timed out; trying fallback.", error);
     }
   }
   throw lastError || new Error("No Firebase SDK source could be loaded.");
@@ -135,7 +139,8 @@ gate.innerHTML = `
     <div id="slOtpArea" hidden><input class="sl-field" id="slOtpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit OTP" aria-label="Verification code"><button class="sl-action primary" id="slVerifyOtp" type="button">Verify &amp; continue</button></div>
     <div id="slRecaptcha" hidden></div>
    </div>
-   <p id="slLoginStatus" class="sl-login-status" role="status" aria-live="polite">Connecting securely to Firebase…</p>
+   <p id="slLoginStatus" class="sl-login-status" role="status" aria-live="polite">Preparing secure sign-in…</p>
+    <button class="sl-action" id="slAuthRetry" type="button" hidden onclick="location.reload()">Retry secure connection</button>
    <p class="sl-account-note">Google login remains available. Phone + password accounts are separate from Google accounts unless both are linked later.</p>
   </div>
   <div class="sl-trust-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Firebase verifies your sign-in. Never share your OTP with anyone.</span></div>
@@ -376,15 +381,37 @@ window.smartLedgerLogout = function () {
 
 showGate();
 try {
-  await setPersistence(auth, browserLocalPersistence);
+  // Bound session restoration so slow Android WebViews cannot leave sign-in waiting forever.
   try {
-    const redirectCredential = await getRedirectResult(auth);
+    await Promise.race([
+      setPersistence(auth, browserLocalPersistence),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("Restoring the saved sign-in session timed out.")), 12000))
+    ]);
+  } catch (persistenceError) {
+    console.warn("SmartLedger: saved sign-in persistence could not be restored; continuing with Firebase default persistence.", persistenceError);
+    status("Restoring your sign-in took too long. You can still sign in below.");
+  }
+  try {
+    const redirectCredential = await Promise.race([
+      getRedirectResult(auth),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("Checking the Google sign-in redirect timed out.")), 8000))
+    ]);
     if (redirectCredential && redirectCredential.user) unlock(redirectCredential.user);
   } catch (redirectError) {
-    status(errorText(redirectError));
-    console.error("SmartLedger Google redirect result:", redirectError);
+    status("Google sign-in check did not finish. You can continue with Google or phone + password below.");
+    console.warn("SmartLedger Google redirect result:", redirectError);
   }
+  let authStateReceived = false;
+  const authStateWatchdog = setTimeout(() => {
+    if (!authStateReceived && gate && gate.isConnected) {
+      status("Firebase is taking too long to respond. Check your internet connection, then retry sign-in.");
+      const retry = gate.querySelector("#slAuthRetry");
+      if (retry) retry.hidden = false;
+    }
+  }, 12000);
   onAuthStateChanged(auth, user => {
+    authStateReceived = true;
+    clearTimeout(authStateWatchdog);
     authReady = true;
     if (user) {
       if (logoutInProgress) {
