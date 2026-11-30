@@ -8,7 +8,7 @@ const sw=readFileSync("sw.js","utf8");
 new Script(source,{filename:"smartledger-vyapar-transformation-v83.js"});
 assert.match(index,/smartledger-vyapar-transformation-v83\.js\?v=83\.0/);
 assert.match(sw,/smartledger-vyapar-transformation-v83\.js\?v=83\.0/);
-assert.match(sw,/smartledger-v94\.0/);
+assert.match(sw,/smartledger-v95\.0/);
 const dom=new JSDOM('<!doctype html><html><head></head><body><aside class="side"><nav id="nav"><button id="slSidebarLogout">Logout</button></nav></aside><header><strong id="pagetitle">Dashboard</strong><div class="topright"></div></header><main id="view"><div id="dashboard-overview">KEEP-DASHBOARD-UNCHANGED</div></main><nav id="mobileNav"><button data-page="More">More</button></nav></body></html>',{runScripts:"outside-only",pretendToBeVisual:true,url:"https://example.test"});
 const w=dom.window;
 w.go=p=>{w.document.querySelector("#pagetitle").textContent=p;w.document.querySelector("#view").innerHTML=p==="Dashboard"?'<div id="dashboard-overview">KEEP-DASHBOARD-UNCHANGED</div>':"<h1>"+p+"</h1>";if(p==="More")w.morePage?.();return p};
