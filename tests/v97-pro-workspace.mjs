@@ -29,7 +29,7 @@ w.eval(source);
 w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
 await new Promise(r=>setTimeout(r,0));
 
-assert.equal(w.smartLedgerV97.version,"97.0");
+assert.equal(w.smartLedgerV97.version,"98.0");
 assert.ok(w.document.querySelector("#sl97-search-trigger"),"global search control is installed");
 assert.ok(w.document.querySelector('#nav [data-page="Report Centre"]'),"Report Centre is added to desktop navigation");
 
