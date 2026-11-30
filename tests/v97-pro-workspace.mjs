@@ -14,7 +14,7 @@ const records={
   items:[{name:"Rice",code:"R-01",hsn:"1006",qty:18,unit:"kg",purchase:55,price:62}],
   customers:[{name:"Test Customer",phone:"9990001111"}],
   suppliers:[{name:"Test Supplier",phone:"9990002222"}],
-  sales:[{id:1,date:"2026-11-15",invoice:"S-101",party:"Test Customer",total:620,paid:200,taxable:590,tax:30}],
+  sales:[{id:1,date:"2026-11-15",invoice:"S-101",party:"Test Customer",total:620,paid:200,dueDate:"2099-12-31",taxable:590,tax:30}],
   purchases:[{id:2,date:"2026-11-16",invoice:"P-101",party:"Test Supplier",total:400,paid:150,taxable:380,tax:20}],
   expenses:[{id:3,date:"2026-11-17",category:"Fuel",note:"Delivery",amount:80}],
   payments:[{id:4,date:"2026-11-18",type:"Customer",party:"Test Customer",method:"Cash",amount:50,reference:"RC-1"}],
@@ -75,6 +75,7 @@ assert.match(w.document.querySelector("#sl97-output").textContent,/RC-1/,"paymen
 w.go("Receivables Aging");
 assert.equal(w.document.querySelector("#sl97-report").value,"Receivables Aging","receivables aging route selects its matching report");
 assert.match(w.document.querySelector("#sl97-output").textContent,/Test Customer/,"receivables aging report renders customer balances");
+assert.equal(w.smartLedgerV97.aging(true)[0].bucket,"Not due","future-due receivables are not misclassified as overdue");
 w.go("Payables Aging");
 assert.equal(w.document.querySelector("#sl97-report").value,"Payables Aging","payables aging route selects its matching report");
 assert.match(w.document.querySelector("#sl97-output").textContent,/Test Supplier/,"payables aging report renders supplier balances");
