@@ -45,7 +45,32 @@ assert.match(w.document.querySelector("#view").textContent,/Report Centre/,"Repo
 w.document.querySelector("#sl97-report").value="Sales summary";
 w.document.querySelector("#sl97-apply").click();
 assert.match(w.document.querySelector("#sl97-output").textContent,/S-101/,"filtered sales report uses saved invoice data");
+
 assert.match(w.document.querySelector("#sl97-output").textContent,/Test Customer/,"sales report includes customer");
+// Report filters must only constrain dimensions represented by the selected report.
+w.document.querySelector("#sl97-category").value="Fuel";
+w.document.querySelector("#sl97-category").dispatchEvent(new w.Event("input",{bubbles:true}));
+assert.match(w.document.querySelector("#sl97-output").textContent,/S-101/,"expense category filter does not erase unrelated sales rows");
+w.document.querySelector("#sl97-category").value="";
+w.document.querySelector("#sl97-category").dispatchEvent(new w.Event("input",{bubbles:true}));
+w.document.querySelector("#sl97-party").value="Test Supplier";
+w.document.querySelector("#sl97-party").dispatchEvent(new w.Event("input",{bubbles:true}));
+assert.doesNotMatch(w.document.querySelector("#sl97-output").textContent,/S-101/,"party filter is scoped to the selected report's party column");
+w.document.querySelector("#sl97-party").value="";
+w.document.querySelector("#sl97-party").dispatchEvent(new w.Event("input",{bubbles:true}));
+w.document.querySelector("#sl97-from").value="2026-11-20";
+w.document.querySelector("#sl97-to").value="2026-11-01";
+w.document.querySelector("#sl97-from").dispatchEvent(new w.Event("input",{bubbles:true}));
+assert.match(w.document.querySelector("#sl97-output").textContent,/start date must be on or before the end date/i,"invalid date ranges are rejected visibly");
+w.document.querySelector("#sl97-from").value="2026-11-01";
+w.document.querySelector("#sl97-to").value="2026-11-30";
+w.document.querySelector("#sl97-to").dispatchEvent(new w.Event("input",{bubbles:true}));
+w.document.querySelector("#sl97-report").value="Payment register";
+w.document.querySelector("#sl97-report").dispatchEvent(new w.Event("change",{bubbles:true}));
+w.document.querySelector("#sl97-method").value="Cash";
+w.document.querySelector("#sl97-method").dispatchEvent(new w.Event("input",{bubbles:true}));
+assert.match(w.document.querySelector("#sl97-output").textContent,/RC-1/,"payment mode filter matches payment register method");
+
 
 w.go("Receivables Aging");
 assert.equal(w.document.querySelector("#sl97-report").value,"Receivables Aging","receivables aging route selects its matching report");
