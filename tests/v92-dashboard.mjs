@@ -25,3 +25,9 @@ assert.ok(!js.includes("links.map(([label,fn])=>"),'dashboard quick-link renderi
 assert.ok(js.includes("['Settings','Settings','settings']"),'fifth bottom navigation tab is Settings, not Parties or More');
 assert.ok(!js.includes("['More','More','more']"),'bottom navigation no longer uses More');
 assert.ok(html.includes("go('Customers')") && html.includes("go('Suppliers')") && html.includes("go('Reports')"),'Settings page contains shortcuts to other business sections');
+
+assert.ok(js.includes('v95: replace the Parties sidebar destination'), 'v95 replaces the actual sidebar Parties destination');
+assert.ok(js.includes('partyButton.dataset.page=\'Settings\''), 'sidebar Parties button is converted to Settings');
+assert.ok(js.includes('if(oldSettings && oldSettings!==partyButton) oldSettings.remove()'), 'duplicate Settings sidebar entry is removed');
+assert.ok(js.includes('function settingsWorkspace()'), 'Settings opens a dedicated workspace');
+for (const label of ['Customers','Suppliers','Ledgers','Outstanding','Business Details','Cash & Bank','Reports','Backup / Restore']) assert.ok(js.includes("['"+label+"'"), 'Settings workspace includes '+label);
