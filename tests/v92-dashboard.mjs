@@ -19,6 +19,7 @@ assert.ok(js.includes("dashboard-v92-more-section"),'More menu keeps modules gro
 
 assert.ok(js.includes("window.SmartLedgerV93MorePage"),'More menu wins after legacy DOM-ready navigation setup');
 assert.ok(js.includes('const baseGo=window.go') && js.includes("if(p==='Settings')") && js.includes('settingsWorkspace();'),'Settings navigation opens the grouped Settings workspace');
+assert.ok(js.includes("['Cloud & Team Security','Cloud & Team Security'") && js.includes("['Backup / Restore','Backup / Restore'") && !js.includes("['Item Settings','Settings'") && !js.includes("['GST Settings','Settings'"),'Settings cards link to real modules instead of placeholder screens');
 assert.ok(js.includes("sl83-moregroup"),'More menu preserves grouped business modules');
 assert.ok(js.includes("window.SmartLedgerIOSIcon=icon"),'More menu uses the shared iOS-style icon set');
 assert.ok(!js.includes("links.map(([label,fn])=>"),'dashboard quick-link rendering does not reference an undefined icon key');
