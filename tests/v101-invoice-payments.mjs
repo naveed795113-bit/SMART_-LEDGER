@@ -8,8 +8,7 @@ const records={customers:[{name:"Customer A"}],suppliers:[{name:"Supplier A"}],s
 w.get=k=>records[k]||[];w.num=v=>Number(v)||0;w.money=v=>"₹"+Number(v||0).toFixed(2);w.itemEscape=s=>String(s??"");w.field=(label,id,type="text",extra="")=>'<div class="field"><label>'+label+'</label><input id="'+id+'" type="'+type+'" '+extra+'></div>';w.returnMetric=()=>0;
 w.smartLedgerV86={entries:[],postJournal(source,date,narration,lines){this.entries.push({source,date,narration,lines});return true}};
 w.modal=(title,html)=>{w.document.querySelector("#modalbody").innerHTML=html};w.commitLocalUpdates=updates=>{for(const [key,value] of updates)records[key]=JSON.parse(value);return true};w.closeModal=()=>{};w.render=()=>{};w.alert=m=>{w.lastAlert=String(m)};
-w.eval("const today='2026-11-30'; const db={payments:'payments',cash:'cash'};
-"+source);
+w.eval("const today='2026-11-30'; const db={payments:'payments',cash:'cash'};\n"+source);
 assert.equal(w.SmartLedgerV101.version,"101.0");assert.equal(w.SmartLedgerV101.invoiceOutstanding("Customer",records.sales[0]),400);
 w.paymentForm();assert.match(w.document.querySelector("#payinvoice").textContent,/SI-101/);
 w.document.querySelector("#payinvoice").value="101";w.document.querySelector("#payamount").value="150";w.document.querySelector("#paydate").value="2026-11-30";w.document.querySelector("#payparty").value="Customer A";w.savePayment({preventDefault(){}});
