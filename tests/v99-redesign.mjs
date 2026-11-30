@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {JSDOM} from "jsdom";
+const source=fs.readFileSync(new URL("../smartledger-v99-complete-redesign.js",import.meta.url),"utf8");
+const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+const sw=fs.readFileSync(new URL("../sw.js",import.meta.url),"utf8");
+assert.ok(html.includes("smartledger-v99-complete-redesign.js?v=99.0"),"v99 redesign script is loaded");
+assert.ok(sw.includes("smartledger-v99-complete-redesign.js?v=99.0"),"v99 redesign script is precached");
+const dom=new JSDOM("<!doctype html><html><head></head><body><header class='top'><strong id='pagetitle'>Dashboard</strong><div class='topright'></div></header><nav id='nav'></nav><main id='view'></main></body></html>",{url:"https://smartledger.test/",runScripts:"outside-only",pretendToBeVisual:true});
+const w=dom.window,records={sales:[{id:1,date:"2026-11-30",invoice:"S-1",party:"Test Shop",total:1200,paid:500}],purchases:[{id:2,date:"2026-11-29",invoice:"P-1",party:"Supplier",total:700,paid:300}],expenses:[{id:3,date:"2026-11-28",category:"Fuel",amount:100}],items:[{name:"Rice",qty:2,minStock:5,unit:"kg",purchase:50}],payments:[],cash:[{date:"2026-11-30",type:"Money In",amount:500}]};
+w.get=k=>records[k]||[];w.totals=()=>({profit:400});w.outstandingTotal=t=>t==="Customer"?700:400;w.saleForm=()=>{};w.purchaseForm=()=>{};w.itemForm=()=>{};w.expenseForm=()=>{};
+w.go=p=>{w.document.querySelector("#pagetitle").textContent=p;w.render?.()};w.render=()=>{w.document.querySelector("#view").textContent="legacy page"};
+w.eval(source);w.document.dispatchEvent(new w.Event("DOMContentLoaded"));await new Promise(r=>setTimeout(r,0));
+assert.equal(w.SmartLedgerV99.version,"99.0");assert.ok(w.document.querySelector("#sl99-menu-button"));assert.ok(w.document.querySelector("#sl99-drawer"));
+assert.match(w.document.querySelector("#view").textContent,/BUSINESS OVERVIEW/);assert.match(w.document.querySelector("#view").textContent,/Sales overview/);assert.match(w.document.querySelector("#view").textContent,/Recent transactions/);assert.match(w.document.querySelector("#view").textContent,/Rice/);assert.equal(w.document.querySelectorAll(".sl99-kpi").length,6);
+w.document.querySelector("#sl99-menu-button").click();assert.ok(w.document.querySelector("#sl99-drawer").classList.contains("open"));w.document.querySelector('[data-route="Settings"]').click();assert.ok(!w.document.querySelector("#sl99-drawer").classList.contains("open"));assert.equal(w.document.querySelector("#pagetitle").textContent,"Settings");
+console.log("PASS v99 dashboard rebuild, live metric surfaces, low-stock alerts, activity feed and unified navigation.");dom.window.close();
