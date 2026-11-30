@@ -17,7 +17,7 @@ const records={
   sales:[{id:1,date:"2026-11-15",invoice:"S-101",party:"Test Customer",total:620,paid:200,dueDate:"2099-12-31",taxable:590,tax:30}],
   purchases:[{id:2,date:"2026-11-16",invoice:"P-101",party:"Test Supplier",total:400,paid:150,taxable:380,tax:20}],
   expenses:[{id:3,date:"2026-11-17",category:"Fuel",note:"Delivery",amount:80}],
-  payments:[{id:4,date:"2026-11-18",type:"Customer",party:"Test Customer",method:"Cash",amount:50,reference:"RC-1"}],
+  payments:[{id:4,date:"2026-11-18",type:"Customer",party:"Test Customer",mode:"Cash",amount:50,reference:"RC-1"}],
   cash:[{id:5,date:"2026-11-19",type:"Money In",method:"Cash",note:"Receipt",amount:50}]
 };
 for(const [k,v] of Object.entries(records))w.localStorage.setItem("sl_"+k,JSON.stringify(v));
@@ -70,6 +70,7 @@ w.document.querySelector("#sl97-report").dispatchEvent(new w.Event("change",{bub
 w.document.querySelector("#sl97-method").value="Cash";
 w.document.querySelector("#sl97-method").dispatchEvent(new w.Event("input",{bubbles:true}));
 assert.match(w.document.querySelector("#sl97-output").textContent,/RC-1/,"payment mode filter matches payment register method");
+assert.match(w.document.querySelector("#sl97-output").textContent,/Cash/,"legacy mode field is displayed as the payment method");
 
 
 w.go("Receivables Aging");

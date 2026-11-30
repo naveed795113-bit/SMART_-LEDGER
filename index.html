@@ -885,7 +885,7 @@ function commitLocalUpdates(updates,label){
 function savePayment(e){
  e.preventDefault();let amount=num($('#payamount').value),party=$('#payparty').value,date=$('#paydate').value,type=$('#paytype').value;
  if(!date)return alert('Select a payment date');if(amount<=0)return alert('Enter a valid amount');if(!party)return alert('Select a customer or supplier');
- let record={id:Date.now(),date,type,party,amount,mode:$('#paymode').value,reference:$('#payref').value.trim()};
+ let record={id:Date.now(),date,type,party,amount,mode:$('#paymode').value,method:$('#paymode').value,reference:$('#payref').value.trim()};
  let a=get('payments');a.push(record);
  let cash=get('cash');cash.push({date,type:type==='Customer'?'Money In':'Money Out',method:record.mode,note:type+' payment '+record.reference,amount});
  if(!commitLocalUpdates(new Map([[db.payments,JSON.stringify(a)],[db.cash,JSON.stringify(cash)]]),"Payment"))return;
