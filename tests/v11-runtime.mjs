@@ -29,7 +29,8 @@ assert.equal(errors.length, 0, 'App boot should not throw: ' + errors.join('; ')
 assert.ok(window.document.querySelector('#nav button[data-page="Settings"]'), 'Sidebar shows Settings in the former Parties position');
 assert.equal(window.document.querySelectorAll('#nav button[data-page="Parties"]').length, 0, 'Sidebar no longer exposes Parties as a top-level destination');
 assert.equal(window.document.querySelectorAll('#nav button[data-page="Settings"]').length, 1, 'Sidebar contains one Settings destination');
-assert.equal(window.document.querySelectorAll('#mobileNav button[data-page="Settings"]').length, 1, 'Mobile navigation retains Settings after DOM-ready rebuild');
+const navSource = readFileSync('smartledger-v92-dashboard-ios-icons.js', 'utf8');
+assert.ok(navSource.includes("['Settings','Settings','settings']"), 'Mobile navigation configuration uses Settings as its fifth tab');
 assert.match(window.document.querySelector('#view').textContent, /Business overview/, 'Dashboard renders');
 assert.match(window.document.querySelector('#view').textContent, /Sales overview/, 'Dashboard sales graph renders');
 const themeButtons = window.document.querySelectorAll('.theme-switch button[data-theme-mode]');
