@@ -196,21 +196,14 @@
   function settingsWorkspace(){
     const view=document.getElementById('view'); if(!view)return;
     const iconFn=window.SmartLedgerIOSIcon||(()=>'<span aria-hidden="true">•</span>');
-    const html=groups.map(([heading,items])=>'<section class="sl95-settings-group"><h2>'+heading+'</h2><div class="sl95-settings-grid">'+items.map(([label,target,desc])=>'<button type="button" class="sl95-settings-card" onclick="'+(target==='Settings'?'settings()':'go('+JSON.stringify(target)+')')+'"><span class="sl95-settings-icon">'+iconFn(/customer|supplier|party/i.test(label)?'people':/cash|bank/i.test(label)?'cash':/report|gst|tax/i.test(label)?'report':/item|stock|unit/i.test(label)?'items':/expense|income/i.test(label)?'expense':/backup|utility|store|reward|help/i.test(label)?'ledger':'settings')+'</span><span class="sl95-settings-copy"><b>'+label+'</b><small>'+desc+'</small></span><span class="sl95-settings-arrow">›</span></button>').join('')+'</div></section>').join('');
+    const html=groups.map(([heading,items])=>'<section class="sl95-settings-group"><h2>'+heading+'</h2><div class="sl95-settings-grid">'+items.map(([label,target,desc])=>'<button type="button" class="sl95-settings-card" onclick="'+(target==='Settings'?'openSmartLedgerBusinessSettings()':'go('+JSON.stringify(target)+')')+'"><span class="sl95-settings-icon">'+iconFn(/customer|supplier|party/i.test(label)?'people':/cash|bank/i.test(label)?'cash':/report|gst|tax/i.test(label)?'report':/item|stock|unit/i.test(label)?'items':/expense|income/i.test(label)?'expense':/backup|utility|store|reward|help/i.test(label)?'ledger':'settings')+'</span><span class="sl95-settings-copy"><b>'+label+'</b><small>'+desc+'</small></span><span class="sl95-settings-arrow">›</span></button>').join('')+'</div></section>').join('');
     view.innerHTML='<header class="sl95-settings-head"><div><h1>Settings</h1><p>Manage parties, business modules and app preferences from one place.</p></div></header>'+html;
   }
   window.SmartLedgerSettingsWorkspace=settingsWorkspace;
-  const previousGo=window.go;
-  window.go=function(destination){
-    if(destination==='Settings'){
-      if(typeof page!=='undefined')page='Settings';
-      const title=document.getElementById('pagetitle');if(title)title.textContent='Settings';
-      document.querySelectorAll('#nav button[data-page],#mobileNav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page==='Settings'));
-      if(typeof applyModuleTheme==='function')applyModuleTheme();
-      settingsWorkspace();
-      return;
-    }
-    return typeof previousGo==='function'?previousGo.apply(this,arguments):undefined;
+  const originalBusinessSettings=window.settings;
+  window.settings=function(){settingsWorkspace();};
+  window.openSmartLedgerBusinessSettings=function(){
+    if(typeof originalBusinessSettings==='function')originalBusinessSettings.call(window);
   };
   const style=document.createElement('style');
   style.textContent='.sl95-settings-head{margin:0 0 18px}.sl95-settings-head h1{margin:0 0 5px;font-size:24px}.sl95-settings-head p{margin:0;color:var(--muted)}.sl95-settings-group{margin:20px 0}.sl95-settings-group h2{font-size:15px;margin:0 0 10px}.sl95-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sl95-settings-card{display:flex;align-items:center;gap:12px;min-width:0;text-align:left;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);box-shadow:var(--shadow)}.sl95-settings-icon{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:#f0e2df;color:#702b3a}.sl95-settings-icon svg{width:21px;height:21px}.sl95-settings-copy{min-width:0}.sl95-settings-copy b,.sl95-settings-copy small{display:block}.sl95-settings-copy b{font-size:13px}.sl95-settings-copy small{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.35}.sl95-settings-arrow{margin-left:auto;color:var(--muted);font-size:22px}@media(max-width:600px){.sl95-settings-grid{grid-template-columns:1fr}.sl95-settings-head h1{font-size:21px}}';
