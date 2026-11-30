@@ -197,7 +197,7 @@ assert.match(window.document.querySelector('#view').textContent, /More tools/, '
 window.go('Settings');
 assert.match(window.document.querySelector('#view').textContent, /Customers[\s\S]*Suppliers/, 'Settings workspace contains party management');
 assert.match(window.document.querySelector('#view').textContent, /Business operations/, 'Settings workspace groups business modules');
-window.settings();
+window.openSmartLedgerBusinessSettings();
 assert.ok(window.document.querySelector('#view').textContent.includes('SmartLedger v95.0'), 'Business settings form remains accessible from Settings');
 assert.ok(window.document.querySelector('#view').textContent.includes('Download full backup'), 'Backup control renders');
 assert.ok(window.document.querySelector('#view').textContent.includes('Business address'), 'Business address field renders');
