@@ -12,7 +12,7 @@ const menu=[
  ['Other Income','Other Income','＋'],
  ['Cash & Bank','Cash & Bank','▤'],
  ['Items (Inventory)','Items','▧'],
- ['Parties (Customers & Suppliers)','Parties','♙'],
+ ['Menu / Settings','Settings','☰'],
  ['My Online Store','My Online Store','⌂'],
  ['Settings','Settings','⚙'],
  ['Backup / Restore','Backup / Restore','↻'],
@@ -21,7 +21,7 @@ const menu=[
  ['Help & Support','Help & Support','?']
 ];
 const aliases={
- 'Sale Invoices':'Sales','Payment In':'Ledgers','Sale Return':'Sales','Sale Order':'Sales','Delivery Challan':'Sales','Estimate / Quotation':'Quotations','Proforma Invoice':'Sales','POS Billing':'Sales',
+ 'Parties':'Settings','Sale Invoices':'Sales','Payment In':'Ledgers','Sale Return':'Sales','Sale Order':'Sales','Delivery Challan':'Sales','Estimate / Quotation':'Quotations','Proforma Invoice':'Sales','POS Billing':'Sales',
  'Purchase Bills':'Purchases','Payment Out':'Ledgers','Purchase Return':'Purchases','Purchase Order':'Purchase Orders','Expense Bills':'Expenses',
  'Expense Categories':'Expenses','Expense Reports':'Reports','Party Ledger':'Ledgers','Outstanding':'Ledgers','Payment Reminder':'Customers','Party Groups':'Customers','Import Parties':'Utilities',
  'Item List':'Items','Add Item':'Items','Import Items':'Utilities','Bulk Actions':'Items','Item Categories':'Items','Barcode':'Items','Godown / Warehouse':'Godowns & Transfers','Stock Adjustment':'Items','Units & Conversions':'Units & Conversions',
@@ -40,14 +40,14 @@ const hubs={
  'Backup / Restore':[['Create Backup','Backup / Restore'],['Restore Backup','Backup / Restore'],['Cloud Backup','Backup / Restore']],
  Utilities:[['Import Items','Utilities'],['Import Parties','Utilities'],['Export Data','Utilities'],['Manufacturing','Manufacturing'],['Barcode Tools','Items'],['Unit Converter','Units & Conversions']],
  Reports:[['Sale Reports','Reports'],['Purchase Reports','Reports'],['Inventory Reports','Stock Summary'],['Party / Ledger Reports','Ledgers'],['Financial Reports','Reports'],['GST Reports','GST Reports'],['Expense Reports','Reports'],['Discount Reports','Reports']],
- Settings:[['Business Details','Settings'],['Invoice / Print Settings','Settings'],['Item Settings','Settings'],['Party Settings','Settings'],['User & Access','Settings'],['GST Settings','Settings'],['Currency & Language','Settings']],
+ Settings:[['Business Details','Settings'],['Invoice / Print Settings','Settings'],['Item Settings','Settings'],['Party Settings','Settings'],['User & Access','Settings'],['GST Settings','Settings'],['Currency & Language','Settings'],['Customers','Customers'],['Suppliers','Suppliers'],['Party Ledger','Ledgers'],['Outstanding Balances','Ledgers'],['Party Groups','Customers'],['Payment Reminders','Customers']],
  'Help & Support':[['Help Centre','Help & Support'],['Contact Support','Help & Support'],['About SmartLedger','Help & Support']],
  Rewards:[['Rewards Centre','Rewards'],['Offers','Rewards']]
 };
 function navButton(label,key,icon){return '<button type="button" data-page="'+escape(key)+'" title="'+escape(label)+'"><span class="nav-icon">'+icon+'</span><span class="txt">'+escape(label)+'</span></button>'}
 function buildNavigation(){
  const nav=$('#nav'); if(nav){const logout=nav.querySelector('#slSidebarLogout');nav.innerHTML='<div class="navlabel">BUSINESS</div>'+menu.map((m,i)=>navButton(m[0],m[1],m[2])).join('')+'<div class="navlabel">ACCOUNT</div>';if(logout)nav.appendChild(logout);}
- const mobile=$('#mobileNav'); if(mobile){const keys=[['Dashboard','▦'],['Sale','▧'],['Purchase','▣'],['Items','▤'],['Parties','♙']];mobile.innerHTML=keys.map(x=>'<button type="button" data-page="'+x[0]+'"><span class="mi">'+x[1]+'</span><span>'+x[0]+'</span></button>').join('');}
+ const mobile=$('#mobileNav'); if(mobile){const keys=[['Dashboard','▦'],['Sale','▧'],['Purchase','▣'],['Items','▤'],['Settings','☰']];mobile.innerHTML=keys.map(x=>'<button type="button" data-page="'+x[0]+'"><span class="mi">'+x[1]+'</span><span>'+x[0]+'</span></button>').join('');}
 }
 function data(k){try{return typeof get==='function'?get(k):JSON.parse(localStorage.getItem(k)||'[]')}catch(_){return []}}
 function n(v){return Number(v)||0}
@@ -72,7 +72,7 @@ function dashboard(){
  '<section class="v88-period-grid">'+kpi('Sales · Today',money(sDay),'Daily sales')+kpi('Sales · This week',money(sWeek),'Last 7 days')+kpi('Sales · This month',money(sMonth),'Current month')+kpi('Sales · This year',money(sYear),'Current year')+'</section>'+
  '<section class="v88-summary-grid">'+kpi('Total Purchases',money(t.purchases||sum(purchases,x=>x.total)),'Recorded supplier bills')+kpi('Net Profit / Loss',money(t.profit),'Estimated from recorded transactions')+kpi('Receivables',money(typeof outstandingTotal==='function'?outstandingTotal('Customer'):0),'Money due from customers')+kpi('Payables',money(typeof outstandingTotal==='function'?outstandingTotal('Supplier'):0),'Money due to suppliers')+kpi('Cash & Bank',money(sum(data('cash'),x=>(x.type==='Money In'?1:-1)*Number(x.amount||0))),'Based on recorded cashbook movements')+kpi('Inventory Value',money(sum(items,x=>n(x.qty)*n(x.purchase??x.purchasePrice))),'At purchase cost')+'</section>'+
  '<section class="v88-dashboard-columns"><div class="card"><div class="sectionhead"><h2>Recent Transactions</h2><button class="btn soft" onclick="go(\'Reports\')">View reports</button></div><div class="tablewrap"><table><thead><tr><th>Type</th><th>Party</th><th>Date</th><th>Amount</th></tr></thead><tbody>'+recentRows+'</tbody></table></div></div><div class="card"><div class="sectionhead"><h2>Low Stock Alerts</h2><button class="btn soft" onclick="go(\'Stock Alerts\')">View all</button></div>'+(low.length?low.slice(0,8).map(x=>'<div class="v88-alert-row"><b>'+escape(x.name)+'</b><span>'+n(x.qty)+' '+escape(x.unit||'')+'</span></div>').join(''):'<p class="muted">No low-stock items.</p>')+'</div></section>'+
- '<section class="v88-dashboard-shortcuts"><h2>Quick Access</h2>'+[['Sale','Sale'],['Purchase','Purchase'],['Items','Items'],['Parties','Parties'],['Cash & Bank','Cash & Bank'],['Reports','Reports'],['Other Income','Other Income'],['Settings','Settings']].map(x=>'<button onclick="go(\''+x[1]+'\')">'+x[0]+' <span>›</span></button>').join('')+'</section>';
+ '<section class="v88-dashboard-shortcuts"><h2>Quick Access</h2>'+[['Sale','Sale'],['Purchase','Purchase'],['Items','Items'],['Customers & Suppliers','Settings'],['Cash & Bank','Cash & Bank'],['Reports','Reports'],['Other Income','Other Income'],['Settings','Settings']].map(x=>'<button onclick="go(\''+x[1]+'\')">'+x[0]+' <span>›</span></button>').join('')+'</section>';
 }
 function hub(key){
  const view=$('#view'),items=hubs[key]||[];if(!view||!items.length)return false;
@@ -80,7 +80,7 @@ function hub(key){
  return true;
 }
 const oldRender=window.render;
-const topPages=new Set(['Sale','Purchase','Expense','Cash & Bank','Parties','My Online Store','Backup / Restore','Utilities','Rewards','Help & Support']);
+const topPages=new Set(['Sale','Purchase','Expense','Cash & Bank','Settings','My Online Store','Backup / Restore','Utilities','Rewards','Help & Support']);
 window.render=function(){
  const p=page;
  if(p==='Dashboard'){if(typeof applyModuleTheme==='function')applyModuleTheme();dashboard();return;}
