@@ -7,7 +7,7 @@ for(const label of ['Business Dashboard','Sales · Today','Sales · This week','
 for(const label of ['New Sale','Purchase','Add Item','Show more']) assert.ok(js.includes(label),`Missing dashboard quick link: ${label}`);
 assert.ok(js.includes('function setBottomNav()'),'mobile navigation is customized');
 assert.ok(js.includes('M4 6h16M4 12h16M4 18h16'),'More uses a three-line menu icon');
-assert.ok(js.includes("['Dashboard','Dashboard','home']") && js.includes("['More','More','more']"),'bottom navigation preserves four main modules and More');
+assert.ok(js.includes("['Settings','Settings','settings']") && !js.includes("['More','More','more']"),'bottom navigation uses Settings instead of More');
 assert.ok(js.includes('salesOverviewGraph()'),'sales overview chart is retained');
 assert.ok(js.includes('openDashboardV92More'),'remaining dashboard shortcuts have a show-more action');
 assert.ok(js.includes("icon(ic)+'<span>'+label"),'More shortcuts use matching iOS-style icons');
