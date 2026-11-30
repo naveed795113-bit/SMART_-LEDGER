@@ -194,6 +194,7 @@ assert.match(window.document.querySelector('#view').textContent, /Batch & expiry
 window.go('More');
 assert.ok(window.document.body.classList.contains('module-more'), 'More page receives dedicated platinum theme class');
 assert.match(window.document.querySelector('#view').textContent, /More tools/, 'More tools page renders');
+window.eval(readFileSync('smartledger-v92-dashboard-ios-icons.js', 'utf8'));
 window.go('Settings');
 assert.match(window.document.querySelector('#view').textContent, /Customers[\s\S]*Suppliers/, 'Settings workspace contains party management');
 assert.match(window.document.querySelector('#view').textContent, /Business operations/, 'Settings workspace groups business modules');
