@@ -177,16 +177,11 @@
       ['Units & Conversions','Units & Conversions','Manage units and conversion rules.']
     ]],
     ['App settings',[
-      ['Business Details','Settings','Business name, address, contact and branding.'],
-      ['Invoice / Print Settings','Settings','Invoice layout and print preferences.'],
-      ['Item Settings','Settings','Default item and inventory preferences.'],
-      ['Party Settings','Settings','Customer and supplier preferences.'],
-      ['User & Access','Settings','Account and access controls.'],
-      ['GST Settings','Settings','Tax configuration and GST preferences.'],
-      ['Currency & Language','Settings','Regional and display preferences.']
+      ['Business Details & Invoice Branding','Settings','Business identity, GSTIN, contacts, logo and invoice signature.'],
+      ['Cloud & Team Security','Cloud & Team Security','Manual cloud sync, branch access and staff roles. Requires sign-in.'],
+      ['Backup / Restore','Backup / Restore','Create, download or restore business backups.']
     ]],
     ['Tools & services',[
-      ['Backup / Restore','Backup / Restore','Create or restore business backups.'],
       ['Utilities','Utilities','Import, export and business utilities.'],
       ['My Online Store','My Online Store','Online catalogue and order tools.'],
       ['Rewards','Rewards','Rewards and offers.'],
