@@ -63,6 +63,7 @@ jobs:
           node --check smartledger-v89-operational-completion.js
           node --check smartledger-v90-reconciliation-hardening.js
           node --check smartledger-v92-dashboard-ios-icons.js
+          node --check smartledger-v97-unified-pro-workspace.js
           node --check functions/integrations.js
           node --check offline-ocr-v69.js
           node --input-type=module --check < login-gate-v50.js
