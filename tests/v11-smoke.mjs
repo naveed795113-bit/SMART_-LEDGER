@@ -9,6 +9,8 @@ assert.ok(inlineScripts.length, 'Inline application script exists');
 for (const [i, source] of inlineScripts.entries()) new Script(source, { filename: 'index-inline-' + i + '.js' });
 
 const checks = [
+  ['Firebase SDK import and session restoration have bounded timeouts', /Firebase SDK source timed out after 9 seconds/.test(readFileSync('login-gate-v50.js','utf8')) && /Restoring the saved sign-in session timed out/.test(readFileSync('login-gate-v50.js','utf8'))],
+  ['authentication loading has a visible retry recovery action', /slAuthRetry/.test(readFileSync('login-gate-v50.js','utf8')) && /Secure sign-in did not load within 25 seconds/.test(readFileSync('login-gate-loader-v60.js','utf8'))],
   ['phone password authentication imports Firebase email/password methods', /createUserWithEmailAndPassword/.test(readFileSync('login-gate-v50.js','utf8')) && /signInWithEmailAndPassword/.test(readFileSync('login-gate-v50.js','utf8'))],
   ['free phone password account creation and sign-in controls', /slCreatePhoneAccount/.test(readFileSync('login-gate-v50.js','utf8')) && /slPhonePasswordSignIn/.test(readFileSync('login-gate-v50.js','utf8')) && /function phonePasswordAuth\(createAccount\)/.test(readFileSync('login-gate-v50.js','utf8'))],
   ['phone number normalized into private Firebase account identifier', readFileSync('login-gate-v50.js','utf8').includes('function phoneAccountEmail(rawPhone)') && readFileSync('login-gate-v50.js','utf8').includes('@accounts.smartledger.invalid')],
