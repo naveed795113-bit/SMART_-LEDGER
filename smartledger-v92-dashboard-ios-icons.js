@@ -177,7 +177,7 @@
       ['Units & Conversions','Units & Conversions','Manage units and conversion rules.']
     ]],
     ['App settings',[
-      ['Business Details & Invoice Branding','Settings','Business identity, GSTIN, contacts, logo and invoice signature.'],
+      ['Business Details','Settings','Business identity, GSTIN, contacts, logo and invoice signature.'],
       ['Cloud & Team Security','Cloud & Team Security','Manual cloud sync, branch access and staff roles. Requires sign-in.'],
       ['Backup / Restore','Backup / Restore','Create, download or restore business backups.']
     ]],
