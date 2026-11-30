@@ -8,5 +8,5 @@ for(const label of expected){const i=nav.indexOf("['"+label+"'");assert.ok(i>las
 for(const feature of ['Sale Invoices','Payment In','Sale Return','Sale Order','Delivery Challan','Estimate / Quotation','Proforma Invoice','POS Billing','Purchase Bills','Purchase Return','Purchase Order','Expense Categories','Bank Reconciliation','Cheque Management','Units & Conversions','Stock Adjustment','Import Items','Import Parties','Export Data']) assert.ok(nav.includes(feature),'Missing workflow: '+feature);
 for(const metric of ['Sales · Today','Sales · This week','Sales · This month','Sales · This year','Total Purchases','Net Profit / Loss','Receivables','Payables','Cash & Bank','Inventory Value','Recent Transactions','Low Stock Alerts']) assert.ok(nav.includes(metric),'Missing dashboard metric: '+metric);
 assert.ok(html.includes('smartledger-v88-vyapar-navigation-dashboard.js'),'v88 navigation/dashboard script not loaded by app');
-assert.ok(html.includes('SMARTLEDGER v96.0'),'App version label not updated');
+assert.ok(html.includes('SMARTLEDGER v97.0'),'App version label not updated');
 console.log('v88 navigation order, module workflows, dashboard metrics and script integration passed.');
