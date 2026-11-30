@@ -40,6 +40,9 @@ window.savePayment=function(e){
  const mode=$("#paymode")?.value||"Cash",reference=$("#payref")?.value.trim()||"",record={id:Date.now(),date,type,party,amount,mode,method:mode,reference,invoiceId:tx?String(tx.id):"",invoice:tx?(tx.invoice||""):"",allocation:tx?"Invoice":"On-account"};
  const payments=get("payments");payments.push(record);const cash=get("cash");cash.push({date,type:type==="Customer"?"Money In":"Money Out",method:mode,note:type+" payment "+(record.invoice?"for "+record.invoice+" ":"")+reference,amount});
  if(!commitLocalUpdates(new Map([[db.payments,JSON.stringify(payments)],[db.cash,JSON.stringify(cash)]]),"Payment"))return;
+ const cashAccount=/bank|upi|cheque/i.test(mode)?"1010":"1000";
+ const journalLines=type==="Customer"?[{account:cashAccount,debit:amount,credit:0},{account:"1100",debit:0,credit:amount}]:[{account:"2000",debit:amount,credit:0},{account:cashAccount,debit:0,credit:amount}];
+ window.smartLedgerV86?.postJournal("payment:"+record.id,date,(type==="Customer"?"Customer receipt ":"Supplier payment ")+reference,journalLines);
  closeModal();render();
 };
 window.SmartLedgerV101={version:"101.0",invoiceOutstanding};
