@@ -5,8 +5,8 @@ import { JSDOM } from "jsdom";
 const source=fs.readFileSync(new URL("../smartledger-v97-unified-pro-workspace.js",import.meta.url),"utf8");
 const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
 const sw=fs.readFileSync(new URL("../sw.js",import.meta.url),"utf8");
-assert.ok(html.includes('smartledger-v97-unified-pro-workspace.js?v=97.0'),"v97 workspace is loaded by the app");
-assert.ok(sw.includes('smartledger-v97-unified-pro-workspace.js?v=97.0'),"v97 workspace is precached for offline use");
+assert.ok(html.includes('smartledger-v97-unified-pro-workspace.js?v=98.0'),"v97 workspace is loaded by the app");
+assert.ok(sw.includes('smartledger-v97-unified-pro-workspace.js?v=98.0'),"v97 workspace is precached for offline use");
 
 const dom=new JSDOM("<!doctype html><html><head></head><body><header class='top'><strong id='pagetitle'>Dashboard</strong><div class='topright'></div></header><nav id='nav'></nav><main id='view'></main></body></html>",{url:"https://smartledger.test/",runScripts:"outside-only",pretendToBeVisual:true});
 const w=dom.window;
@@ -84,4 +84,4 @@ assert.equal(w.document.querySelector("#sl97-report").value,"Daybook","daybook r
 assert.match(w.document.querySelector("#sl97-output").textContent,/Money In|Sale|Purchase/,"daybook renders chronological transaction activity");
 
 dom.window.close();
-console.log("PASS v97 unified workspace, global search, report centre, aging reports, daybook and offline cache wiring");
+console.log("PASS v98 unified workspace, global search, report centre, aging reports, daybook and offline cache wiring");
