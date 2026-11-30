@@ -18,7 +18,7 @@ const checks = [
   ['authentication loader has bounded module-load timeout and retry recovery', readFileSync('login-gate-loader-v60.js','utf8').includes('25000') && readFileSync('login-gate-v50.js','utf8').includes('Retry secure connection')],
   ['Firebase SDK sources have individual timeouts and fallback', readFileSync('login-gate-v50.js','utf8').includes('Firebase SDK source timed out after 9 seconds') && readFileSync('login-gate-v50.js','utf8').includes('trying fallback')],
   ['Firebase auth persistence and observer cannot remain in connecting state', readFileSync('login-gate-v50.js','utf8').includes('authStateWatchdog') && readFileSync('login-gate-v50.js','utf8').includes('Firebase is taking too long to respond')],
-  ['authentication v65 module and v66 loader are precached in v98', readFileSync('login-gate-loader-v60.js','utf8').includes('login-gate-v50.js?v=65') && readFileSync('sw.js','utf8').includes('login-gate-loader-v60.js?v=66') && readFileSync('sw.js','utf8').includes('smartledger-v98.0')],
+  ['authentication v65 module and v66 loader are precached in v98', readFileSync('login-gate-loader-v60.js','utf8').includes('login-gate-v50.js?v=65') && readFileSync('sw.js','utf8').includes('login-gate-loader-v60.js?v=66') && readFileSync('sw.js','utf8').includes('smartledger-v99.0')],
 
   ['release badge', html.includes('SMARTLEDGER v98.0') || html.includes('SmartLedger v98.0')],
   ['item edit form fix', /function saveEditItem\(e,i\)/.test(html) && /Save Changes/.test(html)],
