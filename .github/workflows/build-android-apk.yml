@@ -103,6 +103,7 @@ jobs:
           node tests/v92-dashboard.mjs
           node tests/provider-integrations-v82.mjs
           node tests/ai-openai.mjs
+          node tests/v97-pro-workspace.mjs
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
