@@ -152,7 +152,7 @@
     if(partyButton){
       partyButton.dataset.page='Settings';
       partyButton.title='Settings';
-      partyButton.innerHTML='<span class="nav-icon">'+icon('settings')+'</span><span class="txt">Settings</span>';
+      partyButton.innerHTML='<span class="nav-icon">'+window.SmartLedgerIOSIcon('settings')+'</span><span class="txt">Settings</span>';
     }
     if(oldSettings && oldSettings!==partyButton) oldSettings.remove();
   }
@@ -195,7 +195,8 @@
   ];
   function settingsWorkspace(){
     const view=document.getElementById('view'); if(!view)return;
-    const html=groups.map(([heading,items])=>'<section class="sl95-settings-group"><h2>'+heading+'</h2><div class="sl95-settings-grid">'+items.map(([label,target,desc])=>'<button type="button" class="sl95-settings-card" onclick="go('+JSON.stringify(target)+')"><span class="sl95-settings-icon">'+icon(/customer|supplier|party/i.test(label)?'people':/cash|bank/i.test(label)?'cash':/report|gst|tax/i.test(label)?'report':/item|stock|unit/i.test(label)?'items':/expense|income/i.test(label)?'expense':/backup|utility|store|reward|help/i.test(label)?'ledger':'settings')+'</span><span class="sl95-settings-copy"><b>'+label+'</b><small>'+desc+'</small></span><span class="sl95-settings-arrow">›</span></button>').join('')+'</div></section>').join('');
+    const iconFn=window.SmartLedgerIOSIcon||(()=>'<span aria-hidden="true">•</span>');
+    const html=groups.map(([heading,items])=>'<section class="sl95-settings-group"><h2>'+heading+'</h2><div class="sl95-settings-grid">'+items.map(([label,target,desc])=>'<button type="button" class="sl95-settings-card" onclick="go('+JSON.stringify(target)+')"><span class="sl95-settings-icon">'+iconFn(/customer|supplier|party/i.test(label)?'people':/cash|bank/i.test(label)?'cash':/report|gst|tax/i.test(label)?'report':/item|stock|unit/i.test(label)?'items':/expense|income/i.test(label)?'expense':/backup|utility|store|reward|help/i.test(label)?'ledger':'settings')+'</span><span class="sl95-settings-copy"><b>'+label+'</b><small>'+desc+'</small></span><span class="sl95-settings-arrow">›</span></button>').join('')+'</div></section>').join('');
     view.innerHTML='<header class="sl95-settings-head"><div><h1>Settings</h1><p>Manage parties, business modules and app preferences from one place.</p></div></header>'+html;
   }
   window.SmartLedgerSettingsWorkspace=settingsWorkspace;
