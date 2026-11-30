@@ -68,7 +68,7 @@
   window.SmartLedgerIOSIcon=icon;
   function setBottomNav(){
     const nav=document.getElementById('mobileNav');if(!nav)return;
-    const entries=[['Dashboard','Dashboard','home'],['Sale','Sales','sales'],['Purchase','Purchases','purchase'],['Items','Items','items'],['More','More','more']];
+    const entries=[['Dashboard','Dashboard','home'],['Sale','Sales','sales'],['Purchase','Purchases','purchase'],['Items','Items','items'],['Settings','Settings','settings']];
     nav.innerHTML=entries.map(([label,pageName,ic])=>'<button type="button" data-page="'+pageName+'" aria-label="'+label+'"><span class="mi">'+(ic==='more'?svgMenu:icon(ic))+'</span><span>'+label+'</span></button>').join('');
     nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page==='Dashboard'));
   }
