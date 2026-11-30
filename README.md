@@ -1,3 +1,11 @@
+## Version 97.0 — Unified Pro workspace and report centre
+
+- Adds universal Jump to Anything search across modules, products, customers, suppliers, sales invoices and purchase bills (Ctrl+K or `/`).
+- Adds a filtered Report Centre with sales, purchases, expenses, payment register, daybook, stock summary, receivables/payables ageing, item margin and GST working exports.
+- Adds report links to the business menu and a responsive search control.
+- Keeps the existing offline-first app shell and existing transaction modules; the new workspace is included in the service-worker cache.
+- Cloud sync, concurrent multi-user access, statutory GST filing and external provider services remain dependent on their separately configured backends and authorisations.
+
 ## Version 82.2 — Firebase storefront orders and GST provider foundation
 
 - Adds a Firebase-hosted public storefront with catalogue publishing and customer order requests.
