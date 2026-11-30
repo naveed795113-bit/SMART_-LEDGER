@@ -80,10 +80,11 @@ function hub(key){
  return true;
 }
 const oldRender=window.render;
-const topPages=new Set(['Sale','Purchase','Expense','Cash & Bank','Settings','My Online Store','Backup / Restore','Utilities','Rewards','Help & Support']);
+const topPages=new Set(['Sale','Purchase','Expense','Cash & Bank','My Online Store','Backup / Restore','Utilities','Rewards','Help & Support']);
 window.render=function(){
  const p=page;
  if(p==='Dashboard'){if(typeof applyModuleTheme==='function')applyModuleTheme();dashboard();return;}
+ if(p==='Settings'&&oldRender){if(typeof applyModuleTheme==='function')applyModuleTheme();oldRender();const host=$('#view');if(host&&!host.querySelector('.v88-settings-access'))host.insertAdjacentHTML('beforeend','<section class="section card v88-settings-access"><div class="sectionhead"><div><h2>Business workspace</h2><div class="muted">Quick access to the business sections managed from this menu.</div></div></div><div class="v88-hub-grid">'+[['Customers','Customers'],['Suppliers','Suppliers'],['Party Ledger','Ledgers'],['Outstanding Balances','Ledgers'],['Cash & Bank','Cash & Bank'],['Reports','Reports']].map(x=>'<button class="v88-hub-card" onclick="go(\\''+x[1]+'\\')"><span class="v88-hub-icon">▣</span><span><b>'+x[0]+'</b><small>Open '+x[0]+'</small></span><strong>›</strong></button>').join('')+'</div></section>');return;}
  if(topPages.has(p)){if(typeof applyModuleTheme==='function')applyModuleTheme();if(hub(p))return;}
  if(p==='Other Income'&&oldRender){oldRender();return;}
  if(oldRender)oldRender();

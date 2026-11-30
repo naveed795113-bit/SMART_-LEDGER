@@ -10,6 +10,8 @@ for(const metric of ['Sales · Today','Sales · This week','Sales · This month'
 assert.ok(!nav.includes("['Parties (Customers & Suppliers)','Parties'"),'Parties must not remain a primary navigation item');
 assert.ok(nav.includes("['Menu / Settings','Settings','☰']"),'Parties navigation slot must be replaced by menu/settings');
 assert.ok(nav.includes("['Customers','Customers']")&&nav.includes("['Suppliers','Suppliers']"),'Customer and supplier access must be nested inside Settings');
+assert.ok(!nav.match(/const topPages=new Set\\(\\[[^;]*'Settings'/),'Settings must open the real settings page rather than a dead-end hub');
+assert.ok(nav.includes('v88-settings-access'),'Settings page must expose party, ledger, cash and report shortcuts');
 assert.ok(html.includes('smartledger-v88-vyapar-navigation-dashboard.js?v=102.0'),'v102 navigation script not loaded by app');
 assert.ok(html.includes('SMARTLEDGER v101.0'),'App version label not updated');
 console.log('v88 navigation order, module workflows, dashboard metrics and script integration passed.');
