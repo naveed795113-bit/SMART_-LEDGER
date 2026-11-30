@@ -14,7 +14,7 @@ const menu=[
  ['Items (Inventory)','Items','▧'],
  ['Menu / Settings','Settings','☰'],
  ['My Online Store','My Online Store','⌂'],
- ['Settings','Settings','⚙'],
+
  ['Backup / Restore','Backup / Restore','↻'],
  ['Utilities','Utilities','⚒'],
  ['Rewards','Rewards','✦'],
