@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {JSDOM} from "jsdom";
+const source=fs.readFileSync(new URL("../smartledger-v101-invoice-payments.js",import.meta.url),"utf8");
+const dom=new JSDOM("<!doctype html><html><head></head><body><div id='modalbody'></div></body></html>",{url:"https://smartledger.test/",runScripts:"outside-only"});
+const w=dom.window;
+const records={customers:[{name:"Customer A"}],suppliers:[{name:"Supplier A"}],sales:[{id:101,date:"2026-11-29",invoice:"SI-101",party:"Customer A",total:500,paid:100}],purchases:[{id:202,date:"2026-11-28",invoice:"PB-202",party:"Supplier A",total:800,paid:200}],salesReturns:[],purchaseReturns:[],payments:[],cash:[]};
+w.get=k=>records[k]||[];w.num=v=>Number(v)||0;w.money=v=>"₹"+Number(v||0).toFixed(2);w.itemEscape=s=>String(s??"");w.field=(label,id,type="text",extra="")=>'<div class="field"><label>'+label+'</label><input id="'+id+'" type="'+type+'" '+extra+'></div>';w.returnMetric=()=>0;
+w.modal=(title,html)=>{w.document.querySelector("#modalbody").innerHTML=html};w.commitLocalUpdates=updates=>{for(const [key,value] of updates)records[key]=JSON.parse(value);return true};w.closeModal=()=>{};w.render=()=>{};w.alert=m=>{w.lastAlert=String(m)};
+w.eval("const today='2026-11-30'; const db={payments:'payments',cash:'cash'};");
+w.eval(source);
+assert.equal(w.SmartLedgerV101.version,"101.0");assert.equal(w.SmartLedgerV101.invoiceOutstanding("Customer",records.sales[0]),400);
+w.paymentForm();assert.match(w.document.querySelector("#payinvoice").textContent,/SI-101/);
+w.document.querySelector("#payinvoice").value="101";w.document.querySelector("#payamount").value="150";w.document.querySelector("#paydate").value="2026-11-30";w.document.querySelector("#payparty").value="Customer A";w.savePayment({preventDefault(){}});
+assert.equal(records.payments.length,1);assert.equal(records.payments[0].invoiceId,"101");assert.equal(records.payments[0].invoice,"SI-101");assert.equal(w.SmartLedgerV101.invoiceOutstanding("Customer",records.sales[0]),250);
+w.paymentForm();w.document.querySelector("#payinvoice").value="101";w.document.querySelector("#payamount").value="300";w.document.querySelector("#paydate").value="2026-11-30";w.document.querySelector("#payparty").value="Customer A";w.savePayment({preventDefault(){}});
+assert.equal(records.payments.length,1,"overpayment against an invoice is rejected");assert.match(w.lastAlert,/exceeds the invoice outstanding balance/i);
+console.log("PASS v101 invoice allocation, on-account payment workflow and invoice overpayment protection.");dom.window.close();

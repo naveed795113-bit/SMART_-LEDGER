@@ -1,8 +1,8 @@
 name: Build SmartLedger Android APK
-# v100 module palettes, mobile data cards, dashboard redesign and signed Android release validation
+# v101 invoice allocation, module palettes, responsive data cards and signed Android release validation
 
 concurrency:
-  group: smartledger-android-v100-${{ github.ref }}
+  group: smartledger-android-v101-${{ github.ref }}
   cancel-in-progress: true
 
 on:
@@ -66,6 +66,7 @@ jobs:
           node --check smartledger-v97-unified-pro-workspace.js
           node --check smartledger-v99-complete-redesign.js
           node --check smartledger-v100-module-themes.js
+          node --check smartledger-v101-invoice-payments.js
           node --check functions/integrations.js
           node --check offline-ocr-v69.js
           node --input-type=module --check < login-gate-v50.js
@@ -109,6 +110,7 @@ jobs:
           node tests/v97-pro-workspace.mjs
           node tests/v99-redesign.mjs
           node tests/v100-module-themes.mjs
+          node tests/v101-invoice-payments.mjs
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
@@ -196,6 +198,7 @@ jobs:
           test -s android/app/src/main/assets/www/smartledger-v90-reconciliation-hardening.js
           test -s android/app/src/main/assets/www/smartledger-v99-complete-redesign.js
           test -s android/app/src/main/assets/www/smartledger-v100-module-themes.js
+          test -s android/app/src/main/assets/www/smartledger-v101-invoice-payments.js
           test -s android/app/src/main/assets/www/public/store/index.html
           test -s android/app/src/main/assets/www/login-gate-v50.js
           test -s android/app/src/main/assets/www/vendor/xlsx.full.min.js
@@ -245,12 +248,12 @@ jobs:
           done
           unzip -l "$RELEASE_APK" | grep -q 'lib/arm64-v8a/libtesseract.so'
           mkdir -p apk-output
-          cp android/app/build/outputs/apk/debug/app-debug.apk apk-output/SmartLedger-v100-debug.apk
-          cp "$RELEASE_APK" apk-output/SmartLedger-v100-release.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk apk-output/SmartLedger-v101-debug.apk
+          cp "$RELEASE_APK" apk-output/SmartLedger-v101-release.apk
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner -print | sort -V | tail -n 1)"
           test -n "$APKSIGNER" && test -x "$APKSIGNER"
-          "$APKSIGNER" verify --verbose apk-output/SmartLedger-v100-release.apk
-          CERT_SHA1="$("$APKSIGNER" verify --print-certs apk-output/SmartLedger-v100-release.apk | sed -n 's/.*certificate SHA-1 digest: //p' | head -n 1 | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+          "$APKSIGNER" verify --verbose apk-output/SmartLedger-v101-release.apk
+          CERT_SHA1="$("$APKSIGNER" verify --print-certs apk-output/SmartLedger-v101-release.apk | sed -n 's/.*certificate SHA-1 digest: //p' | head -n 1 | tr -d ':' | tr '[:lower:]' '[:upper:]')"
           EXPECTED_SHA1="148AA7F6134B4593226E91EAF3D398173946DD8D"
           test "$CERT_SHA1" = "$EXPECTED_SHA1" || { echo "Release signer fingerprint mismatch. Expected $EXPECTED_SHA1 but got $CERT_SHA1." >&2; exit 1; }
           echo "Release APK signer fingerprint verified: $CERT_SHA1"
@@ -259,7 +262,7 @@ jobs:
       - name: Upload installable APKs
         uses: actions/upload-artifact@v4
         with:
-          name: SmartLedger-Android-APK-v100
+          name: SmartLedger-Android-APK-v101
           path: |
             apk-output/*.apk
           if-no-files-found: error
