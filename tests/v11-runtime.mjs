@@ -208,20 +208,7 @@ assert.ok(window.document.querySelector('#view').textContent.includes('Upload bu
 assert.ok(window.document.querySelector('#view').textContent.includes('Upload signature image'), 'Signature upload renders');
 
 
-/* v48: More launcher and its linked child pages retain readable theme contrast. */
-window.go('More');
-window.morePage();
-window.eval(readFileSync('theme-v48-more-theme.js', 'utf8'));
-await wait(40);
-assert.ok(window.document.body.classList.contains('module-more'), 'More launcher keeps its dedicated theme scope');
-assert.ok(window.document.getElementById('smartledger-v48-more-theme'), 'More dark/light surface theme loads');
-window.setTheme('dark');
-await wait(50);
-assert.ok(window.document.querySelector('#view .more-link'), 'More launcher cards render in dark mode');
-assert.ok(window.document.getElementById('smartledger-v48-more-theme').textContent.includes('body.theme-dark.module-more') && window.document.getElementById('smartledger-v48-more-theme').textContent.includes('color:#fff'), 'More dark-mode stylesheet uses white text on graphite surfaces');
-window.setTheme('light');
-await wait(50);
-assert.ok([...window.document.querySelectorAll('style')].some(s=>s.textContent.includes('body.module-more #view .more-link b') && s.textContent.includes('color:#252c33')), 'More light-mode stylesheet uses graphite text on platinum surfaces');
+/* The former More launcher is now replaced by the Settings hub. */
 const moreChildPages = ['Customers','Accounts','Suppliers','Expenses','Cash & Bank','Ledgers','Stock Alerts','Tax Reports','Reports','Stock Summary','Item Insights','Settings'];
 for (const childPage of moreChildPages) {
   window.go(childPage);
@@ -238,7 +225,7 @@ for (const childPage of moreChildPages) {
 window.setTheme('light');
 window.go('More');
 await wait(35);
-console.log('PASS v48 More launcher dark/light surfaces and linked child-section text contrast');
+console.log('PASS Settings hub child-section navigation and linked child-section text contrast');
 
 const css = [...window.document.querySelectorAll('style')].map(x => x.textContent).join('\\n');
 assert.ok(css.includes('@media(max-width:850px)'), 'Tablet/mobile responsive layout rules exist');
