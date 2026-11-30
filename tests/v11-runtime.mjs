@@ -190,7 +190,7 @@ window.go('More');
 assert.ok(window.document.body.classList.contains('module-more'), 'More page receives dedicated platinum theme class');
 assert.match(window.document.querySelector('#view').textContent, /More tools/, 'More tools page renders');
 window.go('Settings');
-assert.match(window.document.querySelector('#view').textContent, /Customers[\\s\\S]*Suppliers/, 'Settings workspace contains party management');
+assert.match(window.document.querySelector('#view').textContent, /Customers[\s\S]*Suppliers/, 'Settings workspace contains party management');
 assert.match(window.document.querySelector('#view').textContent, /Business operations/, 'Settings workspace groups business modules');
 window.settings();
 assert.ok(window.document.querySelector('#view').textContent.includes('SmartLedger v95.0'), 'Business settings form remains accessible from Settings');
