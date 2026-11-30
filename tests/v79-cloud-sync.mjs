@@ -21,7 +21,7 @@ function makeWindow(seed={}){
    if(method==="PATCH"){const doc={name:path,fields:JSON.parse(options.body).fields};remote.set("branch:"+path,doc);return{ok:true,status:200,json:async()=>doc}}
   }
   if(path.endsWith("/records")&&method==="GET")return{ok:true,status:200,json:async()=>({documents:[...remote.values()].filter(x=>x.name?.includes("/records/"))})};
-  if(path.includes("/records/")&&method==="PATCH"){const id=path.split("/").pop(),body=JSON.parse(options.body),doc={name:path,fields:body.fields,updateTime:"2026-11-28T00:00:"+(++clock).toString().padStart(2,"0")+"Z"};remote.set("record:"+path,doc);return{ok:true,status:200,json:async()=>doc}}
+  if(path.includes("/records/")&&method==="PATCH"){const id=path.split("/").pop(),existing=remote.get("record:"+path),condition=u.searchParams;if(existing)assert.equal(condition.get("currentDocument.updateTime"),existing.updateTime,"updates must use the observed Firestore updateTime");else assert.equal(condition.get("currentDocument.exists"),"false","new records must use create-only preconditions");const body=JSON.parse(options.body),doc={name:path,fields:body.fields,updateTime:"2026-11-28T00:00:"+(++clock).toString().padStart(2,"0")+"Z"};remote.set("record:"+path,doc);return{ok:true,status:200,json:async()=>doc}}
   return{ok:false,status:404,json:async()=>({error:{message:"unhandled "+method+" "+path}})};
  };
  w.eval(source);
