@@ -13,5 +13,5 @@ assert.ok(nav.includes("['Customers','Customers']")&&nav.includes("['Suppliers',
 assert.ok(!nav.includes("const topPages=new Set(['Sale','Purchase','Expense','Cash & Bank','Settings'"),'Settings must open the real settings page rather than a dead-end hub');
 assert.ok(nav.includes('v88-settings-access'),'Settings page must expose party, ledger, cash and report shortcuts');
 assert.ok(html.includes('smartledger-v88-vyapar-navigation-dashboard.js?v=106.0'),'v102 navigation script not loaded by app');
-assert.ok(html.includes('SMARTLEDGER v108.0'),'App version label not updated');
+assert.ok(html.includes('SMARTLEDGER v109.0'),'App version label not updated');
 console.log('v88 navigation order, module workflows, dashboard metrics and script integration passed.');
