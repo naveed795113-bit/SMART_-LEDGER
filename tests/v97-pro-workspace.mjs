@@ -75,6 +75,7 @@ assert.match(w.document.querySelector("#sl97-output").textContent,/Cash/,"legacy
 
 
 w.go("Receivables Aging");
+w.document.querySelector("#sl97-from").value="2026-11-01";w.document.querySelector("#sl97-to").value="2026-11-30";w.document.querySelector("#sl97-to").dispatchEvent(new w.Event("input",{bubbles:true}));
 assert.equal(w.document.querySelector("#sl97-report").value,"Receivables Aging","receivables aging route selects its matching report");
 assert.match(w.document.querySelector("#sl97-output").textContent,/Test Customer/,"receivables aging report renders customer balances");
 assert.equal(w.smartLedgerV97.aging(true)[0].bucket,"Not due","future-due receivables are not misclassified as overdue");
