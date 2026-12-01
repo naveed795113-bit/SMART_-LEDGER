@@ -32,13 +32,13 @@ w.localStorage.setItem("sl_payments","[]");
 w.localStorage.setItem("sl_account_journals","[]");
 w.eval(readFileSync("smartledger-v86-parity-engine.js","utf8"));
 
-function fillSale(quantity,invoice){
+function fillSale(quantity,invoice,expectedAvailable){
   w.transactionForm("sales");
   const row=w.document.querySelector(".txnline");
   const select=row.querySelector(".txitem");
   select.value="0";
   w.txnRate(select);
-  assert.match(row.querySelector(".txn-selected-product").textContent,/5 kg/,"sales product picker displays only non-expired stock");
+  assert.match(row.querySelector(".txn-selected-product").textContent,new RegExp(expectedAvailable+" kg"),"sales product picker displays only non-expired stock");
   row.querySelector(".txqty").value=String(quantity);
   row.querySelector(".txrate").value="20";
   row.querySelector(".txgst").value="0";
@@ -49,7 +49,7 @@ function fillSale(quantity,invoice){
   w.updateTxnTotals();
   w.document.querySelector("#modalbody form").dispatchEvent(new w.Event("submit",{bubbles:true,cancelable:true}));
 }
-fillSale(3,"FEFO-001");
+fillSale(3,"FEFO-001",5);
 let sales=JSON.parse(w.localStorage.getItem("sl_sales"));
 let batches=JSON.parse(w.localStorage.getItem("sl_batches"));
 let item=JSON.parse(w.localStorage.getItem("sl_items"))[0];
@@ -62,7 +62,7 @@ const journal=JSON.parse(w.localStorage.getItem("sl_account_journals")).find(x=>
 assert.ok(journal,"saved sale posts its accounting journal");
 assert.equal(journal.lines.find(x=>x.account==="5000")?.debit,24,"cost of goods sold uses the configured moving-average item cost");
 
-fillSale(3,"FEFO-002");
+fillSale(3,"FEFO-002",2);
 sales=JSON.parse(w.localStorage.getItem("sl_sales"));
 batches=JSON.parse(w.localStorage.getItem("sl_batches"));
 item=JSON.parse(w.localStorage.getItem("sl_items"))[0];
