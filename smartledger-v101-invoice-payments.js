@@ -39,10 +39,12 @@ window.savePayment=function(e){
  let tx=null;if(invoiceId){tx=get(type==="Customer"?"sales":"purchases").find(x=>String(x.id)===String(invoiceId)&&x.party===party);if(!tx)return alert("The selected invoice no longer belongs to this party.");const due=invoiceOutstanding(type,tx);if(amount>due+.004)return alert("Payment exceeds the invoice outstanding balance of "+money(due)+".");}
  const mode=$("#paymode")?.value||"Cash",reference=$("#payref")?.value.trim()||"",record={id:Date.now(),date,type,party,amount,mode,method:mode,reference,invoiceId:tx?String(tx.id):"",invoice:tx?(tx.invoice||""):"",allocation:tx?"Invoice":"On-account"};
  const payments=get("payments");payments.push(record);const cash=get("cash");cash.push({date,type:type==="Customer"?"Money In":"Money Out",method:mode,note:type+" payment "+(record.invoice?"for "+record.invoice+" ":"")+reference,amount});
- if(!commitLocalUpdates(new Map([[db.payments,JSON.stringify(payments)],[db.cash,JSON.stringify(cash)]]),"Payment"))return;
  const cashAccount=/bank|upi|cheque/i.test(mode)?"1010":"1000";
  const journalLines=type==="Customer"?[{account:cashAccount,debit:amount,credit:0},{account:"1100",debit:0,credit:amount}]:[{account:"2000",debit:amount,credit:0},{account:cashAccount,debit:0,credit:amount}];
- window.smartLedgerV86?.postJournal("payment:"+record.id,date,(type==="Customer"?"Customer receipt ":"Supplier payment ")+reference,journalLines);
+ const accounting=window.smartLedgerV86;let journal=null,updates=new Map([[db.payments,JSON.stringify(payments)],[db.cash,JSON.stringify(cash)]]);
+ if(typeof accounting?.prepareJournal==="function"){journal=accounting.prepareJournal("payment:"+record.id,date,(type==="Customer"?"Customer receipt ":"Supplier payment ")+reference,journalLines);if(!journal)return alert("Payment was not saved: its accounting entry failed validation. Check the date, amount and ledger data.");const existing=JSON.parse(localStorage.getItem("sl_account_journals")||"[]");if(!Array.isArray(existing))return alert("Payment was not saved: the accounting journal store is damaged.");existing.push(journal);updates.set("sl_account_journals",JSON.stringify(existing));}
+ if(!commitLocalUpdates(updates,"Payment"))return;
+ if(!journal&&accounting?.postJournal&&!accounting.postJournal("payment:"+record.id,date,(type==="Customer"?"Customer receipt ":"Supplier payment ")+reference,journalLines))return alert("Payment was saved, but its journal could not be posted. Reconcile this entry before closing the books.");
  closeModal();render();
 };
 window.SmartLedgerV101={version:"101.0",invoiceOutstanding};
