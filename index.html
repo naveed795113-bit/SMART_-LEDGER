@@ -1282,12 +1282,13 @@ function txnRate(select){
  let raw=select.value,p=raw===""?null:get("items")[Number(raw)],row=select.closest(".txnline");
  if(!row)return;
  if(p){
+  let availableStock=window.currentTxn==="sales"?saleAvailableQty(p):num(p.qty);
   row.querySelector(".txrate").value=window.currentTxn==="sales"?p.price:p.purchase;
   row.querySelector(".txgst").value=String(p.gst||0);
   row.querySelector(".txdescription").value=p.name;
   row.querySelector(".txunit").innerHTML=transactionUnitOptions(p);
   row.querySelector(".txunit").value=p.unit||p.baseUnit||"pcs";
-  row.querySelector(".txn-selected-product").innerHTML='<b>'+escapeHTML(p.name)+'</b> · Available stock: <strong>'+escapeHTML(p.qty)+' '+escapeHTML(p.unit||"pcs")+'</strong> · HSN: '+escapeHTML(p.hsn||"—");
+  row.querySelector(".txn-selected-product").innerHTML='<b>'+escapeHTML(p.name)+'</b> · Available stock: <strong>'+escapeHTML(availableStock)+' '+escapeHTML(p.unit||"pcs")+'</strong> · HSN: '+escapeHTML(p.hsn||"—");
   row.querySelectorAll("[data-txn-product]").forEach(card=>card.classList.toggle("selected",Number(card.dataset.index)===Number(raw)));
  }else{
   row.querySelector(".txunit").innerHTML='<option value="">Select product first</option>';

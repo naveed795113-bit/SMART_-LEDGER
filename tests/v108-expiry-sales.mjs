@@ -38,6 +38,7 @@ function fillSale(quantity,invoice){
   const select=row.querySelector(".txitem");
   select.value="0";
   w.txnRate(select);
+  assert.match(row.querySelector(".txn-selected-product").textContent,/5 kg/,"sales product picker displays only non-expired stock");
   row.querySelector(".txqty").value=String(quantity);
   row.querySelector(".txrate").value="20";
   row.querySelector(".txgst").value="0";
