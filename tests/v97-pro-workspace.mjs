@@ -43,6 +43,7 @@ assert.equal(w.document.querySelector("#pagetitle").textContent,"Items","search 
 w.go("Report Centre");
 assert.match(w.document.querySelector("#view").textContent,/Report Centre/,"Report Centre route renders");
 w.document.querySelector("#sl97-report").value="Sales summary";
+w.document.querySelector("#sl97-from").value="2026-11-01";w.document.querySelector("#sl97-to").value="2026-11-30";
 w.document.querySelector("#sl97-apply").click();
 assert.match(w.document.querySelector("#sl97-output").textContent,/S-101/,"filtered sales report uses saved invoice data");
 
